@@ -2,7 +2,7 @@
   {
     "width": 1440,
     "height": 1000,
-    "columns": 4,
+    "columns": 2,
     "examples": 17,
     "nativeHistory": true,
     "directLinks": true
@@ -10,7 +10,7 @@
   {
     "width": 390,
     "height": 844,
-    "columns": 3,
+    "columns": 2,
     "examples": 17,
     "nativeHistory": true,
     "directLinks": true

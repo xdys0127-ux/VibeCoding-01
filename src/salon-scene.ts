@@ -5,6 +5,7 @@ import type { SalonPlayer, SalonSnapshot } from './salon-world'
 import { characters } from './characters'
 import { CHARACTER_INK_COLORS } from './salon-colors'
 import { CONSTELLATIONS } from './constellations'
+import { publicAsset } from './public-asset'
 import { createFollowMotion } from './salon-follow-motion'
 import { solveSalonCameraOrbit } from './salon-camera-orbit'
 
@@ -73,7 +74,7 @@ export function createSalonScene(canvas: HTMLCanvasElement, labels: HTMLElement)
   function resultArt(kind: 'tarot' | 'crystal' | 'constellation', value: number) {
     const art = document.createElement('div'); art.className = 'salon-overhead-result'; art.dataset.kind = kind
     if (kind === 'tarot') {
-      const image = new Image(); image.src = `/tarot/${String(value).padStart(2, '0')}.webp`; image.alt = '뽑은 타로 카드'; image.draggable = false; art.append(image)
+      const image = new Image(); image.src = publicAsset(`tarot/${String(value).padStart(2, '0')}.webp`); image.alt = '뽑은 타로 카드'; image.draggable = false; art.append(image)
     }
     else if (kind === 'constellation') {
       const constellation = CONSTELLATIONS[value]!

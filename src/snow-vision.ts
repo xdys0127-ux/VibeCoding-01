@@ -1,5 +1,6 @@
 import type { WaterPoint } from './water-touch-tracking'
 import type { SnowMouthPoints } from './snow-gestures'
+import { publicAsset } from './public-asset'
 export type SnowVisionFeatures = { hands: boolean; body: boolean; face: boolean }
 export type SnowVisionResult = { landmarks: WaterPoint[][]; labels: string[]; mask?: { width: number; height: number; data: Uint8Array }; bodyFrame?: ImageBitmap; mouth?: SnowMouthPoints | null; duration: number }
 type Callbacks = { progress: (task: string) => void; ready: (available: SnowVisionFeatures) => void; result: (data: SnowVisionResult) => void; unavailable: () => void }
@@ -22,7 +23,8 @@ export function createSnowVision(callbacks: Callbacks, tasks?: (keyof SnowVision
     if (closed) return
     const version = ++epoch
     try {
-      const task = new Worker(pairBodyFrame ? '/vision/paper-punch-worker.js' : '/vision/snow-vision-worker.js', { type: 'classic', name: pairBodyFrame ? 'Paper Punch silhouettes' : 'Snow hand-body-face tracking' }); worker = task
+      const workerPath = pairBodyFrame ? 'vision/paper-punch-worker.js' : 'vision/snow-vision-worker.js'
+      const task = new Worker(publicAsset(workerPath), { type: 'classic', name: pairBodyFrame ? 'Paper Punch silhouettes' : 'Snow hand-body-face tracking' }); worker = task
       task.onmessage = event => {
         if (closed || version !== epoch || task !== worker) { event.data.bodyFrame?.close(); return }
         const data = event.data

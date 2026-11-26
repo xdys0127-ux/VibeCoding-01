@@ -49,14 +49,14 @@
 }
 .paper-controls:not([hidden]) { display: grid; }
 #app[data-example=paper-punch] .paper-help.experience-dock { display: contents; }
-#app[data-example=paper-punch] :is(.paper-icon:not([hidden]), .paper-help.experience-dock button.tutorial-launch, .examples-home-link) {
+#app[data-example=paper-punch] :is(.paper-icon:not([hidden]), .paper-help.experience-dock button.tutorial-launch) {
   display: grid; place-items: center; pointer-events: auto; touch-action: manipulation;
   width: var(--paper-button-size, 44px); height: var(--paper-button-size, 44px); padding: 0;
   border-radius: 50%; border: var(--paper-button-border, 1px solid #ffffff52);
   color: var(--paper-button-ink, #fff); background: var(--paper-button-fill, #252321b8); box-shadow: 0 1px 4px #0003;
   -webkit-tap-highlight-color: transparent;
 }
-#app[data-example=paper-punch] :is(.paper-icon, .paper-help .tutorial-launch, .examples-home-link):focus-visible {
+#app[data-example=paper-punch] :is(.paper-icon, .paper-help .tutorial-launch):focus-visible {
   outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #252321c9;
 }
 .paper-icon svg { width: 23px; height: 23px; }

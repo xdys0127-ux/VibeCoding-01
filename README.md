@@ -4,7 +4,7 @@
 
 포함된 예제는 불꽃놀이, 하트 뽁뽁이, 캐릭터 구, 손끝 타로, 타이핑 강아지, 인형뽑기, 타로상담소, Snow(8번), WaterTouch(9번), 목도리 뜨기(10번), 코드 포레스트(11번), 네잎클로버(12번), 고무 인간(13번), MineCraft(14번), 페이퍼 펀치(15번), 픽셀 항해(16번), 픽셀 스튜디오(17번)입니다. 타이핑의 혼합·영문·한글·문장·자유 모드도 포함되어 있습니다.
 
-사이트 첫 화면에서 아이콘을 눌러 예제를 엽니다. 오른쪽 위 집 모양 홈 버튼으로 돌아갈 수 있습니다. 키보드에서는 Tab 또는 방향키로 아이콘을 탐색하고 Enter로 엽니다. 기존 예제의 `/#예제이름` 링크는 그대로 사용할 수 있습니다.
+PC에서는 바탕화면 아이콘을 더블클릭해 예제를 열고, 드래그로 옮긴 위치는 브라우저에 저장합니다. 모바일에서는 아이콘을 한 번 탭합니다. 하단 **시작** 메뉴에서 이름을 검색하거나 키보드로 아이콘을 선택하고 Enter를 눌러도 예제를 열 수 있습니다. 각 작업창 오른쪽 위의 집 모양 버튼은 바탕화면으로 돌아갑니다. 예제별 `/#예제이름` 주소로 바로 열 수도 있습니다.
 
 ## 폴더 열기와 실행
 
@@ -27,6 +27,22 @@ npm run share # 빌드 후 4173 포트에서 LAN 공유
 ```
 
 `index.html`을 파일로 직접 여는 대신 개발 서버를 사용합니다. 카메라를 사용하는 타로의 손동작 인식은 브라우저의 카메라 권한과 실행 주소 조건을 따릅니다.
+
+## GitHub Pages 배포
+
+1. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정합니다. [GitHub 설정 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+2. 변경 사항을 커밋해 `main`에 푸시합니다. 이미 푸시한 경우 **Actions → Deploy GitHub Pages → Run workflow**에서 `main`을 선택해 실행할 수 있습니다.
+3. 워크플로가 완료되면 [워크숍 사이트](https://xdys0127-ux.github.io/VibeCoding-01/)를 엽니다. `#paper-punch`처럼 주소 끝에 예제 이름을 붙여 바로 접속할 수 있습니다.
+
+워크플로가 저장소의 Pages 경로를 받아 빌드하고 `dist/`를 배포합니다. 내 컴퓨터에서 같은 경로로 확인하는 방법은 아래와 같습니다.
+
+```sh
+npm ci
+npm run build:pages
+npm run preview -- --mode pages
+```
+
+미리보기 주소 뒤에 `/VibeCoding-01/`을 붙여 엽니다. Pages에서 카메라를 쓰려면 브라우저에서 카메라 접근을 허용합니다. 타로상담소의 다중 접속은 Node.js WebSocket 서버가 필요하므로, 참가자들은 같은 네트워크에서 워크숍의 로컬 HTTPS 서버 주소로 접속합니다.
 
 ## 파일 위치
 

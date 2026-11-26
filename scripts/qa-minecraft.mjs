@@ -105,9 +105,10 @@ const crumbCenter = page => page.locator('.mine-cookie-crumbs').evaluate(canvas 
   return x / weight / canvas.width
 })
 async function hit(page, x = .5, y = .5, delay = 480, touch = false) {
-  const { width, height } = page.viewportSize()
-  if (touch) await page.touchscreen.tap(x * width, y * height)
-  else await page.mouse.click(x * width, y * height)
+  const frame = await page.locator('.mine-playfield').boundingBox()
+  const px = frame.x + x * frame.width, py = frame.y + y * frame.height
+  if (touch) await page.touchscreen.tap(px, py)
+  else await page.mouse.click(px, py)
   await page.waitForTimeout(delay)
 }
 
@@ -170,8 +171,8 @@ try {
     await page.evaluate(() => { qa.mouth = false })
     await page.locator('.mine-eat:enabled').waitFor()
     await tool(page, 'bow')
-    const { width, height } = page.viewportSize()
-    await page.mouse.move(width / 2, height / 2)
+    const frame = await page.locator('.mine-playfield').boundingBox()
+    await page.mouse.move(frame.x + frame.width / 2, frame.y + frame.height / 2)
     await page.mouse.down()
     await page.waitForTimeout(730)
     await shot(page, '07-bow-drawn')

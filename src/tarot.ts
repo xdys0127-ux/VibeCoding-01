@@ -3,7 +3,9 @@ import meanings from './assets/tarot-meanings.json'
 import { TarotGestures } from './tarot-gestures'
 import { createTarotCatalog } from './tarot-catalog'
 import type { FaceDetector, HandLandmarker } from '@mediapipe/tasks-vision'
+import { publicAsset } from './public-asset'
 
+const cardBack = publicAsset('tarot/back.webp')
 const VISIBLE_CARD_COUNT = 11
 
 export function createTarotExample(root: HTMLElement) {
@@ -29,10 +31,10 @@ export function createTarotExample(root: HTMLElement) {
           <div class="tarot-stage-top"><span>✧ &nbsp; A LITTLE MAGIC</span><span class="tarot-camera-label">카메라 없이 체험 중</span></div>
           <div class="tarot-placeholder"><span>✧</span><p>당신을 기다리는<br><em>작은 우연</em></p></div>
           <div class="tarot-deck" role="group" aria-label="드래그로 움직이거나 눌러서 한 장 뽑는 카드">
-            ${Array.from({ length: VISIBLE_CARD_COUNT }, (_, i) => `<button class="tarot-card" data-index="${i}" aria-label="${i + 1}번째 카드 뽑기"><img src="/tarot/back.webp" alt="자개 호랑이와 새가 그려진 카드 뒷면" draggable="false"></button>`).join('')}
+            ${Array.from({ length: VISIBLE_CARD_COUNT }, (_, i) => `<button class="tarot-card" data-index="${i}" aria-label="${i + 1}번째 카드 뽑기"><img src="${cardBack}" alt="자개 호랑이와 새가 그려진 카드 뒷면" draggable="false"></button>`).join('')}
           </div>
           <div class="tarot-dimmer" aria-hidden="true"></div>
-          <div class="tarot-result" hidden><div class="tarot-flipper"><img class="tarot-result-back" src="/tarot/back.webp" alt="카드 뒷면"><img class="tarot-result-front" alt=""></div><span class="tarot-result-name"></span></div>
+          <div class="tarot-result" hidden><div class="tarot-flipper"><img class="tarot-result-back" src="${cardBack}" alt="카드 뒷면"><img class="tarot-result-front" alt=""></div><span class="tarot-result-name"></span></div>
           <section class="tarot-reading" aria-label="뽑은 카드의 한 줄 풀이" aria-live="polite" hidden>
             <div><strong class="tarot-reading-title"></strong></div>
             <p class="tarot-reading-meaning"></p>
@@ -150,7 +152,7 @@ export function createTarotExample(root: HTMLElement) {
     const token = ++drawGeneration
     const card = visibleCards[index]!
     const interpretation = meanings.find(item => item.id === card.id)!
-    front.src = card.image
+    front.src = publicAsset(card.image)
     front.alt = `${card.id}번 ${card.name} 카드`
     try { await front.decode() } catch {
       if (token === drawGeneration) { drawing = false; note.textContent = '카드를 불러오지 못했어요. 다시 골라주세요.' }
@@ -297,15 +299,15 @@ export function createTarotExample(root: HTMLElement) {
       stream = localStream
       const { FilesetResolver, HandLandmarker, FaceDetector } = await import('@mediapipe/tasks-vision')
       if (token !== cameraGeneration || !active) return
-      const vision = await FilesetResolver.forVisionTasks('/vision/wasm')
+      const vision = await FilesetResolver.forVisionTasks(publicAsset('vision/wasm'))
       if (token !== cameraGeneration || !active) return
       localHands = await HandLandmarker.createFromOptions(vision, {
-        baseOptions: { modelAssetPath: '/vision/models/hand_landmarker.task' }, runningMode: 'VIDEO', numHands: 1,
+        baseOptions: { modelAssetPath: publicAsset('vision/models/hand_landmarker.task') }, runningMode: 'VIDEO', numHands: 1,
         minHandDetectionConfidence: .55, minTrackingConfidence: .55,
       })
       if (token !== cameraGeneration || !active) { localHands.close(); return }
       localFace = await FaceDetector.createFromOptions(vision, {
-        baseOptions: { modelAssetPath: '/vision/models/face_detector.tflite' }, runningMode: 'VIDEO', minDetectionConfidence: .5,
+        baseOptions: { modelAssetPath: publicAsset('vision/models/face_detector.tflite') }, runningMode: 'VIDEO', minDetectionConfidence: .5,
       })
       if (token !== cameraGeneration || !active) { localHands.close(); localFace.close(); return }
       hands = localHands; face = localFace

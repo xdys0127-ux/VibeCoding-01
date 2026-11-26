@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 import { salonPlugin } from './server/salon-vite.mjs'
 
 export default defineConfig(({ command, isPreview, mode }) => {
+  const pages = mode === 'pages'
+  const pagesBase = process.env.PAGES_BASE_PATH ?? '/VibeCoding-01'
   // Build/preview and the isolated HTTP test fixture do not need local secrets.
   let https
   if (command === 'serve' && !isPreview && mode !== 'test') {
@@ -16,6 +18,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     }
   }
   return {
+    base: pages && pagesBase ? pagesBase + '/' : '/',
     // Prepare the lazy AR exporter before the first placement request in development.
     optimizeDeps: { include: ['three/addons/exporters/USDZExporter.js'] },
     server: {
@@ -26,6 +29,6 @@ export default defineConfig(({ command, isPreview, mode }) => {
         deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/.certs/**', '**/scripts/.tools/**'],
       },
     },
-    plugins: [salonPlugin()],
+    plugins: pages ? [] : [salonPlugin()],
   }
 })

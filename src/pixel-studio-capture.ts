@@ -4,6 +4,7 @@ import { compareStudioFrames, studioDifferenceMask, studioOutlineMask } from './
 import type { StudioComparison } from './pixel-studio-matte'
 import { studioPixels } from './pixel-studio-state'
 import type { StudioSprite } from './pixel-studio-state'
+import { publicAsset } from './public-asset'
 
 export function createStudioCamera(video: HTMLVideoElement, ended: () => void) {
   let stream: MediaStream | null = null, generation = 0
@@ -190,7 +191,7 @@ export function createStudioCapture(dialog: HTMLDialogElement, save: (sprite: St
   function startWorker() {
     if (worker) return
     try {
-      const current = new Worker('/vision/pixel-studio-worker.js', { name: 'Pixel Studio cutout' })
+      const current = new Worker(publicAsset('vision/pixel-studio-worker.js'), { name: 'Pixel Studio cutout' })
       worker = current
       workerTimer = window.setTimeout(stopWorker, 18000)
       current.onmessage = ({ data }) => {

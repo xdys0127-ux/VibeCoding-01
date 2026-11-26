@@ -40,7 +40,7 @@ async function setup({mobile=false,missingBody=false}={}){
   }
   window.__override=value=>{const seq=++window.__poseSequence;window.__snowWorker.postMessage({type:'qa-input',value:{...value,qaSequence:seq}});return seq}
   window.__pointAt=(x,y)=>{
-   const video=document.querySelector('.snow-video'),w=innerWidth,h=innerHeight,aspect=w/h,source=video.videoWidth/video.videoHeight
+   const video=document.querySelector('.snow-video'),{width:w,height:h}=window.__snowQA.peek(),aspect=w/h,source=video.videoWidth/video.videoHeight
    const tx=1-((x/w-.5)*Math.min(1,aspect/source)+.5),ty=(y/h-.5)*Math.min(1,source/aspect)+.5
    const p=window.__handPose(.5,.35,true),dx=tx-p[8].x,dy=ty-p[8].y
    const hand=p.map(a=>({x:a.x+dx,y:ty>.65?ty-(a.y-p[8].y):a.y+dy}))

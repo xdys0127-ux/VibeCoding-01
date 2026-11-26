@@ -1,4 +1,5 @@
 import cards from './assets/tarot-cards.json'
+import { publicAsset } from './public-asset'
 
 /** A thumbnail-only local catalog, populated on its first open. */
 export function createTarotCatalog(root: HTMLElement, onClose: () => void) {
@@ -18,7 +19,7 @@ export function createTarotCatalog(root: HTMLElement, onClose: () => void) {
   button.addEventListener('click', () => {
     if (!populated) {
       const grid = dialog.querySelector('.tarot-catalog-grid')!
-      grid.innerHTML = cards.map(card => `<img src="/tarot/thumbnails/${String(card.id).padStart(2, '0')}.webp" width="120" height="188" loading="lazy" decoding="async" alt="${String(card.id).padStart(2, '0')} · ${card.name}" title="${card.name}" draggable="false">`).join('')
+      grid.innerHTML = cards.map(card => `<img src="${publicAsset(`tarot/thumbnails/${String(card.id).padStart(2, '0')}.webp`)}" width="120" height="188" loading="lazy" decoding="async" alt="${String(card.id).padStart(2, '0')} · ${card.name}" title="${card.name}" draggable="false">`).join('')
       populated = true
     }
     dialog.showModal()

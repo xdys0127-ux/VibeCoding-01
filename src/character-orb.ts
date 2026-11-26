@@ -1,4 +1,5 @@
 import { createOrbTiltControl } from './orb-tilt'
+import { publicAsset } from './public-asset'
 
 const icon = (paths: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`
 
@@ -12,7 +13,7 @@ async function loadCharacter(): Promise<CharacterImages> {
     await image.decode()
     return image
   }
-  const [original, expression] = await Promise.all([load('/orb/reference-1.jpg'), load('/orb/reference-5.jpg')])
+  const [original, expression] = await Promise.all([load(publicAsset('orb/reference-1.jpg')), load(publicAsset('orb/reference-5.jpg'))])
   const base = document.createElement('canvas')
   base.width = original.naturalWidth; base.height = original.naturalHeight
   const context = base.getContext('2d')!

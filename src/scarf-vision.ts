@@ -1,5 +1,6 @@
 import type { WaterPoint } from './water-touch-tracking'
 import type { ScarfFace } from './scarf-model'
+import { publicAsset } from './public-asset'
 export type ScarfFeatures = { hands: boolean; face: boolean }
 export type ScarfVisionResult = { landmarks: WaterPoint[][]; face?: ScarfFace | null; duration: number }
 type Callbacks = {
@@ -24,7 +25,7 @@ export function createScarfVision(callbacks: Callbacks) {
     if (closed) return
     const version = ++epoch
     try {
-      const task = new Worker('/vision/scarf-vision-worker.js', { type: 'classic', name: 'Scarf hands and face' }); worker = task
+      const task = new Worker(publicAsset('vision/scarf-vision-worker.js'), { type: 'classic', name: 'Scarf hands and face' }); worker = task
       task.onmessage = event => {
         if (closed || version !== epoch) return
         const data = event.data

@@ -8,7 +8,7 @@
         "tips": 10,
         "hands": 2,
         "track": "live",
-        "time": 2.16018,
+        "time": 2.031567,
         "requests": 1,
         "note": ""
       },
@@ -17,7 +17,7 @@
         "tips": 10,
         "hands": 2,
         "track": "live",
-        "time": 5.662322,
+        "time": 5.533302,
         "requests": 1,
         "note": ""
       }
@@ -32,7 +32,7 @@
         "tips": 10,
         "hands": 2,
         "track": "live",
-        "time": 0.27987,
+        "time": 0.279168,
         "requests": 1,
         "note": ""
       },
@@ -41,7 +41,7 @@
         "tips": 10,
         "hands": 2,
         "track": "live",
-        "time": 2.483607,
+        "time": 2.481159,
         "requests": 1,
         "note": ""
       }
@@ -53,7 +53,7 @@
         "tips": 0,
         "hands": 0,
         "track": "live",
-        "time": 0.094111,
+        "time": 0.097437,
         "requests": 1,
         "note": "카메라 영상은 유지 중이에요. 손 인식 재연결을 누르거나 마우스·터치로 물결을 만들어보세요."
       },
@@ -62,7 +62,7 @@
         "tips": 10,
         "hands": 2,
         "track": "live",
-        "time": 0.389852,
+        "time": 0.394301,
         "requests": 1,
         "note": ""
       }
@@ -82,7 +82,7 @@
       },
       "layout": {
         "x": 52.03125,
-        "y": 770,
+        "y": 767,
         "width": 285.9375,
         "height": 56
       }
@@ -102,7 +102,7 @@
       },
       "layout": {
         "x": 52.03125,
-        "y": 770,
+        "y": 767,
         "width": 285.9375,
         "height": 56
       }

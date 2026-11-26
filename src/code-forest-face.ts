@@ -1,11 +1,12 @@
 import type { ScarfFace } from './scarf-model'
+import { publicAsset } from './public-asset'
 
 /** Optional hood alignment cannot stop the hand worker or the camera stream. */
 export function createForestFace(result: (face: ScarfFace | null) => void) {
   let worker: Worker | null=null, closed=false, ready=false, busy=false, timer=0,last=-Infinity,frame=-1
   const close=()=>{closed=true;clearTimeout(timer);worker?.terminate();worker=null;ready=busy=false}
   try {
-    worker=new Worker('/vision/forest-face-worker.js',{type:'classic',name:'Code Forest hood'})
+    worker=new Worker(publicAsset('vision/forest-face-worker.js'),{type:'classic',name:'Code Forest hood'})
     worker.onmessage=event=>{
       if(closed)return
       if(event.data.type==='ready'){clearTimeout(timer);ready=true}

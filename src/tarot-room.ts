@@ -6,7 +6,10 @@ import meanings from './assets/tarot-meanings.json'
 import { characters } from './characters'
 import { CHARACTER_INK_COLORS } from './salon-colors'
 import { createConstellationDrawing } from './constellation-drawing'
+import { publicAsset } from './public-asset'
 
+const pages = import.meta.env.MODE === 'pages'
+const localServerNote = '친구와 함께 입장하려면 워크숍을 로컬 서버에서 열어 주세요.'
 const icons = {
   star: '<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/>',
   map: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/>',
@@ -42,6 +45,13 @@ export function createTarotRoomExample(container: HTMLElement) {
   const $ = <T extends HTMLElement>(selector: string) => container.querySelector<T>(selector)!
   const page = $('.salon-page'), canvas = $<HTMLCanvasElement>('.salon-canvas'), entry = $('.salon-entry'), form = $<HTMLFormElement>('.salon-entry-card')
   const nickname = $<HTMLInputElement>('#salon-nickname'), enter = $<HTMLButtonElement>('.salon-enter'), action = $<HTMLButtonElement>('.salon-action')
+  const invite = $<HTMLButtonElement>('.salon-invite')
+  if (pages) {
+    $('.salon-entry-card .start-description').hidden = true
+    $('label[for="salon-nickname"]').hidden = nickname.hidden = enter.hidden = true
+    nickname.disabled = invite.disabled = true
+    $('#salon-entry-note').textContent = localServerNote
+  }
   const result = $<HTMLDialogElement>('.salon-result'), share = $<HTMLDialogElement>('.salon-share'), tutorial = document.querySelector<HTMLDialogElement>('#experience-tutorial')!
   const joystick = $('.salon-joystick'), joyHandle = $('.salon-joy-handle')
   const drawing = createConstellationDrawing(page, send, () => canvas.focus({ preventScroll: true }))
@@ -145,18 +155,18 @@ export function createTarotRoomExample(container: HTMLElement) {
     sceneLoading = true
     try {
       const module = await import('./salon-scene'); scene = module.createSalonScene(canvas, $('.salon-labels'))
-      scene.resize(); scene.setState(state, selfId); enter.disabled = false; enter.textContent = '상담소 들어가기'; start()
-    } catch (error) { console.error('Salon scene failed', error); $('#salon-entry-note').textContent = '3D 화면을 불러오지 못했어요. 브라우저를 새로고침해 주세요.' }
+      scene.resize(); scene.setState(state, selfId); enter.disabled = pages; enter.textContent = '상담소 들어가기'; start()
+    } catch (error) { console.error('Salon scene failed', error); if (!pages) $('#salon-entry-note').textContent = '3D 화면을 불러오지 못했어요. 브라우저를 새로고침해 주세요.' }
     finally { sceneLoading = false }
   }
   function leave(message = '입장할 때마다 새로운 옷의 캐릭터를 만나요.') {
     connectionAttempt++; stopInput(); clearInterval(inputTimer); clearTimeout(joinTimer)
     const old = socket; socket = null; old?.close(1000, 'Leaving room')
     selfId = ''; state = emptyState(); scene?.setState(state, selfId); result.close(); share.close(); drawing.close(); setFollowView(false); cancelAnimationFrame(popupFrame)
-    enter.disabled = !scene; enter.textContent = '상담소 들어가기'; $('#salon-entry-note').textContent = message; updateUI()
+    enter.disabled = pages || !scene; enter.textContent = '상담소 들어가기'; $('#salon-entry-note').textContent = pages ? localServerNote : message; updateUI()
   }
   function join() {
-    const name = nickname.value.trim(); if (!name || !scene) return
+    const name = nickname.value.trim(); if (pages || !name || !scene) return
     leave(); const attempt = ++connectionAttempt; ownNickname = name
     enter.disabled = true; enter.textContent = '문을 여는 중…'; $('#salon-entry-note').textContent = '친구들이 있는 공간에 연결하고 있어요.'
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/salon-socket`); socket = ws
@@ -249,8 +259,8 @@ export function createTarotRoomExample(container: HTMLElement) {
       const card = cards.find(c => c.id === value); if (!card) return
       heading.textContent = '오늘, 나에게 온 한 장'
       const flip = document.createElement('div'); flip.className = 'salon-tarot-flip'
-      const back = new Image(); back.src = '/tarot/back.webp'; back.alt = '타로 카드 뒷면'; back.className = 'salon-tarot-back'
-      const front = new Image(); front.src = card.image; front.alt = card.name; front.className = 'salon-tarot-front'
+      const back = new Image(); back.src = publicAsset('tarot/back.webp'); back.alt = '타로 카드 뒷면'; back.className = 'salon-tarot-back'
+      const front = new Image(); front.src = publicAsset(card.image); front.alt = card.name; front.className = 'salon-tarot-front'
       flip.append(back, front); body.append(flip)
       const title = document.createElement('strong'); title.textContent = card.name; const meaning = document.createElement('p'); meaning.textContent = meanings.find(m => m.id === value)?.meaning ?? ''
       body.append(title, meaning); requestAnimationFrame(() => requestAnimationFrame(() => flip.classList.add('is-revealed')))
@@ -275,8 +285,8 @@ export function createTarotRoomExample(container: HTMLElement) {
   const closeResult = () => { result.close(); cancelAnimationFrame(popupFrame); canvas.focus({ preventScroll: true }) }
   $('.salon-result-close').addEventListener('click', closeResult); $('.salon-result-done').addEventListener('click', closeResult)
   result.addEventListener('close', () => { cancelAnimationFrame(popupFrame); canvas.focus({ preventScroll: true }) })
-  $('.salon-invite').addEventListener('click', async () => {
-    stopInput(); const input = $<HTMLInputElement>('.salon-share input'); input.value = `${location.origin}/#tarot-room`; $('.salon-share small').textContent = ''
+  invite.addEventListener('click', async () => {
+    stopInput(); const input = $<HTMLInputElement>('.salon-share input'); input.value = new URL('#tarot-room', location.href).href; $('.salon-share small').textContent = ''
     share.showModal()
     if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
       try { const response = await fetch('/api/salon-info'); const info = await response.json(); if (info.urls?.length) input.value = info.urls[0] } catch { $('.salon-share small').textContent = '서버의 네트워크 주소를 확인해주세요.' }

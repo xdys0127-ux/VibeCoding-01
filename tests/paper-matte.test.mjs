@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
+import { createPaperCutMask } from '../src/paper-cut-mask.ts'
 
 const worker = readFileSync(new URL('../public/vision/paper-matte.js', import.meta.url), 'utf8')
 const PaperMatte = runInNewContext(worker + '\nPaperMatte')
@@ -72,4 +73,48 @@ test('light and dark flyaways extend the hair mask along connected strands', () 
     assert.equal(confidence[row+58],0)
     assert.equal(confidence[row+w+55],0)
   }
+})
+
+test('paper cut smooths short contour bumps without closing the space between people', t => {
+  globalThis.ImageData = class {
+    constructor(width, height) { this.data = new Uint8ClampedArray(width*height*4) }
+  }
+  t.after(() => { delete globalThis.ImageData })
+  const w = 320, h = 240
+  const clean = new Uint8Array(w*h), noisy = new Uint8Array(w*h)
+  const edgeNoise = [0, 0, 3, 0, 0, -2, -3, -2, 0]
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const left = 19 + y*.12, right = 155 - y*.12
+    const first = Math.min(x-left, right-x), second = Math.min(x-right-16, 277-x)
+    const edge = Math.max(first, second)
+    const noise = edgeNoise[y % edgeNoise.length]
+    const i = y*w+x
+    clean[i] = Math.max(0, Math.min(255, 132 + edge*58))
+    noisy[i] = Math.max(0, Math.min(255, 132 + (edge+noise)*58))
+  }
+  // A fine, connected detail and a detached speck next to a large head.
+  for (let y = 42; y < 46; y++) for (let x = 232; x < 297; x++) noisy[y*w+x] = 255
+  noisy[75*w+288] = 210
+  const cut = createPaperCutMask(w,h)
+  const reference = cut.update(clean).data.slice()
+  const actual = cut.update(noisy).data
+  let roughness = 0, deviation = 0
+  for (let y = 85; y < 200; y++) {
+    let row = 0, expected = 0, previous = 0, previousExpected = 0
+    for (let x = 0; x < 55; x++) {
+      const p = (y*w+x)*4+3
+      row += actual[p]
+      previous += actual[p-w*4]
+      expected += reference[p]
+      previousExpected += reference[p-w*4]
+    }
+    roughness += Math.abs((row-previous)-(expected-previousExpected))
+    deviation += Math.abs(row-expected)
+    const gap = Math.round(163 - y*.12)
+    assert.ok(actual[(y*w+gap)*4+3] < 8, 'the gap stays open')
+  }
+  assert.ok(roughness / (115*255) < .55, `mean row-to-row contour change: ${roughness / (115*255)} px`)
+  assert.ok(deviation / (115*255) < .65, 'paper stays close to the original outline')
+  assert.ok(actual[(43*w+294)*4+3] > 240, 'connected details survive')
+  assert.equal(actual[(75*w+288)*4+3],0, 'a detached speck does not become a paper island')
 })

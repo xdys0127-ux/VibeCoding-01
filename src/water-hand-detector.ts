@@ -1,5 +1,6 @@
 import type { HandLandmarker, HandLandmarkerResult } from '@mediapipe/tasks-vision'
 import type { WaterPoint } from './water-touch-tracking'
+import { publicAsset } from './public-asset'
 
 type HandDetection = { landmarks: WaterPoint[][]; labels: string[]; duration: number }
 type Callbacks = {
@@ -37,10 +38,10 @@ export function createWaterHandDetector(callbacks: Callbacks) {
     try {
       const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision')
       if (closed || version !== revision) return
-      const files = await FilesetResolver.forVisionTasks('/vision/wasm', false)
+      const files = await FilesetResolver.forVisionTasks(publicAsset('vision/wasm'), false)
       if (closed || version !== revision) return
       local = await HandLandmarker.createFromOptions(files, {
-        baseOptions: { modelAssetPath: '/vision/models/hand_landmarker.task', delegate: 'CPU' },
+        baseOptions: { modelAssetPath: publicAsset('vision/models/hand_landmarker.task'), delegate: 'CPU' },
         runningMode: 'VIDEO', numHands: 2,
         minHandDetectionConfidence: .5, minHandPresenceConfidence: .5, minTrackingConfidence: .5,
       })
@@ -52,7 +53,7 @@ export function createWaterHandDetector(callbacks: Callbacks) {
   function startWorker() {
     try {
       // A public classic script avoids Vite adding `export {}` to a classic worker.
-      const task = new Worker('/vision/water-hand-worker.js', { type: 'classic', name: 'WaterTouch hands' })
+      const task = new Worker(publicAsset('vision/water-hand-worker.js'), { type: 'classic', name: 'WaterTouch hands' })
       worker = task
       task.onmessage = event => {
         if (closed || task !== worker) return

@@ -235,7 +235,7 @@ try {
   await page.getByRole('link', { name: '예제 홈으로' }).click()
   await page.locator('.workshop-home').waitFor()
   assert.equal(await page.evaluate(() => studioQA.streams.at(-1).getTracks()[0].readyState), 'ended')
-  await page.locator('.workshop-example[href="#pixel-studio"]').click()
+  await page.locator('.workshop-example[href="#pixel-studio"]').dblclick()
   await page.locator('.ps-header').waitFor()
   assert.equal((await saved(page)).layouts.garden.objects.length, 1)
   await page.locator('.ps-spaces [data-space="room"]').click()

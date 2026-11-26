@@ -1,4 +1,5 @@
 import type { RubberLandmarks, RubberPoint } from './rubber-face-model'
+import { publicAsset } from './public-asset'
 
 export type RubberFeatures = { face: boolean; hands: boolean }
 type Frame = { face: RubberPoint[] | null; hands: RubberLandmarks[]; available: RubberFeatures; duration: number }
@@ -31,7 +32,7 @@ export function createRubberVision(callbacks: Callbacks) {
 
   function start() {
     try {
-      const task = new Worker('/vision/rubber-face-worker.js', { type: 'classic', name: 'Rubber face and hands' })
+      const task = new Worker(publicAsset('vision/rubber-face-worker.js'), { type: 'classic', name: 'Rubber face and hands' })
       worker = task
       task.onmessage = ({ data }) => {
         if (task !== worker) return

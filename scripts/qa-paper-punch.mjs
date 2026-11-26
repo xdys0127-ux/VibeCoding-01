@@ -15,8 +15,10 @@ async function checkSpread(page, spread) {
   await page.waitForFunction(expected => {
     const art = document.querySelector('.paper-art')
     const box = art.getBoundingClientRect()
-    return art.closest('.paper-page').dataset.spread === expected &&
-      box.x === 0 && box.y === 0 && box.width === innerWidth && box.height === innerHeight &&
+    const stage = art.closest('.paper-page')
+    const bounds = stage.getBoundingClientRect()
+    return stage.dataset.spread === expected &&
+      box.x === bounds.x && box.y === bounds.y && box.width === bounds.width && box.height === bounds.height &&
       Math.abs(art.width / art.height * box.height - box.width) <= 2
   }, spread)
 }
@@ -31,16 +33,17 @@ async function checkCameraControls(page) {
     const timer = document.querySelector('.paper-timer').getBoundingClientRect()
     const help = document.querySelector('.paper-help button').getBoundingClientRect()
     const menu = document.querySelector('.examples-home-link').getBoundingClientRect()
+    const stage = dock.closest('.paper-page').getBoundingClientRect()
     return {
-      centered: Math.abs(center(shutter) - innerWidth / 2) <= 1 && left.right < shutter.left && right.left > shutter.right &&
+      centered: Math.abs(center(shutter) - center(stage)) <= 1 && left.right < shutter.left && right.left > shutter.right &&
         Math.abs(center(shutter) - center(left) - (center(right) - center(shutter))) <= 1 &&
-        placement.left >= 0 && placement.right < left.left && right.right < editor.left && editor.right <= innerWidth,
+        placement.left >= stage.left && placement.right < left.left && right.right < editor.left && editor.right <= stage.right,
       touchTargets: buttons.every(button => button.offsetWidth >= 44 && button.offsetHeight === button.offsetWidth &&
         getComputedStyle(button).borderRadius === '50%') && shutter.width > left.width,
       transparent: getComputedStyle(dock).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         document.elementFromPoint((left.right + shutter.left)/2, y)?.matches('.paper-art'),
-      top: close.left >= 0 && close.bottom < shutter.top && close.right < timer.left && timer.right < help.left &&
-        timer.top === close.top && timer.width >= 44 && help.right < menu.left,
+      top: close.left >= stage.left && close.bottom < shutter.top && close.right < timer.left && timer.right < help.left &&
+        timer.top === close.top && timer.width >= 44 && (help.right < menu.left || help.top >= menu.bottom),
     }
   })
   assert.ok(Object.values(result).every(Boolean), 'camera controls: ' + JSON.stringify(result))
@@ -72,8 +75,9 @@ async function checkTimedPhoto(page) {
   })
   const downloadReady = page.waitForEvent('download')
   await timer.click()
-  const box = await countdown.boundingBox(), viewport = page.viewportSize()
-  assert.ok(Math.abs(box.x + box.width / 2 - viewport.width / 2) < 1 && Math.abs(box.y + box.height / 2 - viewport.height / 2) < 1)
+  const box = await countdown.boundingBox(), stage = await art.boundingBox()
+  assert.ok(Math.abs(box.x + box.width / 2 - stage.x - stage.width / 2) < 1 &&
+    Math.abs(box.y + box.height / 2 - stage.y - stage.height / 2) < 1)
   await art.focus()
   await page.keyboard.press('ArrowRight')
   const finalFrame = await art.evaluate(c => c.toDataURL('image/jpeg', .94))
@@ -604,8 +608,32 @@ try {
         headMisses.push([rawMisses,paddedMisses])
         lowerJoins.push([upper,lower])
       }
+      // Replay a closer camera view of the windblown hair, with the same crop
+      // on its reference matte so detail and background can be measured.
+      const crop = [photo.width * .51, photo.height * .10, photo.width * .25, photo.width * .25 * h/w]
+      scene.drawImage(photo,...crop,0,0,w,h)
+      const [sx, sy, sw, sh] = crop
+      alpha.drawImage(matte,sx*matte.width/photo.width,sy*matte.height/photo.height,
+        sw*matte.width/photo.width,sh*matte.height/photo.height,0,0,w,h)
+      time += 500
+      let closeMask
+      for (let n=0;n<3;n++) {
+        const image = await createImageBitmap(scene.canvas)
+        const result = await send({type:'frame',image,timestamp:time},[image])
+        result.bodyFrame?.close(); closeMask = result.mask; time += 110
+      }
+      const closeTruth = alpha.getImageData(0,0,w,h).data
+      const closeCut = bodyCut.update(closeMask.data).data
+      let head = 0, retained = 0
+      for (let y=0;y<.80*h;y++) for (let x=0;x<.73*w;x++) {
+        const j = (y*w+x)*4
+        if (closeTruth[j] < 128) continue
+        head++
+        if (closeCut[j+3] >= 128) retained++
+      }
+      const closeHead = retained / head
       photo.close(); matte.close()
-      return {out,outlines,headMisses,lowerJoins}
+      return {out,outlines,headMisses,lowerJoins,closeHead}
     } finally { worker.terminate() }
   })
   console.log('Detail probes', JSON.stringify(details))
@@ -613,6 +641,7 @@ try {
   for (const [iou, nearContour] of details.outlines) {
     assert.ok(iou>.84 && nearContour>.78, `two-person boundary ${iou}, ${nearContour}`)
   }
+  assert.ok(details.closeHead > .94, `close-up retains the head and windblown hair: ${details.closeHead}`)
   for (const [raw,padded] of details.headMisses) assert.ok(padded <= raw*.5, 'paper covers the loose head outline in the paired photograph')
   for (const [upper,lower] of details.lowerJoins) assert.ok(upper === 0 && lower > 300, 'a photographic crowd gets a joined lower edge and detailed upper silhouettes')
   for (const result of details.out) {

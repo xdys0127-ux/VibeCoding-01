@@ -3,6 +3,7 @@ import { createPunchTools, punchEditor } from './paper-punch-tools'
 import { createPaperPhotoCapture } from './paper-photo'
 import { newPaperSeed } from './paper-stock'
 import { createSnowVision } from './snow-vision'
+import { publicAsset } from './public-asset'
 
 const cameraIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7.5h4l1.7-3h6.5l1.8 3h4v12H3z"/><circle cx="12" cy="13" r="3.7"/></svg>'
 const controlIcon = (paths: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`
@@ -23,7 +24,7 @@ const preparation = [
 async function previewPhoto() {
   const [photo, matte] = await Promise.all(['seaside.jpg', 'seaside-mask.png'].map(async file => {
     const image = new Image()
-    image.src = '/paper-punch/' + file
+    image.src = publicAsset('paper-punch/' + file)
     await image.decode()
     return image
   }))
