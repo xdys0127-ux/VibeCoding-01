@@ -313,6 +313,7 @@ export function forestScene(
     Resident,
     {
       model: ReturnType<typeof makeResidentModel>
+      facing: number
       look: Look
       label: HTMLButtonElement
       emote: HTMLSpanElement
@@ -438,17 +439,33 @@ export function forestScene(
   let lastSightCheck = -1,
     azimuth = 0,
     wasNear = false
-  function draw(people: Resident[], t: number, focused: Resident | null, nearView: boolean) {
-    const w = host.clientWidth,
-      h = host.clientHeight
-    if (!w || !h) return
-    const scale = Math.min(0.8, 740 / Math.max(w, h))
-    const rw = Math.round(w * scale),
-      rh = Math.round(h * scale)
-    if (renderer.domElement.width !== rw || renderer.domElement.height !== rh)
-      renderer.setSize(rw, rh, false)
-    camera.aspect = w / h
-    camera.updateProjectionMatrix()
+  const faceCenter = new T.Vector3(),
+    faceFront = new T.Vector3(),
+    sightLine = new T.Vector3()
+  function frameFace(person: Resident) {
+    const { face } = actors.get(person)!.model
+    const normal = position(person, 1)
+    face.getWorldPosition(faceCenter)
+    face.getWorldDirection(faceFront).projectOnPlane(normal).normalize()
+    const distance = 2.35 / (view.zoom * Math.min(1, camera.aspect))
+    // Stay in front even beside a tree: try a higher view, then pull in before the obstacle.
+    let bestDistance = 0
+    for (const rise of [0.22, 0.55, 0.95]) {
+      sightLine.copy(faceFront).addScaledVector(normal, rise).normalize()
+      sight.set(faceCenter, sightLine)
+      sight.far = distance + 0.09
+      const hit = sight.intersectObjects(scenery, true)[0]
+      const clearDistance = hit ? Math.max(0.13, hit.distance - 0.09) : distance
+      if (clearDistance > bestDistance) {
+        camera.position.copy(faceCenter).addScaledVector(sightLine, clearDistance)
+        bestDistance = clearDistance
+      }
+      if (!hit) break
+    }
+    camera.up.copy(normal)
+    camera.lookAt(faceCenter)
+  }
+  function framePlanet(t: number, nearView: boolean) {
     const distance =
       3.3 +
       (nearView ? 4.2 : 9.1) /
@@ -481,8 +498,27 @@ export function forestScene(
       .addScaledVector(eyeDirection.applyAxisAngle(normal, azimuth), eyeDistance)
     camera.up.copy(north)
     camera.lookAt(target)
-    camera.updateMatrixWorld()
-    sky(t)
+  }
+  let previousDrawTime = 0
+  function draw(
+    people: Resident[],
+    t: number,
+    tracked: Resident | null,
+    council: boolean,
+    holdCamera: boolean,
+  ) {
+    const w = host.clientWidth,
+      h = host.clientHeight
+    if (!w || !h) return
+    const scale = Math.min(0.8, 740 / Math.max(w, h))
+    const rw = Math.round(w * scale),
+      rh = Math.round(h * scale)
+    if (renderer.domElement.width !== rw || renderer.domElement.height !== rh)
+      renderer.setSize(rw, rh, false)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
+    const dt = Math.max(0, t - previousDrawTime)
+    previousDrawTime = t
     for (const [person, a] of actors)
       if (!people.includes(person)) {
         scene.remove(a.model.root)
@@ -507,19 +543,19 @@ export function forestScene(
         label.className = 'fp-label'
         emote.className = 'fp-emote'
         if (!actor) host.append(label, emote)
-        actor = { model, look: person.look, label, emote }
+        actor = { model, facing: actor?.facing ?? person.heading, look: person.look, label, emote }
         actors.set(person, actor)
       }
       const base = position(person, 1),
         east = new T.Vector3(Math.cos(person.lon), 0, -Math.sin(person.lon)),
         northward = new T.Vector3().crossVectors(base, east)
-      const forward =
-        person === focused
-          ? camera.position.clone().projectOnPlane(base).normalize()
-          : east
-              .multiplyScalar(Math.cos(person.heading))
-              .addScaledVector(northward, Math.sin(person.heading))
-              .normalize()
+      if (person === tracked) {
+        const delta = person.heading - actor.facing
+        actor.facing += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.exp(-dt * 12))
+      } else actor.facing = person.heading
+      const forward = east
+        .multiplyScalar(Math.cos(actor.facing))
+        .addScaledVector(northward, Math.sin(actor.facing))
       const root = actor.model.root
       actor.model.shell.visible = person.bubble
       const water = world.sample(person.lon, person.lat).water
@@ -535,6 +571,15 @@ export function forestScene(
         new T.Matrix4().makeBasis(new T.Vector3().crossVectors(base, forward), base, forward),
       )
       actor.model.pose(t + person.heading, person.mood, person.talk)
+    }
+    if (tracked) {
+      wasNear = false
+      if (!holdCamera) frameFace(tracked)
+    } else framePlanet(t, council)
+    camera.updateMatrixWorld()
+    sky(t)
+    for (const [person, actor] of actors) {
+      const base = position(person, 1)
       const visible = base.dot(camera.position) > radius
       actor.label.hidden = !visible
       const placeLabel = (el: HTMLElement, height: number) => {

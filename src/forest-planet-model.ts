@@ -87,6 +87,9 @@ export function makeResidentModel({ animal, feature, look }: Appearance) {
   const body = joint(root),
     head = joint(body.group, [0, 1.19, 0])
   const eyes = joint(head.group, [0, 0.077, 0])
+  const face = new T.Object3D()
+  face.position.set(0, 0.06, 0.39)
+  head.group.add(face)
   const brows = [-1, 1].map((side) => {
     const brow = joint(head.group, [side * 0.168, 0.173, 0.372])
     brow.piece('oval', ink, [0, 0, 0], [0.056, 0.016, 0.018])
@@ -443,5 +446,5 @@ export function makeResidentModel({ animal, feature, look }: Appearance) {
       if (obj instanceof T.Mesh) obj.geometry.dispose()
     })
   }
-  return { root, pose, dispose, shell }
+  return { root, face, pose, dispose, shell }
 }

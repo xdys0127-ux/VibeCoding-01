@@ -121,7 +121,7 @@ export function createForestPlanet(panel: HTMLElement) {
   const hint = (s: string) => {
     q('.fp-note').textContent = s
   }
-  const normalHint = () => hint('주민을 누르면 산책을 따라가요. 빈 곳을 드래그해 행성을 돌려 보세요.')
+  const normalHint = () => hint('주민을 누르면 얼굴을 따라가요. 배경을 누르면 행성 전체로 돌아와요.')
   normalHint()
   const mood = (p: Resident, m: Mood, seconds = 4) => {
     p.mood = m
@@ -212,7 +212,7 @@ export function createForestPlanet(panel: HTMLElement) {
           scene.view.lon = tracked.lon
           scene.view.lat = tracked.lat
         }
-        scene.draw(people, time, chat, !!tracked || !!council)
+        scene.draw(people, time, tracked, !!council, !!dragged && tracked === dragged)
         if (tracked && !chat) updateShoreButton(tracked)
       }
     }
@@ -320,9 +320,13 @@ export function createForestPlanet(panel: HTMLElement) {
     if (chat) chat.talk = false
     chat = null
     tracked = null
+    tapped = undefined
     bubble.hidden = true
     q('.fp-follow').hidden = true
-    if (scene) Object.assign(scene.view, returnView)
+    if (scene) {
+      Object.assign(scene.view, returnView)
+      scene.draw(people, time, null, false, false)
+    }
   }
   function gifts(p: Resident) {
     open(p.name + '에게 줄 선물')
@@ -761,7 +765,7 @@ export function createForestPlanet(panel: HTMLElement) {
     return Math.hypot(a.x - b.x, a.y - b.y)
   }
   stage.onpointerdown = (e) => {
-    if (!scene || chat || council) return
+    if (!scene || council || e.button !== 0) return
     stage.setPointerCapture(e.pointerId)
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (touches.size > 1) {
@@ -772,6 +776,8 @@ export function createForestPlanet(panel: HTMLElement) {
     down = dig ? undefined : (scene.labeled(e.target) ?? scene.at(e.clientX, e.clientY))
     if (
       !dig &&
+      !chat &&
+      !down &&
       tracked &&
       tapped === tracked &&
       performance.now() - lastTap < 500 &&
@@ -791,6 +797,10 @@ export function createForestPlanet(panel: HTMLElement) {
     if (!old || !scene) return
     const before = touches.size === 2 ? span() : 0
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (chat) {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 4) moved = true
+      return
+    }
     if (before) {
       zoom(span() / Math.max(1, before))
       return
@@ -803,8 +813,7 @@ export function createForestPlanet(panel: HTMLElement) {
       const p = scene.ground(e.clientX, e.clientY)
       if (p && clearPath(dragged, p, (point) => scene!.canTravel(dragged!, point)))
         Object.assign(dragged, p)
-    } else {
-      if (tracked) unfollow()
+    } else if (!tracked) {
       scene.view.lon -= ((e.clientX - old.x) * 0.009) / scene.view.zoom
       scene.view.lat = Math.max(
         -1.5,
@@ -814,6 +823,13 @@ export function createForestPlanet(panel: HTMLElement) {
   }
   stage.onpointerup = (e) => {
     if (!touches.delete(e.pointerId) || !scene) return
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 4) moved = true
+    if (!moved && tracked && !down) {
+      unfollow()
+      normalHint()
+      return
+    }
+    if (chat) return
     const p = scene.ground(e.clientX, e.clientY)
     if (
       dragged &&
