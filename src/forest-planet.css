@@ -13,30 +13,6 @@
 .fp [hidden] {
   display: none !important;
 }
-.fp-stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 12px 23px, #fffbd7 95%, transparent),
-    radial-gradient(2px 2px at 72px 46px, #fbfffc 95%, transparent),
-    radial-gradient(1px 1px at 52px 33px, #686588 95%, transparent);
-  background-size:
-    113px 91px,
-    157px 133px,
-    83px 77px;
-  pointer-events: none;
-}
-.fp-stars:after {
-  content: '';
-  position: absolute;
-  width: 78%;
-  height: 32%;
-  top: 36%;
-  left: 11%;
-  border: 2px dashed #fff7d6a6;
-  border-radius: 50%;
-  transform: rotate(-19deg);
-}
 .fp-stage {
   position: absolute;
   inset: 0;
@@ -411,4 +387,110 @@
   border: 1px solid #9e917d;
   border-radius: 6px;
   padding: 0 4px;
+}
+.fp-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.fp[data-season='겨울'] {
+  background: radial-gradient(ellipse at 51% 50%, #e6efec, #adc9d7 66%, #a2aec9);
+}
+.fp[data-season='가을'] {
+  background: radial-gradient(ellipse at 65% 27%, #ffe9c6, #e4ceb1 38%, #98baca);
+}
+.fp[data-season='여름'] {
+  background:
+    radial-gradient(circle at 76% 19%, #fff9bd 0 2.7%, #fff4b68c 3% 5%, #fff0aa2e 9%, transparent 27%),
+    linear-gradient(155deg, #6ebadd, #b9e7e1 65%, #e7e7bd);
+}
+.fp[data-sky='노을'] {
+  background: radial-gradient(ellipse at 20% 73%, #ffe7b1, #e7b99e 42%, #979bbd);
+}
+.fp[data-sky='밤'] {
+  background:
+    linear-gradient(
+      151deg,
+      transparent 33%,
+      #867baa20 41%,
+      #a3a9c02b 44%,
+      #736e9d22 48%,
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 55% 54%, #425874, #283957 60%, #18233c);
+}
+.fp-follow,
+.fp-council {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  text-align: center;
+  padding: 8px 11px;
+}
+.fp-follow strong,
+.fp-council span {
+  display: block;
+  margin: 0 0 5px;
+}
+.fp-follow div,
+.fp-talk footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.fp-follow button,
+.fp-council button,
+.fp-talk footer button {
+  font: inherit;
+  color: inherit;
+  background: #ecedce;
+  border: 1px solid #858c71;
+  border-radius: 3px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.fp-talk footer {
+  margin-top: 7px;
+  border-top: 1px solid #d6d2b9;
+  padding-top: 5px;
+}
+.fp-talk footer button {
+  font-size: 12px;
+  padding: 4px 7px;
+  min-height: 29px;
+}
+.fp:has(.fp-follow:not([hidden]), .fp-council:not([hidden])) .fp-hud {
+  visibility: hidden;
+}
+.fp [data-do='music'][aria-pressed='true'] {
+  background: #c7dab0;
+}
+.fp-dialog select {
+  width: 100%;
+  padding: 6px;
+  background: #fffae8;
+  color: inherit;
+}
+@media (max-width: 570px) {
+  .fp-hud nav button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .fp-follow {
+    width: max-content;
+  }
+  .fp-follow button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .fp-zoom button {
+    min-width: 30px;
+  }
 }

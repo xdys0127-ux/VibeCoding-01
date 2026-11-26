@@ -1,7 +1,7 @@
 import type { Place } from './forest-planet-world'
 
-// Maximum half-width of the posed resident, including headset cups, in scene units.
-export const residentRadius = 0.28
+// Maximum half-width of the posed resident, including the marine travel bubble, in scene units.
+export const residentRadius = 0.21
 
 export function groundPoint({ lon, lat }: Place) {
   const c = Math.cos(lat)

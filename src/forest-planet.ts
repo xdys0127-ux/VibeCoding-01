@@ -1,17 +1,38 @@
 import './forest-planet.css'
-import { pick, names, species, makeWorld, sharedMoods, chats } from './forest-planet-world'
+import {
+  pick,
+  names,
+  species,
+  makeWorld,
+  sharedMoods,
+  chats,
+  isMarine,
+  landSpecies,
+  seaSpecies,
+} from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
 import type { forestScene, Resident } from './forest-planet-scene'
-import { naturalLook, accessories, tops, swatches } from './forest-planet-look'
+import {
+  naturalLook,
+  accessories,
+  tops,
+  swatches,
+  eyeStyles,
+  noseStyles,
+  mouthStyles,
+} from './forest-planet-look'
 import type { Appearance, Look } from './forest-planet-look'
+import { planetMusic } from './forest-planet-music'
 import { clearPath } from './forest-planet-path'
 
 export function createForestPlanet(panel: HTMLElement) {
-  panel.innerHTML = `<main class="fp"><div class="fp-stars"></div><div class="fp-stage" aria-label="드래그로 돌리는 주민 행성"></div>
+  panel.innerHTML = `<main class="fp"><canvas class="fp-sky" aria-hidden="true"></canvas><div class="fp-stage" aria-label="드래그로 돌리는 주민 행성"></div>
     <header class="fp-card fp-weather"><small>행성 관측 일지</small><strong></strong><span></span></header>
-    <div class="fp-zoom"><span class="fp-help"></span><button data-do="in" aria-label="확대">＋</button><button data-do="out" aria-label="축소">−</button></div>
-    <div class="fp-hud"><div class="fp-note" role="status"></div><nav aria-label="행성 도구"><button data-do="list">♧ 주민 <b></b></button><button data-do="dig" aria-pressed="false">⚒ 삽</button><button data-do="apply">＋ 입주 신청</button></nav></div>
-    <section class="fp-card fp-talk" hidden><b></b><p></p><div></div></section>
+    <div class="fp-zoom"><span class="fp-help"></span><button data-do="music" aria-label="배경음악 켜기" aria-pressed="false">♫</button><button data-do="in" aria-label="확대">＋</button><button data-do="out" aria-label="축소">−</button></div>
+    <div class="fp-hud"><div class="fp-note" role="status"></div><nav aria-label="행성 도구"><button data-do="list">♧ 주민 <b></b></button><button data-do="dig" aria-pressed="false">⚒ 삽</button><button data-do="assembly">주민 회의</button><button data-do="apply">＋ 입주 신청</button></nav></div>
+    <section class="fp-card fp-follow" hidden><strong></strong><div><button data-do="speak">대화하기</button><button data-do="wear">옷장</button><button data-do="gift">선물</button><button data-do="shell" hidden>버블</button><button data-do="shore" hidden>육지 나들이</button><button data-do="unfollow">전체 보기</button></div></section>
+    <section class="fp-card fp-talk" hidden><b></b><p></p><div class="fp-choices"></div><footer><button data-do="wear">옷 갈아입기</button><button data-do="gift">선물 주기</button><button data-do="assembly">주민 회의</button></footer></section>
+    <section class="fp-card fp-council" hidden><strong>주민 회의</strong><span role="status"></span><button data-do="dismiss">회의 마치기</button></section>
     <dialog class="fp-card fp-dialog"><header><h2></h2><button data-do="close" aria-label="닫기">×</button></header><article></article></dialog></main>`
   const q = <T extends HTMLElement>(s: string) => panel.querySelector<T>(s)!
   const stage = q('.fp-stage'),
@@ -19,7 +40,9 @@ export function createForestPlanet(panel: HTMLElement) {
     article = q('article'),
     bubble = q('.fp-talk')
   const world = makeWorld(),
-    origin = world.location()
+    origin = world.plaza
+  const music = planetMusic(world.season)
+  let soundWanted = false
   q('.fp-weather strong').textContent = world.season + '의 작은 별'
   q('.fp-weather span').textContent = world.regions.join(' · ')
   let active = false,
@@ -36,6 +59,16 @@ export function createForestPlanet(panel: HTMLElement) {
     score = 0,
     story = chats[0],
     returnView = { ...origin, zoom: 1 }
+  let tracked: Resident | null = null
+  type Seat = {
+    p: Resident
+    home: Place
+    heading: number
+    hadBubble: boolean
+    entry: Place
+    seat: Place
+  }
+  let council: { elapsed: number; seats: Seat[] } | null = null
   let meeting: { a: Resident; b: Resident; end: number; headingA: number; headingB: number } | null =
     null
   let stream: MediaStream | null = null,
@@ -52,6 +85,8 @@ export function createForestPlanet(panel: HTMLElement) {
       ...place,
       name,
       animal,
+      bubble: false,
+      affection: 0,
       feature,
       mood: '보통',
       talk: false,
@@ -63,7 +98,7 @@ export function createForestPlanet(panel: HTMLElement) {
     q('nav b').textContent = String(people.length)
     return person
   }
-  const available = [...species]
+  const available = [...landSpecies]
   for (let i = 0; i < 3; i++) {
     let place = origin
     const center = i === 1 ? people[0] : origin
@@ -77,16 +112,16 @@ export function createForestPlanet(panel: HTMLElement) {
         break
     }
     add(
-      available.splice(Math.floor(Math.random() * available.length), 1)[0],
+      i === 2 ? pick(seaSpecies) : available.splice(Math.floor(Math.random() * available.length), 1)[0],
       '',
       names[i + Math.floor(Math.random() * 3) * 3],
-      place,
+      i === 2 ? world.oceanNear(origin) : place,
     )
   }
   const hint = (s: string) => {
     q('.fp-note').textContent = s
   }
-  const normalHint = () => hint('행성을 드래그하고 주민을 두 번 눌러 대화하세요.')
+  const normalHint = () => hint('주민을 누르면 산책을 따라가요. 빈 곳을 드래그해 행성을 돌려 보세요.')
   normalHint()
   const mood = (p: Resident, m: Mood, seconds = 4) => {
     p.mood = m
@@ -99,7 +134,7 @@ export function createForestPlanet(panel: HTMLElement) {
       lat = p.lat + Math.sin(p.heading) * dt * speed
     if (
       Math.abs(lat) > 1.42 ||
-      !scene!.canStand({ lon, lat }) ||
+      !scene!.canTravel(p, { lon, lat }) ||
       scene!.holes.some((h) => scene!.near(h.place, { lon, lat }) < 0.065)
     ) {
       p.heading += 1.8
@@ -124,6 +159,20 @@ export function createForestPlanet(panel: HTMLElement) {
   }
   function advance(dt: number) {
     time += dt
+    if (council) {
+      council.elapsed += dt
+      let seated = 0
+      for (const [i, r] of council.seats.entries()) {
+        const progress = Math.min(1, Math.max(0, (council.elapsed - i * 0.06) / 1.5))
+        r.p.lon = r.entry.lon + (r.seat.lon - r.entry.lon) * progress
+        r.p.lat = r.entry.lat + (r.seat.lat - r.entry.lat) * progress
+        r.p.talk = progress === 1
+        if (r.p.talk) seated++
+      }
+      const count = seated + ' / ' + people.length + '명 모임'
+      if (q('.fp-council span').textContent !== count) q('.fp-council span').textContent = count
+      return
+    }
     for (const p of people) {
       if (p.until < time) p.mood = '보통'
       if (!locked(p)) walk(p, dt)
@@ -145,7 +194,8 @@ export function createForestPlanet(panel: HTMLElement) {
     if (time >= nextArrival) {
       nextArrival = time + 45 + Math.random() * 55
       if (people.length < 12 && Math.random() < 0.7) {
-        const p = add(pick(species), '', pick(names), scene!.arrival(scene!.view))
+        const animal = pick(species),
+          p = add(animal, '', pick(names), scene!.arrival(scene!.view, animal))
         hint(p.name + ' 주민이 이사 왔어요!')
       }
     }
@@ -156,8 +206,15 @@ export function createForestPlanet(panel: HTMLElement) {
     if (!last || now - last >= 33) {
       const dt = last ? Math.min(0.09, (now - last) / 1000) : 0
       last = now
-      if (!dialog.open) advance(dt)
-      if (!dialog.open) scene.draw(people, time, chat)
+      if (!dialog.open) {
+        advance(dt)
+        if (tracked && tracked !== dragged) {
+          scene.view.lon = tracked.lon
+          scene.view.lat = tracked.lat
+        }
+        scene.draw(people, time, chat, !!tracked || !!council)
+        if (tracked && !chat) updateShoreButton(tracked)
+      }
     }
     frame = requestAnimationFrame(loop)
   }
@@ -189,7 +246,7 @@ export function createForestPlanet(panel: HTMLElement) {
     if (!chat) return
     const line = story[turn]
     bubble.hidden = false
-    q('.fp-talk b').textContent = chat.name + ' · ' + (turn + 1) + '/3'
+    q('.fp-talk b').textContent = chat.name + ' · ♥ ' + chat.affection + ' · ' + (turn + 1) + '/3'
     const reaction =
       turn === 0
         ? ''
@@ -201,7 +258,7 @@ export function createForestPlanet(panel: HTMLElement) {
               ? '그 말은 조금 속상해. '
               : ''
     q('.fp-talk p').textContent = reaction + line[0]
-    const choices = q('.fp-talk div')
+    const choices = q('.fp-choices')
     choices.replaceChildren()
     const items = [1, 2, 3]
     while (items.length) {
@@ -217,10 +274,8 @@ export function createForestPlanet(panel: HTMLElement) {
             hint(
               chat.name + ' 주민이 ' + (score > 0 ? '웃으며 산책을 이어가요.' : '다시 산책을 시작해요.'),
             )
-            chat.talk = false
-            chat = null
-            bubble.hidden = true
-            Object.assign(scene!.view, returnView)
+            chat.affection = Math.min(100, Math.max(0, chat.affection + score))
+            unfollow()
           } else showTurn()
         },
         choices,
@@ -232,13 +287,114 @@ export function createForestPlanet(panel: HTMLElement) {
     if (meeting?.a === p || meeting?.b === p) releaseMeeting(false)
     close()
     setDig(false)
-    returnView = { ...scene.view }
+    track(p)
     chat = p
+    q('.fp-follow').hidden = true
     p.talk = true
-    Object.assign(scene.view, { lon: p.lon, lat: p.lat, zoom: 2.3 })
+    Object.assign(scene.view, { lon: p.lon, lat: p.lat, zoom: 3.05 })
     score = turn = 0
     story = pick(chats)
     showTurn()
+  }
+  function track(p: Resident) {
+    if (!scene || council) return
+    if (!tracked) returnView = { ...scene.view }
+    updateShoreButton(p)
+    setDig(false)
+    tracked = p
+    Object.assign(scene.view, { lon: p.lon, lat: p.lat, zoom: 2.75 })
+    const follow = q('.fp-follow')
+    follow.hidden = false
+    q('.fp-follow strong').textContent = p.name + ' · ' + p.animal + ' · ♥ ' + p.affection
+    const button = q<HTMLButtonElement>('[data-do=shell]')
+    button.hidden = !isMarine(p.animal)
+    button.textContent = p.bubble ? '버블 벗기' : '버블 쓰기'
+  }
+  function updateShoreButton(p: Resident) {
+    const button = q<HTMLButtonElement>('[data-do=shore]')
+    button.hidden = !isMarine(p.animal) || !p.bubble
+    const title = world.sample(p.lon, p.lat).ocean ? '육지 나들이' : '바다로 돌아가기'
+    if (button.textContent !== title) button.textContent = title
+  }
+  function unfollow() {
+    if (chat) chat.talk = false
+    chat = null
+    tracked = null
+    bubble.hidden = true
+    q('.fp-follow').hidden = true
+    if (scene) Object.assign(scene.view, returnView)
+  }
+  function gifts(p: Resident) {
+    open(p.name + '에게 줄 선물')
+    const status = document.createElement('p')
+    status.textContent = '호감도 ♥ ' + p.affection
+    article.append(status)
+    for (const item of ['조개껍데기', ...accessories]) {
+      const worn = p.look.accessories.find((a) => a === item)
+      const b = rowButton(item + (worn ? ' · 착용 중' : ''), () => {
+        const a = accessories.find((a) => a === item)
+        if (a) p.look = { ...p.look, accessories: [...p.look.accessories, a] }
+        p.affection = Math.min(100, p.affection + (a ? 5 : 2))
+        mood(p, '기쁨', 7)
+        close()
+        if (chat) {
+          showTurn()
+          q('.fp-talk p').prepend('선물 고마워! ')
+        } else track(p)
+      })
+      b.disabled = !!worn
+    }
+  }
+  function beginCouncil() {
+    if (council || !people.length || !scene) return
+    close()
+    if (tracked) unfollow()
+    if (meeting) releaseMeeting(false)
+    setDig(false)
+    returnView = { ...scene.view }
+    const radius = people.length <= 5 ? 0.093 : 0.145
+    const seats = people.map((p, i) => {
+      const angle = (i * Math.PI * 2) / people.length
+      function spot(r: number) {
+        return {
+          lon: origin.lon + (Math.cos(angle) * r) / Math.cos(origin.lat),
+          lat: origin.lat + Math.sin(angle) * r,
+        }
+      }
+      const entry = spot(0.198),
+        seat = spot(radius)
+      const info = {
+        p,
+        home: { lon: p.lon, lat: p.lat },
+        heading: p.heading,
+        hadBubble: p.bubble,
+        entry,
+        seat,
+      }
+      if (isMarine(p.animal)) p.bubble = true
+      Object.assign(p, entry)
+      p.heading = angle + Math.PI
+      p.talk = false
+      return info
+    })
+    council = { elapsed: 0, seats }
+    Object.assign(scene.view, { ...origin, zoom: 1.8 })
+    q('.fp-council').hidden = false
+    q('.fp-council span').textContent = '공터로 모이는 중'
+  }
+  function endCouncil() {
+    if (!council) return
+    for (const r of council.seats) {
+      Object.assign(r.p, r.home)
+      r.p.heading = r.heading
+      r.p.bubble = r.hadBubble
+      r.p.talk = false
+    }
+    council = null
+    nextMeeting = time + 5
+    q('.fp-council').hidden = true
+    Object.assign(scene!.view, returnView)
+    normalHint()
   }
   function roster() {
     open('주민 수첩')
@@ -315,6 +471,30 @@ export function createForestPlanet(panel: HTMLElement) {
       })
     }
     options(
+      '눈 모양',
+      eyeStyles,
+      (v) => look.eyes === v,
+      (v) => {
+        look.eyes = eyeStyles.find((e) => e === v)!
+      },
+    )
+    options(
+      '코 모양',
+      noseStyles,
+      (v) => look.nose === v,
+      (v) => {
+        look.nose = noseStyles.find((n) => n === v)!
+      },
+    )
+    options(
+      '입 모양',
+      mouthStyles,
+      (v) => look.mouth === v,
+      (v) => {
+        look.mouth = mouthStyles.find((m) => m === v)!
+      },
+    )
+    options(
       '상의',
       tops,
       (v) => look.top === v,
@@ -352,8 +532,16 @@ export function createForestPlanet(panel: HTMLElement) {
     open('입주 신청')
     const animal = initial?.animal ?? pick(species)
     let draft: Appearance = initial ?? { animal, feature: '', look: naturalLook(animal) }
-    article.innerHTML = `<canvas class="fp-portrait" width="96" height="110"></canvas><strong class="fp-result"></strong><label>주민 이름<input maxlength="12" class="fp-name"></label><video autoplay muted playsinline hidden></video><small role="status"></small>`
+    article.innerHTML = `<canvas class="fp-portrait" width="96" height="110"></canvas><strong class="fp-result"></strong><label>종류<select class="fp-species"></select></label><label>주민 이름<input maxlength="12" class="fp-name"></label><video autoplay muted playsinline hidden></video><small role="status"></small>`
     q<HTMLInputElement>('.fp-name').value = name
+    const select = q<HTMLSelectElement>('.fp-species')
+    for (const id of species) select.add(new Option(id + (isMarine(id) ? ' · 바다' : ''), id))
+    select.value = animal
+    select.onchange = () => {
+      const next = species.find((s) => s === select.value)!
+      draft = { animal: next, feature: '', look: naturalLook(next) }
+      preview()
+    }
     function preview() {
       scene!.preview(q('.fp-portrait'), draft)
       q('.fp-result').textContent = [draft.animal, draft.feature, ...draft.look.accessories]
@@ -393,7 +581,20 @@ export function createForestPlanet(panel: HTMLElement) {
           const { readPortrait } = await import('./forest-planet-camera')
           const result = await readPortrait(shot)
           if (id !== cameraSession) return
-          draft = { ...result, look: { ...draft.look, accessories: result.accessories } }
+          draft = {
+            ...result,
+            look: {
+              ...draft.look,
+              eyes:
+                result.feature === '동그란 눈'
+                  ? '큰 눈'
+                  : result.feature === '날렵한 눈'
+                    ? '올라간 눈'
+                    : draft.look.eyes,
+              accessories: result.accessories,
+            },
+          }
+          select.value = result.animal
           stopCamera()
           video.srcObject = null
           video.hidden = true
@@ -435,7 +636,7 @@ export function createForestPlanet(panel: HTMLElement) {
         draft.animal,
         draft.feature,
         input.value.trim(),
-        scene!.arrival(scene!.view),
+        scene!.arrival(scene!.view, draft.animal),
         draft.look,
       )
       Object.assign(scene!.view, { lon: p.lon, lat: p.lat })
@@ -449,16 +650,91 @@ export function createForestPlanet(panel: HTMLElement) {
   }
   panel.addEventListener('click', (e) => {
     const action = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-do]')?.dataset.do
-    if (!scene || chat) return
+    if (!scene || !action) return
+    if (action === 'music') {
+      soundWanted = !soundWanted
+      if (soundWanted)
+        void music.start().catch(() => {
+          soundWanted = false
+          syncMusic()
+        })
+      else music.stop()
+      syncMusic()
+      return
+    }
+    if (action === 'close') {
+      close()
+      return
+    }
+    if (action === 'assembly') {
+      beginCouncil()
+      return
+    }
+    if (action === 'dismiss') {
+      endCouncil()
+      return
+    }
+    if (council) return
+    if (tracked) {
+      const p = tracked
+      if (action === 'speak') {
+        converse(p)
+        return
+      }
+      if (action === 'gift') {
+        gifts(p)
+        return
+      }
+      if (action === 'wear') {
+        wardrobe(
+          p,
+          p.name,
+          (look) => {
+            p.look = look
+            close()
+          },
+          close,
+        )
+        return
+      }
+      if (action === 'shore' && isMarine(p.animal) && p.bubble) {
+        if (meeting?.a === p || meeting?.b === p) releaseMeeting(false)
+        const toSea = !world.sample(p.lon, p.lat).ocean
+        Object.assign(p, toSea ? scene.arrival(p, p.animal) : scene.arrival(p, '토끼'))
+        if (toSea) p.bubble = false
+        track(p)
+        return
+      }
+      if (action === 'shell') {
+        if (p.bubble && !world.sample(p.lon, p.lat).ocean) {
+          q('.fp-follow strong').textContent = '바다로 돌아가면 버블을 벗을 수 있어요.'
+          return
+        }
+        p.bubble = !p.bubble
+        track(p)
+        return
+      }
+      if (action === 'unfollow') {
+        unfollow()
+        normalHint()
+        return
+      }
+    }
+    if (chat) return
     if (action === 'list') roster()
     if (action === 'apply') application()
-    if (action === 'close') close()
+
     if (action === 'dig') {
       setDig(!dig)
       dig ? hint('땅을 눌러 구덩이를 파고 주민을 끌어다 놓아 방출하세요.') : normalHint()
     }
     if (action === 'in' || action === 'out') zoom(action === 'in' ? 1.2 : 1 / 1.2)
   })
+  function syncMusic() {
+    const b = q<HTMLButtonElement>('[data-do=music]')
+    b.setAttribute('aria-pressed', String(soundWanted))
+    b.setAttribute('aria-label', soundWanted ? '배경음악 끄기' : '배경음악 켜기')
+  }
   function zoom(f: number) {
     if (scene) scene.view.zoom = Math.max(0.7, Math.min(3.4, scene.view.zoom * f))
   }
@@ -477,13 +753,15 @@ export function createForestPlanet(panel: HTMLElement) {
     startY = 0,
     moved = false,
     lastTap = 0,
+    tapX = 0,
+    tapY = 0,
     tapped: Resident | undefined
   function span() {
     const [a, b] = [...touches.values()]
     return Math.hypot(a.x - b.x, a.y - b.y)
   }
   stage.onpointerdown = (e) => {
-    if (!scene || chat) return
+    if (!scene || chat || council) return
     stage.setPointerCapture(e.pointerId)
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (touches.size > 1) {
@@ -492,13 +770,21 @@ export function createForestPlanet(panel: HTMLElement) {
       return
     }
     down = dig ? undefined : (scene.labeled(e.target) ?? scene.at(e.clientX, e.clientY))
+    if (
+      !dig &&
+      tracked &&
+      tapped === tracked &&
+      performance.now() - lastTap < 500 &&
+      Math.hypot(e.clientX - tapX, e.clientY - tapY) < 7
+    )
+      down = tracked
     startX = e.clientX
     startY = e.clientY
     moved = false
   }
   stage.addEventListener('click', (e) => {
     const p = scene?.labeled(e.target)
-    if (p && e.detail === 0) converse(p)
+    if (p && e.detail === 0 && !chat && !council) track(p)
   })
   stage.onpointermove = (e) => {
     const old = touches.get(e.pointerId)
@@ -515,8 +801,10 @@ export function createForestPlanet(panel: HTMLElement) {
       if (down === meeting?.a || down === meeting?.b) releaseMeeting(false)
       dragged = down
       const p = scene.ground(e.clientX, e.clientY)
-      if (p && clearPath(dragged, p, scene.canStand)) Object.assign(dragged, p)
+      if (p && clearPath(dragged, p, (point) => scene!.canTravel(dragged!, point)))
+        Object.assign(dragged, p)
     } else {
+      if (tracked) unfollow()
       scene.view.lon -= ((e.clientX - old.x) * 0.009) / scene.view.zoom
       scene.view.lat = Math.max(
         -1.5,
@@ -530,9 +818,10 @@ export function createForestPlanet(panel: HTMLElement) {
     if (
       dragged &&
       p &&
-      clearPath(dragged, p, scene.canStand) &&
+      clearPath(dragged, p, (point) => scene!.canTravel(dragged!, point)) &&
       scene.holes.some((h) => scene!.near(h.place, p) < 0.08)
     ) {
+      if (tracked === dragged) unfollow()
       people.splice(people.indexOf(dragged), 1)
       q('nav b').textContent = String(people.length)
       hint(dragged.name + ' 주민이 행성을 떠났어요.')
@@ -543,10 +832,14 @@ export function createForestPlanet(panel: HTMLElement) {
       } else {
         tapped = down
         lastTap = performance.now()
-        hint(down.name + ' · ' + down.animal + ' · 한 번 더 눌러 대화')
+        tapX = e.clientX
+        tapY = e.clientY
+        track(down)
       }
     } else if (!moved && dig && p) {
-      if (!scene.canStand(p)) hint('나무와 풀을 피해 빈 땅에 구덩이를 파세요.')
+      if (scene.near(origin, p) < 0.235 || world.bridgeAt(p))
+        hint('공터와 다리 바깥의 빈 땅을 골라 주세요.')
+      else if (!scene.canStand(p)) hint('나무와 풀을 피해 빈 땅에 구덩이를 파세요.')
       else {
         scene.hole(p)
         setDig(false)
@@ -576,17 +869,24 @@ export function createForestPlanet(panel: HTMLElement) {
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      music.stop()
       stopCamera()
       if (dialog.open) close()
       cancelAnimationFrame(frame)
       frame = last = 0
-    } else if (active) void start()
+    } else if (active) {
+      void start()
+      if (soundWanted) void music.start().catch(() => {})
+    }
   })
   return {
     setActive(value: boolean) {
       active = value
-      if (value) void start()
-      else {
+      if (value) {
+        void start()
+        if (soundWanted) void music.start().catch(() => {})
+      } else {
+        music.stop()
         cancelAnimationFrame(frame)
         frame = last = 0
         close()

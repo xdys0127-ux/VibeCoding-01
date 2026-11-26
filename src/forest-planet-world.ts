@@ -1,8 +1,20 @@
-export const species = ['양', '강아지', '고양이', '토끼', '너구리', '햄스터'] as const
+export const landSpecies = ['양', '강아지', '고양이', '토끼', '너구리', '햄스터'] as const
+export const seaSpecies = ['돌고래', '물고기', '수달', '상어'] as const
+export const species = [...landSpecies, ...seaSpecies] as const
+export const isMarine = (animal: Animal) => seaSpecies.some((s) => s === animal)
 export type Animal = (typeof species)[number]
 export type Mood = '보통' | '기쁨' | '화남' | '슬픔' | '우울'
 export type Feature = '동그란 눈' | '날렵한 눈' | '통통한 볼' | '도톰한 입술' | ''
 export type Place = { lon: number; lat: number }
+export function habitatAllows(
+  animal: Animal,
+  bubble: boolean,
+  ground: { ocean: boolean; water: boolean },
+  bridge: boolean,
+) {
+  if (isMarine(animal)) return ground.ocean || bubble
+  return !ground.water || bridge
+}
 export const pick = <T>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)]
 export const names = [
   '보리',
@@ -28,6 +40,7 @@ export function makeWorld() {
   )
   const season = pick(['봄', '여름', '가을', '겨울'])
   const riverEnd = 0.25 + Math.random() * 0.9
+  let paved: Place | undefined
   // Periodic longitude keeps the map continuous across the date line.
   function sample(lon: number, lat: number) {
     const x = Math.cos(lat) * Math.sin(lon),
@@ -43,7 +56,12 @@ export function makeWorld() {
     const water = land < -0.23 || (river < 0.027 && Math.abs(lat) < riverEnd)
     const zone = Math.cos(x * 3 + y * 2 + phase[6]) + Math.sin(z * 3 + phase[7])
     const theme = regions[Math.min(regions.length - 1, Math.floor((zone + 2) * 0.25 * regions.length))]
-    return { water, land, theme }
+    if (paved && Math.abs(lat - paved.lat) < 0.215) {
+      const dx = Math.atan2(Math.sin(lon - paved.lon), Math.cos(lon - paved.lon)) * Math.cos(paved.lat)
+      if (dx * dx + (lat - paved.lat) ** 2 < 0.215 ** 2)
+        return { water: false, ocean: false, land: Math.max(0, land), theme }
+    }
+    return { water, ocean: land < -0.23, land, theme }
   }
   function location(near?: Place, range = 0.64): Place {
     for (let n = 0; n < 500; n++) {
@@ -63,7 +81,87 @@ export function makeWorld() {
       }
     throw new Error('행성에서 육지를 찾지 못했어요.')
   }
-  return { sample, location, season, regions }
+  const bridges: { place: Place; style: string; halfSpan: number }[] = []
+  for (let attempt = 0; attempt < 18 && !bridges.length; attempt++) {
+    if (attempt) phase[4] += 0.47
+    for (const k of [0, 1])
+      for (let lat = -riverEnd + 0.05; lat < riverEnd - 0.04; lat += 0.085) {
+        const lon = k * Math.PI - phase[4] - 0.34 * Math.sin(lat * 6 + phase[5]),
+          place = { lon, lat }
+        if (bridges.some((b) => Math.abs(b.place.lat - lat) < 0.32 && Math.cos(b.place.lon - lon) > 0))
+          continue
+        const halfSpan = 0.094,
+          edge = halfSpan / Math.cos(lat)
+        if (sample(lon, lat).ocean || [1, -1].some((s) => sample(lon + s * edge, lat).water)) continue
+        const theme = sample(lon, lat).theme
+        bridges.push({
+          place,
+          halfSpan,
+          style:
+            theme === '도시'
+              ? '현대식 다리'
+              : theme === '숲' || theme === '바닷가'
+                ? '나무다리'
+                : '돌다리',
+        })
+      }
+  }
+  function bridgeAt(p: Place) {
+    return bridges.find(
+      (b) =>
+        Math.abs(p.lat - b.place.lat) < 0.031 &&
+        Math.abs(
+          Math.atan2(Math.sin(p.lon - b.place.lon), Math.cos(p.lon - b.place.lon)) *
+            Math.cos(b.place.lat),
+        ) < b.halfSpan,
+    )
+  }
+  function oceanNear(center: Place) {
+    for (let ring = 0; ring < 60; ring++)
+      for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12,
+          lat = Math.max(-1.45, Math.min(1.45, center.lat + Math.sin(a) * ring * 0.055))
+        const lon = center.lon + (Math.cos(a) * ring * 0.055) / Math.max(0.2, Math.cos(lat))
+        if (sample(lon, lat).ocean) return { lon, lat }
+      }
+    for (let lat = -1.45; lat < 1.46; lat += 0.06)
+      for (let lon = -Math.PI; lon < Math.PI; lon += 0.06)
+        if (sample(lon, lat).ocean) return { lon, lat }
+    throw Error('바다 생성 실패')
+  }
+  function plazaClear(p: Place) {
+    if (Math.abs(p.lat) > 1.1 || sample(p.lon, p.lat).water) return false
+    if (
+      bridges.some(
+        (b) =>
+          Math.abs(b.place.lat - p.lat) < 0.26 &&
+          Math.abs(
+            Math.atan2(Math.sin(b.place.lon - p.lon), Math.cos(b.place.lon - p.lon)) * Math.cos(p.lat),
+          ) < 0.31,
+      )
+    )
+      return false
+    for (const r of [0.06, 0.13, 0.2, 0.24])
+      for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12
+        if (sample(p.lon + (Math.cos(a) * r) / Math.cos(p.lat), p.lat + Math.sin(a) * r).water)
+          return false
+      }
+    return true
+  }
+  const crossing = bridges.length ? pick(bridges).place : undefined
+  let plaza = location(crossing, 0.68)
+  for (let i = 0; !plazaClear(plaza) && i < 1000; i++)
+    plaza = location(i < 45 ? crossing : undefined, 0.78)
+  paved = plaza
+  return { sample, location, season, regions, bridges, bridgeAt, oceanNear, plaza }
+}
+
+export function localSky(date = new Date()) {
+  const hour = date.getHours() + date.getMinutes() / 60
+  const night = hour < 6 || hour >= 19.5
+  const twilight = !night && (hour < 8 || hour > 17)
+  return { hour, night, twilight, label: night ? '밤' : twilight ? (hour < 12 ? '아침' : '노을') : '낮' }
 }
 
 export function sharedMoods(): [Mood, Mood] {
