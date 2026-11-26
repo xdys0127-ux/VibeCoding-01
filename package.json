@@ -18,7 +18,7 @@
     "test:salon": "node --experimental-strip-types --test tests/salon-room.test.mjs tests/salon-network.test.mjs tests/salon-world.test.mjs tests/salon-dev.test.mjs tests/salon-follow-motion.test.mjs tests/salon-camera-orbit.test.mjs",
     "preview": "vite preview",
     "share": "npm run build && vite preview --host 0.0.0.0 --port 4173 --strictPort",
-    "test": "npm run test:typing && npm run test:claw && npm run test:salon && npm run test:water && npm run test:snow && npm run test:scarf && npm run test:akashic && npm run test:clover && npm run test:paper && npm run test:voyage && npm run test:pixel-studio",
+    "test": "npm run test:typing && npm run test:claw && npm run test:salon && npm run test:water && npm run test:snow && npm run test:scarf && npm run test:akashic && npm run test:clover && npm run test:paper && npm run test:voyage && npm run test:pixel-studio && npm run test:forest-planet",
     "test:scarf": "node --experimental-strip-types --test tests/scarf.test.mjs",
     "test:scarf:browser": "node scripts/qa-scarf.mjs",
     "test:scarf:production": "node scripts/qa-scarf-production.mjs",
@@ -33,7 +33,8 @@
     "test:voyage": "node --experimental-strip-types --test tests/voyage.test.mjs",
     "test:voyage:browser": "node scripts/qa-voyage.mjs",
     "test:pixel-studio": "node --experimental-strip-types --test tests/pixel-studio.test.mjs",
-    "test:pixel-studio:browser": "node scripts/qa-pixel-studio.mjs"
+    "test:pixel-studio:browser": "node scripts/qa-pixel-studio.mjs",
+    "test:forest-planet": "node --experimental-strip-types --test tests/forest-planet.test.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

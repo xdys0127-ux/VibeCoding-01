@@ -16,6 +16,11 @@ const icons = {
 }
 const svg = (name: keyof typeof icons) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
 const tutorials: Record<string, { name: string; steps: Step[]; dock: string }> = {
+  'forest-planet': { name: '동물의 숲', dock: '.fp-help', steps: [
+    { title: '작은 행성 둘러보기', description: '빈 공간을 드래그해 회전하고 두 손가락이나 확대 버튼으로 가까이 보세요.', icon: svg('drag') },
+    { title: '주민과 이야기하기', description: '주민을 두 번 누르거나 주민 수첩에서 대화를 골라 세 번 답하세요. 수첩에서는 이름도 바꿀 수 있어요.', icon: svg('smile') },
+    { title: '새 이웃 맞이하기', description: '입주 신청에서 이름을 짓거나 카메라로 닮은 주민을 만드세요. 삽으로 땅을 파고 주민을 끌어 넣으면 떠나요.', icon: svg('lens') },
+  ] },
   'pixel-studio': { name: '픽셀 스튜디오', dock: '.ps-help', steps: [
     { title: '찍어서 소품 만들기', description: '카메라나 사진에서 사물을 누르세요. 배경이 같이 잡히면 배경 비교를 선택하고, 같은 위치에서 배경만 한 번, 소품을 놓고 한 번 찍으세요. 사진에서는 윤곽을 직접 따라 그려 잘라낼 수 있어요.', icon: svg('lens') },
     { title: '동물 친구와 공간 꾸미기', description: '모바일에서 캐릭터나 소품을 누르면 그 개체의 도구가 열려요. 아래 아이콘으로 공간을 바꾸거나 소품함을 여세요. 작은 방의 책상과 선반에도 소품을 놓을 수 있어요.', icon: svg('smile') },

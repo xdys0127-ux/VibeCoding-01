@@ -6,6 +6,7 @@ const sparkle = (x: number, y: number, c: string) =>
   box(x + 2, y, 1, 5, c) + box(x, y + 2, 5, 1, c)
 
 const pictures: Record<string, string> = {
+  'forest-planet': shape('7,2 16,2 21,7 21,16 16,21 7,21 2,16 2,7', ink) + shape('7,3 16,3 20,7 20,15 15,20 7,20 3,16 3,8', '#8ac5bc') + shape('6,4 15,4 14,8 10,8 9,13 6,13 4,9', '#7b9d62') + box(13,10,5,5,'#fff0cb') + box(13,8,2,3,'#fff0cb') + box(16,8,2,3,'#fff0cb') + box(14,12,1,1,ink) + box(17,12,1,1,ink),
   fireworks: shape('3,19 5,21 14,12 12,10', ink) + shape('4,19 6,19 13,12 12,11', '#eab279') +
     sparkle(2, 4, '#ffdc79') + sparkle(13, 2, '#f6aadb') + sparkle(15, 12, '#9de8eb') + box(9, 6, 2, 2, '#f5f1b5'),
   'bubble-wrap': shape('2,7 4,5 8,5 11,8 14,5 18,5 21,8 21,12 11,22 2,13', ink) +

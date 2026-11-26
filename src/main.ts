@@ -39,6 +39,7 @@ import { createMineCraftExample } from './minecraft'
 import { createPaperPunchExample } from './paper-punch'
 import { createVoyageExample } from './voyage'
 import { createPixelStudioExample } from './pixel-studio'
+import { createForestPlanet } from './forest-planet'
 import { workshopIcon } from './workshop-desktop'
 import { mountWorkshopShortcuts } from './workshop-shortcuts'
 
@@ -69,6 +70,7 @@ const examples: Example[] = [
   { id: 'paper-punch', name: '페이퍼 펀치', theme: '#f1eee4', create: createPaperPunchExample },
   { id: 'voyage', name: '픽셀 항해', theme: '#173743', create: createVoyageExample },
   { id: 'pixel-studio', name: '픽셀 스튜디오', theme: '#f5eee5', create: createPixelStudioExample },
+  { id: 'forest-planet', name: '동물의 숲', theme: '#aecfca', create: createForestPlanet },
 ]
 
 const icon = (path: string) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`

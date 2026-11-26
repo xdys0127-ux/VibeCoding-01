@@ -15,7 +15,7 @@ const types = {
 }
 const ids = [
   'fireworks', 'bubble-wrap', 'character-orb', 'tarot', 'typing-dog', 'claw-machine', 'tarot-room', 'snow',
-  'water-touch', 'scarf', 'akashic', 'clover', 'rubber-face', 'minecraft', 'paper-punch', 'voyage', 'pixel-studio',
+  'water-touch', 'scarf', 'akashic', 'clover', 'rubber-face', 'minecraft', 'paper-punch', 'voyage', 'pixel-studio', 'forest-planet',
 ]
 const options = { headless: true, args: ['--enable-unsafe-swiftshader'] }
 const browser = await chromium.launch({ ...options, channel: 'chrome' }).catch(() => chromium.launch(options))
@@ -118,14 +118,14 @@ try {
     await page.keyboard.press('ArrowRight')
     assert.equal(await page.evaluate(() => document.activeElement.dataset.example), ids[rows])
     await page.keyboard.press('End')
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.example), 'pixel-studio')
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.example), 'forest-planet')
     await page.keyboard.press('Enter')
-    await page.locator('#panel-pixel-studio').waitFor()
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'panel-pixel-studio')
+    await page.locator('#panel-forest-planet').waitFor()
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'panel-forest-planet')
     await page.goBack()
     await home.waitFor()
     await page.goForward()
-    await page.locator('#panel-pixel-studio').waitFor()
+    await page.locator('#panel-forest-planet').waitFor()
     await select(homeLink)
     await home.waitFor()
     assert.equal(await page.evaluate(() => document.activeElement.id), 'workshop-home-title')
