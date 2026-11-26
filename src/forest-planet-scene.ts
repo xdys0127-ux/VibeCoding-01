@@ -1,6 +1,7 @@
 import * as T from 'three'
-import { makeWorld, pick, isMarine, habitatAllows } from './forest-planet-world'
+import { makeWorld, pick, isMarine, habitatAllows, planetRadius as radius } from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
+import { buildTerrain, buildBridge, position, walkingRadiusOffset } from './forest-planet-terrain'
 import { createPlanetSky } from './forest-planet-sky'
 import { makeResidentModel } from './forest-planet-model'
 import { makeSceneryFootprints, residentRadius } from './forest-planet-path'
@@ -18,14 +19,8 @@ export type Resident = Place & {
   talk: boolean
   look: Look
 }
-const radius = 3
 const up = new T.Vector3(0, 1, 0)
-const position = (p: Place, r = radius) =>
-  new T.Vector3(
-    Math.sin(p.lon) * Math.cos(p.lat),
-    Math.sin(p.lat),
-    Math.cos(p.lon) * Math.cos(p.lat),
-  ).multiplyScalar(r)
+export type Walker = Place & { heading: number; pitch: number }
 export function forestScene(
   host: HTMLElement,
   world: ReturnType<typeof makeWorld>,
@@ -46,11 +41,11 @@ export function forestScene(
   light.castShadow = true
   light.shadow.mapSize.set(1024, 1024)
   Object.assign(light.shadow.camera, {
-    left: -4.7,
-    right: 4.7,
-    top: 4.7,
-    bottom: -4.7,
-    near: 4,
+    left: -6,
+    right: 6,
+    top: 6,
+    bottom: -6,
+    near: 3,
     far: 19,
   })
   light.shadow.camera.updateProjectionMatrix()
@@ -60,74 +55,8 @@ export function forestScene(
   const sky = createPlanetSky(scene, host, world.season, origin, light, ambient)
   const plazaUnit = position(world.plaza, 1)
 
-  const map = document.createElement('canvas')
-  map.width = 768
-  map.height = 384
-  const ctx = map.getContext('2d')!,
-    pixels = ctx.createImageData(map.width, map.height)
-  const landColors: Record<string, string> = {
-    봄: '#8fc981',
-    여름: '#76ba83',
-    가을: '#c3b575',
-    겨울: '#d4e6df',
-  }
-  const colors = [
-    '#499bb1',
-    '#79c4c7',
-    '#eddbad',
-    landColors[world.season],
-    '#e9c58e',
-    '#a9c3a2',
-    '#e7d9ac',
-  ].map((s) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16)))
-  for (let y = 0; y < map.height; y++)
-    for (let x = 0; x < map.width; x++) {
-      const lon = ((x + 0.5) / map.width) * 2 * Math.PI - Math.PI / 2,
-        lat = Math.PI / 2 - ((y + 0.5) / map.height) * Math.PI
-      const { land, water, theme } = world.sample(lon, lat)
-      const plazaDot =
-        Math.cos(lat) * Math.cos(world.plaza.lat) * Math.cos(lon - world.plaza.lon) +
-        Math.sin(lat) * Math.sin(world.plaza.lat)
-      const color =
-        !water && plazaDot > Math.cos(0.214)
-          ? plazaDot < Math.cos(0.196)
-            ? [169, 158, 126]
-            : [216, 193, 149]
-          : colors[
-              water
-                ? land < -0.38
-                  ? 0
-                  : 1
-                : land < -0.13
-                  ? 2
-                  : theme === '사막'
-                    ? 4
-                    : theme === '도시'
-                      ? 5
-                      : theme === '바닷가'
-                        ? 6
-                        : 3
-            ]
-      const noise = Math.random(),
-        delta = water
-          ? noise > 0.97
-            ? 18
-            : Math.floor(land * 5) * 2
-          : Math.floor(land * 6) * 2 + (noise > 0.88 ? 10 : noise < 0.07 ? -9 : 0)
-      const i = (y * map.width + x) * 4
-      for (let c = 0; c < 3; c++) pixels.data[i + c] = color[c] + delta
-      pixels.data[i + 3] = 255
-    }
-  ctx.putImageData(pixels, 0, 0)
-  const texture = new T.CanvasTexture(map)
-  texture.colorSpace = T.SRGBColorSpace
-  texture.magFilter = T.NearestFilter
-  const globe = new T.Mesh(
-    new T.SphereGeometry(radius, 96, 64),
-    new T.MeshLambertMaterial({ map: texture }),
-  )
-  globe.receiveShadow = true
-  scene.add(globe)
+  const { land, sea } = buildTerrain(world)
+  scene.add(land, sea)
   const geometries = {
     cube: new T.BoxGeometry(1, 1, 1),
     leaf: new T.IcosahedronGeometry(1, 0),
@@ -138,6 +67,7 @@ export function forestScene(
   const scenery: T.Object3D[] = []
   const batches = new Map<Shape, { matrix: T.Matrix4; color: string }[]>()
   let decorScale = 1
+  let decorElevation = 0
   function decor(
     p: Place,
     shape: Shape,
@@ -154,7 +84,7 @@ export function forestScene(
     const point = new T.Vector3(x, y, z)
       .multiplyScalar(decorScale)
       .applyQuaternion(rotation)
-      .addScaledVector(normal, radius)
+      .addScaledVector(normal, radius + decorElevation)
     if (!batches.has(shape)) batches.set(shape, [])
     batches.get(shape)!.push({
       matrix: new T.Matrix4().compose(
@@ -179,8 +109,16 @@ export function forestScene(
           lat: origin.lat + Math.sin(angle) * dist,
         }
       : { lon: Math.random() * 6.283, lat: Math.asin(Math.random() * 2 - 1) }
-    const { water, theme } = world.sample(p.lon, p.lat)
-    if (water) continue
+    const { water, ocean, elevation, theme } = world.sample(p.lon, p.lat)
+    decorElevation = elevation
+    if (water) {
+      if (ocean && elevation < -0.075) {
+        // Small reef gardens grow from the bed, visible beneath the translucent surface.
+        decorScale = Math.min(1.25, -elevation * 3.8)
+        reef(p, i % 3)
+      }
+      continue
+    }
     if (
       position(p, 1).distanceTo(plazaUnit) < 0.35 ||
       world.bridges.some((b) => position(p, 1).distanceTo(position(b.place, 1)) < 0.23)
@@ -196,16 +134,79 @@ export function forestScene(
       reserved.some((v) => v.distanceTo(position(p, 1)) * radius < propRadius + residentRadius + 0.035)
     )
       continue
+    if (
+      world.bridges.some(
+        (b) =>
+          position(p, 1).distanceTo(position(b.place, 1)) <
+          b.halfSpan + 0.06 + (propRadius + residentRadius) / radius,
+      )
+    )
+      continue
     if (footprints.blocked(p)) continue
+    // Wide foundations need a dry, gently sloping footprint. Use outcrops on steep ridges.
+    if (house || theme === '도시' || tree) {
+      const offset = (propRadius * 0.68) / radius
+      const edges = [
+        world.sample(p.lon - offset / Math.max(0.15, Math.cos(p.lat)), p.lat),
+        world.sample(p.lon + offset / Math.max(0.15, Math.cos(p.lat)), p.lat),
+        world.sample(p.lon, p.lat - offset),
+        world.sample(p.lon, p.lat + offset),
+      ]
+      if (edges.some((edge) => edge.water || Math.abs(edge.elevation - elevation) > 0.13)) {
+        if (elevation > 0.32) {
+          decorScale = 1
+          decor(p, 'leaf', '#a19d90', 0, 0.01, 0, 0.086, 0.095, 0.071)
+          footprints.add(p, 0.086)
+        }
+        continue
+      }
+    }
     footprints.add(p, propRadius)
     if (house) {
       if (nearby) villageHouse = true
+      decor(p, 'cube', '#988b72', 0, -0.045, 0, 0.245, 0.1, 0.225)
       decor(p, 'cube', '#fff0ce', 0, 0.1, 0, 0.24, 0.2, 0.22)
       decor(p, 'cone', pick(['#cf7769', '#668ba1', '#c8945d']), 0, 0.25, 0, 0.23, 0.16, 0.22)
       decor(p, 'cube', '#795f56', 0, 0.066, 0.114, 0.06, 0.13, 0.015)
       for (const side of [-1, 1])
         decor(p, 'cube', '#a6d3d8', side * 0.083, 0.133, 0.114, 0.047, 0.048, 0.012)
       decor(p, 'cube', '#bd8266', 0.064, 0.275, -0.035, 0.044, 0.13, 0.05)
+    } else if (i % 4 === 0) {
+      decorScale = 1
+      if (theme === '숲') {
+        for (const x of [-0.055, 0.035]) {
+          decor(p, 'cube', '#efe3bd', x, 0.035, 0, 0.021, 0.072, 0.023)
+          decor(p, 'round', '#bc6658', x, 0.076, 0, 0.052, 0.032, 0.049)
+          decor(p, 'round', '#fff1cc', x + 0.012, 0.102, 0.007, 0.012, 0.009, 0.012)
+        }
+      } else if (theme === '도시') {
+        decor(p, 'cube', '#665951', -0.07, 0.045, 0, 0.027, 0.09, 0.06)
+        decor(p, 'cube', '#665951', 0.07, 0.045, 0, 0.027, 0.09, 0.06)
+        decor(p, 'cube', '#b77f58', 0, 0.093, 0, 0.21, 0.028, 0.085)
+        decor(p, 'cube', '#ce9166', 0, 0.149, -0.035, 0.21, 0.082, 0.021)
+      } else if (theme === '사막') {
+        for (const x of [-0.08, 0, 0.064])
+          decor(
+            p,
+            'leaf',
+            x === 0 ? '#b97551' : '#cc946b',
+            x,
+            0.044,
+            x * 0.3,
+            0.071,
+            x === 0 ? 0.14 : 0.075,
+            0.062,
+          )
+      } else if (theme === '바닷가') {
+        shell(p, 0)
+        shell(p, 0.078)
+      } else {
+        for (const x of [-0.055, 0.01, 0.058]) {
+          decor(p, 'cube', '#6d9350', x, 0.045, x, 0.013, 0.09, 0.012)
+          decor(p, 'round', '#faf2cb', x, 0.103, x, 0.039, 0.022, 0.037)
+          decor(p, 'round', '#e3ad47', x, 0.121, x, 0.015, 0.009, 0.015)
+        }
+      }
     } else if (theme === '도시') {
       const h = 0.2 + r * 0.28
       decor(p, 'cube', pick(['#d8bac9', '#b0c9d5', '#f2dba4']), 0, h / 2, 0, 0.2, h, 0.16)
@@ -236,6 +237,30 @@ export function forestScene(
       decor(p, 'round', pick(['#f5b8b0', '#faf0a9', '#f9eddb']), 0.025, 0.085, 0, 0.044, 0.034, 0.04)
     }
   }
+  function shell(p: Place, x: number) {
+    decor(p, 'round', '#f0c6ac', x, 0.024, 0, 0.056, 0.033, 0.045)
+    for (const rib of [-1, 0, 1])
+      decor(p, 'round', '#fff0cf', x + rib * 0.015, 0.043, -0.003, 0.006, 0.013, 0.031)
+  }
+  function reef(p: Place, kind: number) {
+    if (kind === 0) {
+      const coral = pick(['#dc8176', '#e7a266', '#bd81aa'])
+      for (const x of [-0.08, 0, 0.08]) {
+        decor(p, 'round', coral, x, 0.065, 0, 0.032, 0.082, 0.035)
+        decor(p, 'round', coral, x + 0.024, 0.112, 0, 0.045, 0.018, 0.025)
+        decor(p, 'round', coral, x + 0.053, 0.143, 0, 0.018, 0.046, 0.022)
+      }
+    } else if (kind === 1) {
+      shell(p, -0.038)
+      shell(p, 0.047)
+    } else {
+      for (const x of [-0.048, 0.018, 0.056]) {
+        decor(p, 'leaf', '#4a9e82', x, 0.061, x * 0.3, 0.025, 0.088, 0.015)
+        decor(p, 'leaf', '#79b893', x + 0.012, 0.154, x * 0.3, 0.02, 0.057, 0.012)
+      }
+    }
+  }
+  const props: { mesh: T.InstancedMesh; matrices: T.Matrix4[] }[] = []
   for (const [key, items] of batches) {
     const mesh = new T.InstancedMesh(
       geometries[key],
@@ -248,66 +273,12 @@ export function forestScene(
     })
     mesh.castShadow = mesh.receiveShadow = true
     scene.add(mesh)
+    props.push({ mesh, matrices: items.map((item) => item.matrix) })
     scenery.push(mesh)
   }
-  for (const b of world.bridges) {
-    const deck = new T.Group(),
-      normal = position(b.place, 1),
-      east = new T.Vector3(Math.cos(b.place.lon), 0, -Math.sin(b.place.lon))
-    deck.position.copy(normal).multiplyScalar(radius)
-    deck.quaternion.setFromRotationMatrix(
-      new T.Matrix4().makeBasis(east, normal, new T.Vector3().crossVectors(east, normal)),
-    )
-    const wood = b.style === '나무다리',
-      stone = b.style === '돌다리',
-      length = b.halfSpan * radius * 2
-    const bridgeMat = new Map<string, T.MeshLambertMaterial>()
-    function beam(
-      color: string,
-      x: number,
-      y: number,
-      z: number,
-      w: number,
-      h: number,
-      d: number,
-      angle = 0,
-    ) {
-      if (!bridgeMat.has(color)) bridgeMat.set(color, new T.MeshLambertMaterial({ color }))
-      const mesh = new T.Mesh(geometries.cube, bridgeMat.get(color))
-      mesh.position.set(x, y, z)
-      mesh.scale.set(w, h, d)
-      mesh.rotation.z = angle
-      mesh.castShadow = mesh.receiveShadow = true
-      deck.add(mesh)
-    }
-    const trim = wood ? '#806044' : stone ? '#a89985' : '#ab6458'
-    const steps = wood ? 11 : stone ? 7 : 1
-    for (let i = 0; i < steps; i++)
-      beam(
-        wood ? (i % 2 ? '#bc956b' : '#cbab7d') : stone ? (i % 2 ? '#c9bda8' : '#acaa9c') : '#bbc9c7',
-        ((i + 0.5) * length) / steps - length / 2,
-        0.032,
-        0,
-        length / steps - 0.002,
-        0.044,
-        0.192,
-      )
-    for (const side of [-1, 1]) {
-      const z = side * 0.093
-      if (stone) {
-        for (let i = 0; i < 7; i++)
-          beam(trim, ((i - 3) * length) / 7, 0.073, z, length / 7 - 0.003, 0.051, 0.032)
-      } else {
-        for (const x of [-0.44, 0, 0.44]) beam(trim, x * length, 0.1, z, 0.024, 0.16, 0.024)
-        beam(trim, 0, 0.17, z, length, 0.022, 0.022)
-        if (!wood)
-          for (const dir of [-1, 1])
-            beam('#ca8474', dir * length * 0.24, 0.12, z, length * 0.51, 0.015, 0.018, dir * 0.28)
-      }
-    }
-    scene.add(deck)
-    scenery.push(deck)
-  }
+  const decks = world.bridges.map((b) => buildBridge(b, world))
+  scene.add(...decks)
+  scenery.push(...decks)
   const view = { ...origin, zoom: 1 }
   const actors = new Map<
     Resident,
@@ -356,8 +327,15 @@ export function forestScene(
       new T.CircleGeometry(0.18, 12),
       new T.MeshBasicMaterial({ color: '#583c36' }),
     )
-    mesh.position.copy(position(place, 3.009))
-    mesh.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), position(place, 1))
+    mesh.position.copy(position(place, radius + world.walkingHeight(place) + 0.008))
+    const east = { ...place, lon: place.lon + 0.004 / Math.cos(place.lat) }
+    const north = { ...place, lat: place.lat + 0.004 }
+    const center = position(place, radius + world.walkingHeight(place))
+    const normal = position(east, radius + world.walkingHeight(east))
+      .sub(center)
+      .cross(position(north, radius + world.walkingHeight(north)).sub(center))
+      .normalize()
+    mesh.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), normal)
     scene.add(mesh)
     holes.push({ place, mesh })
   }
@@ -374,8 +352,8 @@ export function forestScene(
   }
   function ground(x: number, y: number): Place | null {
     pointAt(x, y)
-    const hit = ray.ray.intersectSphere(new T.Sphere(new T.Vector3(), radius), new T.Vector3())
-    return hit ? { lon: Math.atan2(hit.x, hit.z), lat: Math.asin(hit.y / radius) } : null
+    const hit = ray.intersectObjects([land, sea, ...decks], true)[0]?.point
+    return hit ? { lon: Math.atan2(hit.x, hit.z), lat: Math.asin(hit.y / hit.length()) } : null
   }
   function at(x: number, y: number) {
     pointAt(x, y)
@@ -435,6 +413,52 @@ export function forestScene(
     }
     ctx.putImageData(image, 0, 0)
   }
+  let extraRadius = 0
+  function setWalkingProjection(walking: boolean) {
+    const next = walking ? walkingRadiusOffset : 0
+    if (extraRadius === next) return
+    extraRadius = next
+    land.morphTargetInfluences![0] = Number(walking)
+    for (const deck of decks) deck.morphTargetInfluences![0] = Number(walking)
+    sea.scale.setScalar(1 + next / (radius - 0.001))
+    const center = new T.Vector3(),
+      matrix = new T.Matrix4()
+    for (const { mesh, matrices } of props) {
+      matrices.forEach((m, i) => {
+        center.setFromMatrixPosition(m)
+        center.setLength(center.length() + next)
+        mesh.setMatrixAt(i, matrix.copy(m).setPosition(center))
+      })
+      mesh.instanceMatrix.needsUpdate = true
+      mesh.computeBoundingSphere()
+    }
+    for (const { place, mesh } of holes)
+      mesh.position.copy(position(place, radius + next + world.walkingHeight(place) + 0.008))
+    camera.fov = walking ? 68 : 38
+    camera.near = walking ? 0.018 : 0.1
+    camera.updateProjectionMatrix()
+  }
+  function frameWalk(walker: Walker) {
+    const normal = position(walker, 1)
+    const east = new T.Vector3(Math.cos(walker.lon), 0, -Math.sin(walker.lon))
+    const front = new T.Vector3()
+      .crossVectors(normal, east)
+      .multiplyScalar(Math.sin(walker.heading))
+      .addScaledVector(east, Math.cos(walker.heading))
+    const ground = world.walkingHeight(walker)
+    const ahead = {
+      lon: walker.lon + (Math.cos(walker.heading) * 0.035) / Math.cos(walker.lat),
+      lat: walker.lat + Math.sin(walker.heading) * 0.035,
+    }
+    const slope = (world.walkingHeight(ahead) - ground) / ((radius + extraRadius) * 0.035)
+    camera.position.copy(normal).multiplyScalar(radius + extraRadius + ground + 0.22)
+    camera.up.copy(normal)
+    camera.lookAt(
+      front
+        .addScaledVector(normal, Math.tan(walker.pitch) + T.MathUtils.clamp(slope * 0.62, -0.55, 0.55))
+        .add(camera.position),
+    )
+  }
   const sight = new T.Raycaster()
   let lastSightCheck = -1,
     azimuth = 0,
@@ -455,12 +479,24 @@ export function forestScene(
       sight.set(faceCenter, sightLine)
       sight.far = distance + 0.09
       const hit = sight.intersectObjects(scenery, true)[0]
-      const clearDistance = hit ? Math.max(0.13, hit.distance - 0.09) : distance
+      let clearDistance = hit ? Math.max(0.13, hit.distance - 0.09) : distance
+      // A mountain can stand between the camera and the resident just like a tree.
+      const probe = new T.Vector3()
+      for (let k = 1; k <= 9; k++) {
+        const d = (clearDistance * k) / 9
+        probe.copy(faceCenter).addScaledVector(sightLine, d)
+        const r = probe.length()
+        const ground = world.sample(Math.atan2(probe.x, probe.z), Math.asin(probe.y / r))
+        if (r < radius + Math.max(0, ground.elevation) + 0.035) {
+          clearDistance = Math.max(0.13, d - clearDistance / 9)
+          break
+        }
+      }
       if (clearDistance > bestDistance) {
         camera.position.copy(faceCenter).addScaledVector(sightLine, clearDistance)
         bestDistance = clearDistance
       }
-      if (!hit) break
+      if (clearDistance === distance) break
     }
     camera.up.copy(normal)
     camera.lookAt(faceCenter)
@@ -474,7 +510,9 @@ export function forestScene(
     const normal = position(view, 1),
       north = position({ ...view, lat: view.lat + Math.PI / 2 }, 1)
     const tilt = nearView ? 0.88 : 0.57
-    const target = normal.clone().multiplyScalar(nearView ? 3.17 : 0.63)
+    const target = normal
+      .clone()
+      .multiplyScalar(nearView ? radius + world.walkingHeight(view) + 0.17 : 0.63)
     const eyeDirection = north
       .clone()
       .multiplyScalar(-Math.sin(tilt))
@@ -506,6 +544,7 @@ export function forestScene(
     tracked: Resident | null,
     council: boolean,
     holdCamera: boolean,
+    walker: Walker | null = null,
   ) {
     const w = host.clientWidth,
       h = host.clientHeight
@@ -515,6 +554,7 @@ export function forestScene(
       rh = Math.round(h * scale)
     if (renderer.domElement.width !== rw || renderer.domElement.height !== rh)
       renderer.setSize(rw, rh, false)
+    setWalkingProjection(!!walker)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     const dt = Math.max(0, t - previousDrawTime)
@@ -559,33 +599,32 @@ export function forestScene(
       const root = actor.model.root
       actor.model.shell.visible = person.bubble
       const water = world.sample(person.lon, person.lat).water
-      const lift = world.bridgeAt(person)
-        ? 0.055
-        : person.bubble
-          ? 0.032
-          : isMarine(person.animal) && water
-            ? -0.022 + 0.012 * Math.sin(t * 3 + person.heading)
-            : 0
-      root.position.copy(base).multiplyScalar(radius + lift)
+      const lift = person.bubble
+        ? 0.032
+        : isMarine(person.animal) && water
+          ? -0.022 + 0.012 * Math.sin(t * 3 + person.heading)
+          : 0
+      root.position.copy(base).multiplyScalar(radius + extraRadius + world.walkingHeight(person) + lift)
       root.quaternion.setFromRotationMatrix(
         new T.Matrix4().makeBasis(new T.Vector3().crossVectors(base, forward), base, forward),
       )
       actor.model.pose(t + person.heading, person.mood, person.talk)
     }
-    if (tracked) {
+    if (walker) frameWalk(walker)
+    else if (tracked) {
       wasNear = false
       if (!holdCamera) frameFace(tracked)
     } else framePlanet(t, council)
     camera.updateMatrixWorld()
-    sky(t)
+    sky(t, extraRadius)
     for (const [person, actor] of actors) {
       const base = position(person, 1)
-      const visible = base.dot(camera.position) > radius
+      const visible = !walker && base.dot(camera.position) > radius - 0.01
       actor.label.hidden = !visible
       const placeLabel = (el: HTMLElement, height: number) => {
         const screen = base
           .clone()
-          .multiplyScalar(radius + height)
+          .multiplyScalar(actor.model.root.position.length() + height)
           .project(camera)
         el.style.left = ((screen.x + 1) * w) / 2 + 'px'
         el.style.top = ((1 - screen.y) * h) / 2 + 'px'

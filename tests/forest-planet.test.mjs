@@ -3,6 +3,8 @@ import test from 'node:test'
 import { clearPath, makeSceneryFootprints } from '../src/forest-planet-path.ts'
 import {
   chats,
+  bridgePoint,
+  deckHeight,
   makeWorld,
   sharedMoods,
   habitatAllows,
@@ -96,6 +98,43 @@ test('river bridges join dry banks and the assembly has dry seats', () => {
         ).water,
         false,
       )
+    }
+  }
+})
+
+test('terrain rises above sea level, ocean beds deepen, and elevation is continuous at the map seam', () => {
+  for (let i = 0; i < 16; i++) {
+    const world = makeWorld()
+    let peak = 0,
+      deepest = 0
+    for (let lat = -1.4; lat < 1.4; lat += 0.13)
+      for (let lon = -Math.PI; lon < Math.PI; lon += 0.17) {
+        const ground = world.sample(lon, lat)
+        assert.ok(ground.water ? ground.elevation <= 0 : ground.elevation >= 0)
+        if (ground.ocean) deepest = Math.min(deepest, ground.elevation)
+        peak = Math.max(peak, ground.elevation)
+        assert.ok(Math.abs(ground.elevation - world.sample(lon + 2 * Math.PI, lat).elevation) < 1e-8)
+      }
+    assert.ok(peak > 0.35 && deepest < -0.25)
+  }
+})
+
+test('walk from one bank across the arched deck to the other at its rendered height', () => {
+  for (let i = 0; i < 60; i++) {
+    const world = makeWorld()
+    for (const b of world.bridges) {
+      for (const sign of [-1, 1]) {
+        const bank = bridgePoint(b, sign * b.halfSpan)
+        assert.ok(
+          Math.abs(world.sample(bank.lon, bank.lat).elevation - deckHeight(b, sign * b.halfSpan)) < 1e-7,
+        )
+      }
+      for (let step = -9; step <= 9; step++) {
+        const along = (b.halfSpan * step) / 10,
+          p = bridgePoint(b, along)
+        assert.ok(Math.abs(world.walkingHeight(p) - deckHeight(b, along)) < 1e-7)
+      }
+      assert.ok(world.walkingHeight(b.place) > world.sample(b.place.lon, b.place.lat).elevation + 0.1)
     }
   }
 })

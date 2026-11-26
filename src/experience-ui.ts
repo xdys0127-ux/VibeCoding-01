@@ -17,7 +17,7 @@ const icons = {
 const svg = (name: keyof typeof icons) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
 const tutorials: Record<string, { name: string; steps: Step[]; dock: string }> = {
   'forest-planet': { name: '동물의 숲', dock: '.fp-help', steps: [
-    { title: '작은 행성 둘러보기', description: '빈 공간을 드래그해 회전하고 두 손가락이나 확대 버튼으로 가까이 보세요.', icon: svg('drag') },
+    { title: '작은 행성 둘러보기', description: '빈 공간을 드래그해 회전하고 두 손가락이나 확대 버튼으로 가까이 보세요. 1인칭 산책에서는 방향키나 화면 버튼으로 다리를 건너고, 화면을 끌어 주변을 둘러봐요.', icon: svg('drag') },
     { title: '주민과 이야기하기', description: '주민을 누르면 카메라가 얼굴을 따라가고, 배경을 누르면 행성 전체로 돌아갑니다. 대화하기에서 세 번 답하거나 옷과 선물을 골라 보세요. 주민 회의를 누르면 모두 공터에 모여요.', icon: svg('smile') },
     { title: '새 이웃 맞이하기', description: '입주 신청에서 육지·바다 주민을 골라요. 바다 주민은 버블을 쓰면 육지로 나올 수 있어요. 빈 땅에 판 구덩이에 주민을 놓으면 떠나요.', icon: svg('lens') },
   ] },

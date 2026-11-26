@@ -31,6 +31,25 @@ export const names = [
   '토리',
 ]
 const themes = ['숲', '초원', '사막', '도시', '바닷가']
+export const planetRadius = 3
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n))
+function smooth(n: number) {
+  const t = clamp01(n)
+  return t * t * (3 - 2 * t)
+}
+export type Bridge = { place: Place; style: string; halfSpan: number; banks: [number, number] }
+export const bridgeHalfWidth = 0.033
+export function bridgePoint(b: Bridge, along: number, across = 0): Place {
+  return { lon: b.place.lon + along / Math.cos(b.place.lat), lat: b.place.lat + across }
+}
+// Both the planks and the walkable surface use the same two bank heights and arch.
+export function deckHeight(b: Bridge, along: number) {
+  const t = clamp01((along / b.halfSpan + 1) / 2)
+  return b.banks[0] * (1 - t) + b.banks[1] * t + 4 * t * (1 - t) * 0.098
+}
+function eastOffset(p: Place, center: Place) {
+  return Math.atan2(Math.sin(p.lon - center.lon), Math.cos(p.lon - center.lon)) * Math.cos(center.lat)
+}
 export function makeWorld() {
   const phase = Array.from({ length: 12 }, () => Math.random() * Math.PI * 2)
   const available = [...themes]
@@ -41,6 +60,7 @@ export function makeWorld() {
   const season = pick(['봄', '여름', '가을', '겨울'])
   const riverEnd = 0.25 + Math.random() * 0.9
   let paved: Place | undefined
+  let plazaHeight = 0
   // Periodic longitude keeps the map continuous across the date line.
   function sample(lon: number, lat: number) {
     const x = Math.cos(lat) * Math.sin(lon),
@@ -53,15 +73,35 @@ export function makeWorld() {
       Math.cos(x * 10 + z * 6 + phase[3]) * 0.12
     const river =
       Math.abs(Math.sin(lon + phase[4] + 0.34 * Math.sin(lat * 6 + phase[5]))) * Math.cos(lat)
-    const water = land < -0.23 || (river < 0.027 && Math.abs(lat) < riverEnd)
+    // Signed distances to the coast and the river banks share sea level (height zero).
+    const coast = land + 0.23
+    const bank = Math.hypot(river, Math.max(0, Math.abs(lat) - riverEnd)) - 0.032
+    const ocean = coast < 0
+    const water = ocean || bank < 0
     const zone = Math.cos(x * 3 + y * 2 + phase[6]) + Math.sin(z * 3 + phase[7])
     const theme = regions[Math.min(regions.length - 1, Math.floor((zone + 2) * 0.25 * regions.length))]
-    if (paved && Math.abs(lat - paved.lat) < 0.215) {
-      const dx = Math.atan2(Math.sin(lon - paved.lon), Math.cos(lon - paved.lon)) * Math.cos(paved.lat)
-      if (dx * dx + (lat - paved.lat) ** 2 < 0.215 ** 2)
-        return { water: false, ocean: false, land: Math.max(0, land), theme }
+    const ridge = 1 - Math.abs(Math.sin(x * 5 + z * 3 + 0.8 * Math.cos(y * 6 + phase[8]) + phase[9]))
+    const hills =
+      0.21 * smooth(coast / 0.68) + (0.16 + ridge * ridge * 0.72) * smooth((coast - 0.28) / 0.94)
+    const inland = (0.047 * smooth(coast / 0.12) + hills) * (0.16 + 0.84 * smooth(bank / 0.23))
+    const seaBed = -0.58 * smooth(-coast / 0.86)
+    const riverBed = -0.105 * smooth(-bank / 0.032)
+    let elevation = water ? Math.min(seaBed, riverBed) : inland * smooth(bank / 0.036)
+    if (paved && Math.abs(lat - paved.lat) < 0.245) {
+      const d = Math.hypot(eastOffset({ lon, lat }, paved), lat - paved.lat)
+      if (d < 0.245 && (!water || d < 0.215)) {
+        const blend = smooth((0.245 - d) / 0.035)
+        elevation += (plazaHeight - elevation) * blend
+        if (d < 0.215) return { water: false, ocean: false, land: Math.max(0, land), theme, elevation }
+      }
     }
-    return { water, ocean: land < -0.23, land, theme }
+    return {
+      water: elevation < 0 || (water && elevation === 0),
+      ocean: ocean && elevation <= 0,
+      land,
+      theme,
+      elevation,
+    }
   }
   function location(near?: Place, range = 0.64): Place {
     for (let n = 0; n < 500; n++) {
@@ -81,7 +121,7 @@ export function makeWorld() {
       }
     throw new Error('행성에서 육지를 찾지 못했어요.')
   }
-  const bridges: { place: Place; style: string; halfSpan: number }[] = []
+  const bridges: Bridge[] = []
   for (let attempt = 0; attempt < 18 && !bridges.length; attempt++) {
     if (attempt) phase[4] += 0.47
     for (const k of [0, 1])
@@ -97,6 +137,7 @@ export function makeWorld() {
         bridges.push({
           place,
           halfSpan,
+          banks: [sample(lon - edge, lat).elevation, sample(lon + edge, lat).elevation],
           style:
             theme === '도시'
               ? '현대식 다리'
@@ -109,12 +150,13 @@ export function makeWorld() {
   function bridgeAt(p: Place) {
     return bridges.find(
       (b) =>
-        Math.abs(p.lat - b.place.lat) < 0.031 &&
-        Math.abs(
-          Math.atan2(Math.sin(p.lon - b.place.lon), Math.cos(p.lon - b.place.lon)) *
-            Math.cos(b.place.lat),
-        ) < b.halfSpan,
+        Math.abs(p.lat - b.place.lat) <= bridgeHalfWidth &&
+        Math.abs(eastOffset(p, b.place)) <= b.halfSpan,
     )
+  }
+  function walkingHeight(p: Place) {
+    const b = bridgeAt(p)
+    return b ? deckHeight(b, eastOffset(p, b.place)) : Math.max(0, sample(p.lon, p.lat).elevation)
   }
   function oceanNear(center: Place) {
     for (let ring = 0; ring < 60; ring++)
@@ -134,10 +176,7 @@ export function makeWorld() {
     if (
       bridges.some(
         (b) =>
-          Math.abs(b.place.lat - p.lat) < 0.26 &&
-          Math.abs(
-            Math.atan2(Math.sin(b.place.lon - p.lon), Math.cos(b.place.lon - p.lon)) * Math.cos(p.lat),
-          ) < 0.31,
+          Math.abs(b.place.lat - p.lat) < 0.3 && Math.abs(eastOffset(p, b.place)) < 0.26 + b.halfSpan,
       )
     )
       return false
@@ -153,8 +192,9 @@ export function makeWorld() {
   let plaza = location(crossing, 0.68)
   for (let i = 0; !plazaClear(plaza) && i < 1000; i++)
     plaza = location(i < 45 ? crossing : undefined, 0.78)
+  plazaHeight = Math.max(0.04, sample(plaza.lon, plaza.lat).elevation)
   paved = plaza
-  return { sample, location, season, regions, bridges, bridgeAt, oceanNear, plaza }
+  return { sample, location, season, regions, bridges, bridgeAt, walkingHeight, oceanNear, plaza }
 }
 
 export function localSky(date = new Date()) {

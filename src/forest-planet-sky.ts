@@ -79,9 +79,9 @@ export function createPlanetSky(
   const localNorth = new T.Vector3().crossVectors(home, localEast)
   let lastMinute = -1,
     night = false
-  return function draw(t: number) {
+  return function draw(t: number, extraRadius = 0) {
     cloudParts.forEach((c, i) => {
-      basis(c.angle + t * 0.024, c.slope, c.height)
+      basis(c.angle + t * 0.024, c.slope, c.height + extraRadius)
       for (let k = 0; k < 4; k++)
         part(
           clouds,
@@ -98,7 +98,7 @@ export function createPlanetSky(
       basis(
         i * 0.2 + Math.floor(i / 3) * 1.9 + t * 0.13,
         Math.sin(Math.floor(i / 3) * 2) * 0.65 + 0.24,
-        3.91 + (i % 3) * 0.12,
+        3.91 + extraRadius + (i % 3) * 0.12,
       )
       part(birds, i * 3, 0, 0, 0, 0.1, 0.036, 0.044)
       for (const s of [-1, 1])

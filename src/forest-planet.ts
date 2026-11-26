@@ -8,10 +8,11 @@ import {
   chats,
   isMarine,
   landSpecies,
+  bridgePoint,
   seaSpecies,
 } from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
-import type { forestScene, Resident } from './forest-planet-scene'
+import type { forestScene, Resident, Walker } from './forest-planet-scene'
 import {
   naturalLook,
   accessories,
@@ -29,7 +30,9 @@ export function createForestPlanet(panel: HTMLElement) {
   panel.innerHTML = `<main class="fp"><canvas class="fp-sky" aria-hidden="true"></canvas><div class="fp-stage" aria-label="드래그로 돌리는 주민 행성"></div>
     <header class="fp-card fp-weather"><small>행성 관측 일지</small><strong></strong><span></span></header>
     <div class="fp-zoom"><span class="fp-help"></span><button data-do="music" aria-label="배경음악 켜기" aria-pressed="false">♫</button><button data-do="in" aria-label="확대">＋</button><button data-do="out" aria-label="축소">−</button></div>
-    <div class="fp-hud"><div class="fp-note" role="status"></div><nav aria-label="행성 도구"><button data-do="list">♧ 주민 <b></b></button><button data-do="dig" aria-pressed="false">⚒ 삽</button><button data-do="assembly">주민 회의</button><button data-do="apply">＋ 입주 신청</button></nav></div>
+    <div class="fp-hud"><div class="fp-note" role="status"></div><nav aria-label="행성 도구"><button data-do="list">♧ 주민 <b></b></button><button data-do="walk">1인칭 산책</button><button data-do="dig" aria-pressed="false">⚒ 삽</button><button data-do="assembly">주민 회의</button><button data-do="apply">＋ 입주 신청</button></nav></div>
+    <section class="fp-card fp-walk" aria-label="1인칭 산책" hidden><header><strong></strong><button data-do="endwalk">전체 보기</button></header><small>방향키로 걷기 · 화면을 끌어 둘러보기</small><div>
+      <button data-step="left" aria-label="왼쪽으로 돌기">↶</button><button data-step="forward" aria-label="앞으로 걷기">▲</button><button data-step="back" aria-label="뒤로 걷기">▼</button><button data-step="right" aria-label="오른쪽으로 돌기">↷</button></div></section>
     <section class="fp-card fp-follow" hidden><strong></strong><div><button data-do="speak">대화하기</button><button data-do="wear">옷장</button><button data-do="gift">선물</button><button data-do="shell" hidden>버블</button><button data-do="shore" hidden>육지 나들이</button><button data-do="unfollow">전체 보기</button></div></section>
     <section class="fp-card fp-talk" hidden><b></b><p></p><div class="fp-choices"></div><footer><button data-do="wear">옷 갈아입기</button><button data-do="gift">선물 주기</button><button data-do="assembly">주민 회의</button></footer></section>
     <section class="fp-card fp-council" hidden><strong>주민 회의</strong><span role="status"></span><button data-do="dismiss">회의 마치기</button></section>
@@ -60,6 +63,97 @@ export function createForestPlanet(panel: HTMLElement) {
     story = chats[0],
     returnView = { ...origin, zoom: 1 }
   let tracked: Resident | null = null
+  let walker: Walker | null = null
+  const walkingKeys = new Map<string, string>()
+  const walkingPanel = q('.fp-walk')
+  function beginWalk() {
+    if (!scene || walker) return
+    const map = scene
+    const bridge = [...world.bridges].sort(
+      (a, b) => map.near(a.place, map.view) - map.near(b.place, map.view),
+    )[0]
+    let start = { ...origin }
+    if (bridge) {
+      const bank = bridgePoint(bridge, -bridge.halfSpan)
+      start = bank
+      for (const setback of [0.085, 0.055, 0.025]) {
+        const approach = bridgePoint(bridge, -bridge.halfSpan - setback)
+        if (map.canStand(approach) && clearPath(approach, bank, map.canStand)) {
+          start = approach
+          break
+        }
+      }
+    }
+    walker = { ...start, heading: 0, pitch: -0.18 }
+    setDig(false)
+    walkingPanel.hidden = false
+    updateWalk(0)
+    q<HTMLButtonElement>('[data-do=endwalk]').focus({ preventScroll: true })
+  }
+  function endWalk() {
+    walker = null
+    walkingKeys.clear()
+    walkingPanel.hidden = true
+    scene?.draw(people, time, null, false, false)
+    q<HTMLButtonElement>('[data-do=walk]').focus({ preventScroll: true })
+  }
+  function updateWalk(dt: number) {
+    if (!walker || !scene) return
+    const keys = new Set(walkingKeys.values())
+    walker.heading += (Number(keys.has('left')) - Number(keys.has('right'))) * dt * 1.65
+    const travel = (Number(keys.has('forward')) - Number(keys.has('back'))) * dt * 0.15
+    if (travel) {
+      const next = {
+        lon: walker.lon + (Math.cos(walker.heading) * travel) / Math.cos(walker.lat),
+        lat: walker.lat + Math.sin(walker.heading) * travel,
+      }
+      if (Math.abs(next.lat) < 1.52 && clearPath(walker, next, scene.canStand))
+        Object.assign(walker, next)
+    }
+    const bridge = world.bridgeAt(walker)
+    const terrain = world.sample(walker.lon, walker.lat)
+    const place = bridge?.style ?? (terrain.elevation > 0.42 ? '산등성이' : terrain.theme)
+    const title = walkingPanel.querySelector('strong')!
+    if (title.textContent !== place) title.textContent = place
+  }
+  const directions: Record<string, string> = {
+    ArrowUp: 'forward',
+    KeyW: 'forward',
+    ArrowDown: 'back',
+    KeyS: 'back',
+    ArrowLeft: 'left',
+    KeyA: 'left',
+    ArrowRight: 'right',
+    KeyD: 'right',
+  }
+  document.addEventListener('keydown', (e) => {
+    if (
+      !active ||
+      !walker ||
+      document.querySelector('dialog[open]') ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey
+    )
+      return
+    if (e.code === 'Escape') {
+      endWalk()
+      return
+    }
+    if (directions[e.code]) {
+      e.preventDefault()
+      walkingKeys.set(e.code, directions[e.code])
+    }
+  })
+  document.addEventListener('keyup', (e) => walkingKeys.delete(e.code))
+  window.addEventListener('blur', () => walkingKeys.clear())
+  walkingPanel.addEventListener('pointerdown', (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('[data-step]')
+    if (!walker || !button) return
+    button.setPointerCapture(e.pointerId)
+    walkingKeys.set(String(e.pointerId), button.dataset.step!)
+  })
+  walkingPanel.addEventListener('lostpointercapture', (e) => walkingKeys.delete(String(e.pointerId)))
   type Seat = {
     p: Resident
     home: Place
@@ -212,7 +306,8 @@ export function createForestPlanet(panel: HTMLElement) {
           scene.view.lon = tracked.lon
           scene.view.lat = tracked.lat
         }
-        scene.draw(people, time, tracked, !!council, !!dragged && tracked === dragged)
+        updateWalk(dt)
+        scene.draw(people, time, tracked, !!council, !!dragged && tracked === dragged, walker)
         if (tracked && !chat) updateShoreButton(tracked)
       }
     }
@@ -666,6 +761,15 @@ export function createForestPlanet(panel: HTMLElement) {
       syncMusic()
       return
     }
+    if (action === 'walk') {
+      beginWalk()
+      return
+    }
+    if (action === 'endwalk') {
+      endWalk()
+      return
+    }
+    if (walker) return
     if (action === 'close') {
       close()
       return
@@ -746,7 +850,7 @@ export function createForestPlanet(panel: HTMLElement) {
     'wheel',
     (e) => {
       e.preventDefault()
-      if (!chat) zoom(Math.exp(-e.deltaY * 0.0015))
+      if (!chat && !walker) zoom(Math.exp(-e.deltaY * 0.0015))
     },
     { passive: false },
   )
@@ -773,6 +877,7 @@ export function createForestPlanet(panel: HTMLElement) {
       moved = true
       return
     }
+    if (walker) return
     down = dig ? undefined : (scene.labeled(e.target) ?? scene.at(e.clientX, e.clientY))
     if (
       !dig &&
@@ -797,6 +902,11 @@ export function createForestPlanet(panel: HTMLElement) {
     if (!old || !scene) return
     const before = touches.size === 2 ? span() : 0
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (walker) {
+      walker.heading -= (e.clientX - old.x) * 0.006
+      walker.pitch = Math.max(-0.96, Math.min(0.85, walker.pitch - (e.clientY - old.y) * 0.006))
+      return
+    }
     if (chat) {
       if (Math.hypot(e.clientX - startX, e.clientY - startY) > 4) moved = true
       return
@@ -822,7 +932,7 @@ export function createForestPlanet(panel: HTMLElement) {
     }
   }
   stage.onpointerup = (e) => {
-    if (!touches.delete(e.pointerId) || !scene) return
+    if (!touches.delete(e.pointerId) || !scene || walker) return
     if (Math.hypot(e.clientX - startX, e.clientY - startY) > 4) moved = true
     if (!moved && tracked && !down) {
       unfollow()
@@ -885,6 +995,7 @@ export function createForestPlanet(panel: HTMLElement) {
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      walkingKeys.clear()
       music.stop()
       stopCamera()
       if (dialog.open) close()
@@ -906,6 +1017,7 @@ export function createForestPlanet(panel: HTMLElement) {
         cancelAnimationFrame(frame)
         frame = last = 0
         close()
+        walkingKeys.clear()
         touches.clear()
         dragged = down = undefined
       }
