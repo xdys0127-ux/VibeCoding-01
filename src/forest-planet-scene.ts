@@ -1,7 +1,9 @@
 import * as T from 'three'
 import { makeWorld, pick } from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
-import { portrait } from './forest-planet-art'
+import { makeResidentModel } from './forest-planet-model'
+import { makeSceneryFootprints, residentRadius } from './forest-planet-path'
+import type { Appearance, Look } from './forest-planet-look'
 
 export type Resident = Place & {
   name: string
@@ -11,7 +13,7 @@ export type Resident = Place & {
   until: number
   heading: number
   talk: boolean
-  shirt: string
+  look: Look
 }
 const radius = 3
 const up = new T.Vector3(0, 1, 0)
@@ -21,7 +23,12 @@ const position = (p: Place, r = radius) =>
     Math.sin(p.lat),
     Math.cos(p.lon) * Math.cos(p.lat),
   ).multiplyScalar(r)
-export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorld>, origin: Place) {
+export function forestScene(
+  host: HTMLElement,
+  world: ReturnType<typeof makeWorld>,
+  origin: Place,
+  starting: Place[],
+) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: false })
   renderer.setClearColor(0, 0)
   host.append(renderer.domElement)
@@ -119,12 +126,27 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
       .get(shape)!
       .push({ matrix: new T.Matrix4().compose(point, rotation, new T.Vector3(w, h, d)), color })
   }
+  const footprints = makeSceneryFootprints()
+  const reserved = starting.map((p) => position(p, 1))
   for (let i = 0; i < 550; i++) {
     const p = { lon: Math.random() * 6.283, lat: Math.asin(Math.random() * 2 - 1) }
     const { water, theme } = world.sample(p.lon, p.lat)
     if (water) continue
     const r = Math.random()
-    if (r < 0.13 && theme !== '사막') {
+    const house = r < 0.13 && theme !== '사막'
+    const tree = theme === '숲' || r > 0.63
+    const propRadius = house
+      ? 0.24
+      : theme === '도시'
+        ? 0.15
+        : theme === '사막'
+          ? 0.12
+          : tree
+            ? 0.23
+            : 0.1
+    if (reserved.some((v) => v.distanceTo(position(p, 1)) * radius < propRadius + residentRadius + 0.035)) continue
+    footprints.add(p, propRadius)
+    if (house) {
       decor(p, 'cube', '#fff0ce', 0, 0.1, 0, 0.24, 0.2, 0.22)
       decor(p, 'cone', pick(['#cf7769', '#668ba1', '#c8945d']), 0, 0.25, 0, 0.23, 0.16, 0.22)
       decor(p, 'cube', '#795f56', 0, 0.066, 0.114, 0.06, 0.13, 0.015)
@@ -136,7 +158,7 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
     } else if (theme === '사막') {
       decor(p, 'round', '#83a783', 0, 0.11, 0, 0.06, 0.18, 0.07)
       decor(p, 'round', '#91b18a', 0.07, 0.13, 0, 0.05, 0.065, 0.045)
-    } else if (theme === '숲' || r > 0.63) {
+    } else if (tree) {
       decor(p, 'cube', '#8c7255', 0, 0.1, 0, 0.065, 0.21, 0.07)
       const leaves =
         world.season === '겨울'
@@ -168,8 +190,27 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
   const view = { ...origin, zoom: 1 }
   const actors = new Map<
     Resident,
-    { sprite: T.Sprite; canvas: HTMLCanvasElement; tex: T.CanvasTexture; label: HTMLButtonElement }
+    {
+      model: ReturnType<typeof makeResidentModel>
+      look: Look
+      label: HTMLButtonElement
+      emote: HTMLSpanElement
+    }
   >()
+  function canStand(p: Place) {
+    return !world.sample(p.lon, p.lat).water && !footprints.blocked(p)
+  }
+  function arrival(center: Place) {
+    for (let i = 0; i < 150; i++) {
+      const place = world.location(i < 90 ? center : undefined)
+      if (
+        canStand(place) &&
+        !holes.some((h) => position(h.place, 1).distanceTo(position(place, 1)) < 0.08)
+      )
+        return place
+    }
+    return { ...origin }
+  }
   const holes: { place: Place; mesh: T.Mesh }[] = []
   function hole(place: Place) {
     const mesh = new T.Mesh(
@@ -199,24 +240,56 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
   }
   function at(x: number, y: number) {
     pointAt(x, y)
-    for (const hit of ray.intersectObjects([...actors.values()].map((a) => a.sprite))) {
-      if (!hit.object.visible || !hit.uv) continue
-      const p = hit.object.userData.resident as Resident,
-        canvas = actors.get(p)!.canvas
-      if (
-        canvas
-          .getContext('2d')!
-          .getImageData(
-            Math.min(63, Math.floor(hit.uv.x * 64)),
-            Math.min(71, Math.floor((1 - hit.uv.y) * 72)),
-            1,
-            1,
-          ).data[3] > 25
-      )
-        return p
+    const hit = ray.intersectObjects(scene.children, true)[0]
+    let obj: T.Object3D | null | undefined = hit?.object
+    while (obj) {
+      if (obj.userData.resident) return obj.userData.resident as Resident
+      obj = obj.parent
     }
   }
-  function draw(people: Resident[], t: number) {
+  const studio = new T.Scene()
+  const previewLight = new T.DirectionalLight(0xffefd9, 1.65)
+  previewLight.position.set(-3, 5, 4)
+  studio.add(new T.HemisphereLight(0xfff8e8, 0xd0c9d7, 1.85), previewLight)
+  const previewTarget = new T.WebGLRenderTarget(1, 1, { colorSpace: T.SRGBColorSpace })
+  const previewCamera = new T.OrthographicCamera(-1, 1, 1.16, -1.16, 0.1, 18)
+  let mannequin: ReturnType<typeof makeResidentModel> | undefined,
+    previousLook = ''
+  function preview(canvas: HTMLCanvasElement, appearance: Appearance, angle = 0.2) {
+    const key = JSON.stringify([appearance.animal, appearance.feature, appearance.look])
+    if (key !== previousLook || !mannequin) {
+      if (mannequin) {
+        studio.remove(mannequin.root)
+        mannequin.dispose()
+      }
+      mannequin = makeResidentModel(appearance)
+      studio.add(mannequin.root)
+      previousLook = key
+    }
+    const { width, height } = canvas
+    previewTarget.setSize(width, height)
+    previewCamera.right = (1.16 * width) / height
+    previewCamera.left = -previewCamera.right
+    previewCamera.updateProjectionMatrix()
+    previewCamera.position.set(Math.sin(angle) * 4, 1.55, Math.cos(angle) * 4)
+    previewCamera.lookAt(0, 0.99, 0)
+    const buffer = new Uint8Array(width * height * 4)
+    renderer.setRenderTarget(previewTarget)
+    try {
+      renderer.render(studio, previewCamera)
+      renderer.readRenderTargetPixels(previewTarget, 0, 0, width, height, buffer)
+    } finally {
+      renderer.setRenderTarget(null)
+    }
+    const ctx = canvas.getContext('2d')!,
+      image = ctx.createImageData(width, height)
+    for (let y = 0; y < height; y++) {
+      const start = (height - 1 - y) * width * 4
+      image.data.set(buffer.subarray(start, start + width * 4), y * width * 4)
+    }
+    ctx.putImageData(image, 0, 0)
+  }
+  function draw(people: Resident[], t: number, focused: Resident | null) {
     const w = host.clientWidth,
       h = host.clientHeight
     if (!w || !h) return
@@ -228,65 +301,82 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     const distance = 3.3 + 8.8 / Math.min(1, camera.aspect) / view.zoom
-    camera.position.copy(position(view, distance))
-    camera.lookAt(0, 0, 0)
+    const normal = position(view, 1),
+      north = position({ ...view, lat: view.lat + Math.PI / 2 }, 1)
+    const tilt = focused ? 0.96 : 0.59
+    const target = normal.clone().multiplyScalar(focused ? 3.24 : 0.8)
+    camera.position
+      .copy(target)
+      .addScaledVector(normal, (distance - target.length()) * Math.cos(tilt))
+      .addScaledVector(north, -(distance - target.length()) * Math.sin(tilt))
+    camera.up.copy(north)
+    camera.lookAt(target)
     camera.updateMatrixWorld()
     light.position.set(-4, 7, 8).applyQuaternion(camera.quaternion)
     for (const [person, a] of actors)
       if (!people.includes(person)) {
-        scene.remove(a.sprite)
+        scene.remove(a.model.root)
+        a.model.dispose()
         a.label.remove()
-        a.tex.dispose()
-        a.sprite.material.dispose()
+        a.emote.remove()
         actors.delete(person)
       }
     for (const person of people) {
-      let a = actors.get(person)
-      if (!a) {
-        const canvas = document.createElement('canvas')
-        canvas.width = 64
-        canvas.height = 72
-        const tex = new T.CanvasTexture(canvas)
-        tex.magFilter = tex.minFilter = T.NearestFilter
-        tex.colorSpace = T.SRGBColorSpace
-        const sprite = new T.Sprite(
-          new T.SpriteMaterial({
-            map: tex,
-            transparent: true,
-            depthWrite: false,
-            depthTest: false,
-            alphaTest: 0.05,
-          }),
-        )
-        sprite.center.set(0.5, 0.085)
-        sprite.scale.set(0.76, 0.86, 1)
-        sprite.userData.resident = person
-        const label = document.createElement('button')
+      let actor = actors.get(person)
+      if (!actor || actor.look !== person.look) {
+        if (actor) {
+          scene.remove(actor.model.root)
+          actor.model.dispose()
+        }
+        const model = makeResidentModel(person)
+        model.root.scale.setScalar(0.43)
+        model.root.userData.resident = person
+        scene.add(model.root)
+        const label = actor?.label ?? document.createElement('button'),
+          emote = actor?.emote ?? document.createElement('span')
         label.className = 'fp-label'
-        host.append(label)
-        a = { canvas, tex, sprite, label }
-        actors.set(person, a)
-        scene.add(sprite)
+        emote.className = 'fp-emote'
+        if (!actor) host.append(label, emote)
+        actor = { model, look: person.look, label, emote }
+        actors.set(person, actor)
       }
-      portrait(
-        a.canvas,
-        person.animal,
-        person.feature,
-        person.mood,
-        t + person.heading,
-        person.talk,
-        Math.cos(person.heading) > 0 ? 1 : -1,
-        person.shirt,
+      const base = position(person, 1),
+        east = new T.Vector3(Math.cos(person.lon), 0, -Math.sin(person.lon)),
+        northward = new T.Vector3().crossVectors(base, east)
+      const forward =
+        person === focused
+          ? camera.position.clone().projectOnPlane(base).normalize()
+          : east
+              .multiplyScalar(Math.cos(person.heading))
+              .addScaledVector(northward, Math.sin(person.heading))
+              .normalize()
+      const root = actor.model.root
+      root.position.copy(base).multiplyScalar(radius)
+      root.quaternion.setFromRotationMatrix(
+        new T.Matrix4().makeBasis(new T.Vector3().crossVectors(base, forward), base, forward),
       )
-      a.tex.needsUpdate = true
-      a.sprite.position.copy(position(person, 3.025))
-      a.sprite.visible = position(person, 1).dot(camera.position) > radius
-      a.label.hidden = !a.sprite.visible
-      if (a.sprite.visible) {
-        const screen = a.sprite.position.clone().project(camera)
-        a.label.style.left = ((screen.x + 1) * w) / 2 + 'px'
-        a.label.style.top = ((1 - screen.y) * h) / 2 + 'px'
-        if (a.label.textContent !== person.name) a.label.textContent = person.name
+      actor.model.pose(t + person.heading, person.mood, person.talk)
+      const visible = base.dot(camera.position) > radius
+      actor.label.hidden = !visible
+      const placeLabel = (el: HTMLElement, height: number) => {
+        const screen = base
+          .clone()
+          .multiplyScalar(radius + height)
+          .project(camera)
+        el.style.left = ((screen.x + 1) * w) / 2 + 'px'
+        el.style.top = ((1 - screen.y) * h) / 2 + 'px'
+      }
+      if (visible) {
+        placeLabel(actor.label, 0)
+        if (actor.label.textContent !== person.name) actor.label.textContent = person.name
+      }
+      const glyph = person.talk
+        ? '···'
+        : ({ 보통: '', 기쁨: '♫', 슬픔: '☂', 우울: '☁', 화남: '💢' } as const)[person.mood]
+      actor.emote.hidden = !visible || !glyph
+      if (visible && glyph) {
+        actor.emote.textContent = glyph
+        placeLabel(actor.emote, 0.91 + 0.024 * Math.sin(t * 5))
       }
     }
     renderer.render(scene, camera)
@@ -296,6 +386,9 @@ export function forestScene(host: HTMLElement, world: ReturnType<typeof makeWorl
   }
   return {
     view,
+    canStand,
+    arrival,
+    preview,
     draw,
     at,
     labeled,

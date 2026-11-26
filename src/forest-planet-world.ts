@@ -1,7 +1,7 @@
 export const species = ['양', '강아지', '고양이', '토끼', '너구리', '햄스터'] as const
 export type Animal = (typeof species)[number]
 export type Mood = '보통' | '기쁨' | '화남' | '슬픔' | '우울'
-export type Feature = '동그란 눈' | '날렵한 눈' | '통통한 볼' | '도톰한 입술' | '안경' | ''
+export type Feature = '동그란 눈' | '날렵한 눈' | '통통한 볼' | '도톰한 입술' | ''
 export type Place = { lon: number; lat: number }
 export const pick = <T>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)]
 export const names = [

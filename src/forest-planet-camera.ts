@@ -1,10 +1,11 @@
 import { publicAsset } from './public-asset'
-import { pick, species } from './forest-planet-world'
+import { pick } from './forest-planet-world'
 import type { Animal, Feature } from './forest-planet-world'
+import type { Accessory } from './forest-planet-look'
 
 export async function readPortrait(
   frame: HTMLCanvasElement,
-): Promise<{ animal: Animal; feature: Feature }> {
+): Promise<{ animal: Animal; feature: Feature; accessories: Accessory[]; recognized: boolean }> {
   const { FaceLandmarker, FilesetResolver } = await import('@mediapipe/tasks-vision')
   const files = await FilesetResolver.forVisionTasks(publicAsset('vision/wasm'), false)
   const model = await FaceLandmarker.createFromOptions(files, {
@@ -48,7 +49,6 @@ export async function readPortrait(
       return best
     }
     const cues: { feature: Feature; score: number; animals: Animal[] }[] = [
-      { feature: '안경', score: Math.min(rim(33, 133), rim(263, 362)) / 22, animals: [...species] },
       { feature: '동그란 눈', score: eye / 0.34, animals: ['양', '토끼', '강아지'] },
       { feature: '날렵한 눈', score: 0.24 / Math.max(0.05, eye), animals: ['고양이'] },
       { feature: '통통한 볼', score: width / dist(10, 152) / 0.86, animals: ['햄스터'] },
@@ -59,7 +59,17 @@ export async function readPortrait(
       },
     ]
     const cue = cues.sort((a, b) => b.score - a.score)[0]
-    return { animal: pick(cue.animals), feature: cue.feature }
+    const glassesRim = Math.min(rim(33, 133), rim(263, 362))
+    let accessories: Accessory[] = glassesRim >= 26 ? ['안경'] : [],
+      recognized = false
+    try {
+      const { recognizeAccessories } = await import('./forest-planet-accessory-camera')
+      accessories = await recognizeAccessories(frame, p, glassesRim)
+      recognized = true
+    } catch (error) {
+      console.warn('액세서리 인식 모델을 열 수 없습니다.', error)
+    }
+    return { animal: pick(cue.animals), feature: cue.feature, accessories, recognized }
   } finally {
     model.close()
   }

@@ -331,3 +331,84 @@
 .fp:has(.fp-talk:not([hidden])) .fp-label {
   visibility: hidden;
 }
+.fp-row {
+  grid-template-columns: 32px minmax(40px, 1fr) auto auto;
+}
+.fp-dialog .fp-row button {
+  padding: 6px;
+  font-size: 12px;
+}
+.fp-fitting {
+  display: grid;
+  justify-items: center;
+  background: linear-gradient(#dfebdf, #f3edd9);
+  border: 1px solid #aaa997;
+  border-radius: 4px;
+  padding: 4px 8px 7px;
+}
+.fp-fitting canvas {
+  height: min(20vh, 152px);
+  image-rendering: pixelated;
+}
+.fp-fitting label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+.fp-fitting input[type='range'] {
+  width: 100px;
+  padding: 0;
+  accent-color: #68866e;
+}
+.fp-options {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fp-options legend {
+  font-size: 12px;
+  margin-bottom: 4px;
+  font-weight: 750;
+  color: #51664e;
+}
+.fp-dialog .fp-options button {
+  font-size: 12px;
+  padding: 4px 9px;
+  min-height: 30px;
+}
+.fp-options button[aria-pressed='true'] {
+  background: #d2e3bd;
+  outline: 1px solid #627456;
+}
+.fp-options button[style]:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  background: var(--swatch);
+  border: 1px solid #0003;
+}
+.fp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.fp-actions button:last-child {
+  background: #cbe2ac;
+}
+.fp-emote {
+  position: absolute;
+  transform: translate(-50%, -85%);
+  pointer-events: none;
+  font-weight: 900;
+  color: #714c5b;
+  background: #fff8dc;
+  border: 1px solid #9e917d;
+  border-radius: 6px;
+  padding: 0 4px;
+}

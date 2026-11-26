@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { clearPath, makeSceneryFootprints } from '../src/forest-planet-path.ts'
 import { chats, makeWorld, sharedMoods } from '../src/forest-planet-world.ts'
 
 test('residents land on dry ground even when the camera is centered over water', () => {
@@ -30,5 +31,20 @@ test('each conversation has three rounds with three distinct responses', () => {
       assert.equal(choices.length, 3)
       assert.equal(new Set(choices).size, 3)
     }
+  }
+})
+
+
+test('tree and grass footprints block residents and drag paths, including at the map seam', () => {
+  for (const propRadius of [.10, .23]) {
+    const obstacles = makeSceneryFootprints()
+    obstacles.add({ lon: Math.PI, lat: 0 }, propRadius)
+    const canStand = point => !obstacles.blocked(point)
+    const from = { lon: Math.PI - .25, lat: 0 }, to = { lon: -Math.PI + .25, lat: 0 }
+    assert.equal(canStand({ lon: -Math.PI + .02, lat: 0 }), false)
+    assert.equal(canStand(from), true)
+    assert.equal(canStand(to), true)
+    assert.equal(clearPath(from, to, canStand), false)
+    assert.equal(clearPath({ ...from, lat: .28 }, { ...to, lat: .28 }, canStand), true)
   }
 })

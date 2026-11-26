@@ -18,7 +18,7 @@ const svg = (name: keyof typeof icons) => `<svg viewBox="0 0 64 64" fill="none" 
 const tutorials: Record<string, { name: string; steps: Step[]; dock: string }> = {
   'forest-planet': { name: '동물의 숲', dock: '.fp-help', steps: [
     { title: '작은 행성 둘러보기', description: '빈 공간을 드래그해 회전하고 두 손가락이나 확대 버튼으로 가까이 보세요.', icon: svg('drag') },
-    { title: '주민과 이야기하기', description: '주민을 두 번 누르거나 주민 수첩에서 대화를 골라 세 번 답하세요. 수첩에서는 이름도 바꿀 수 있어요.', icon: svg('smile') },
+    { title: '주민과 이야기하기', description: '주민을 두 번 누르거나 주민 수첩에서 대화를 골라 세 번 답하세요. 수첩의 꾸미기에서 상의와 액세서리를 바꿀 수 있어요.', icon: svg('smile') },
     { title: '새 이웃 맞이하기', description: '입주 신청에서 이름을 짓거나 카메라로 닮은 주민을 만드세요. 삽으로 땅을 파고 주민을 끌어 넣으면 떠나요.', icon: svg('lens') },
   ] },
   'pixel-studio': { name: '픽셀 스튜디오', dock: '.ps-help', steps: [
