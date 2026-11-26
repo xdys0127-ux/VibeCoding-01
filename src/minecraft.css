@@ -1,0 +1,386 @@
+#app[data-example="minecraft"] {
+  --ui-text: #ede9d6;
+  --ui-accent: #b1e3c5;
+  --ui-line: #c3d7bc52;
+  --ui-glass: #152927ed;
+  --ui-modal: #172827f5;
+  --ui-hover: #e3ead018;
+  --ui-selected: #a5d9bb37;
+  --mine-font: 'Mona12', 'Apple SD Gothic Neo', monospace;
+  --mine-bevel: inset 2px 2px #b4a7854f, inset -2px -2px #100e16a6, 3px 3px #15121b94;
+  font-family: var(--mine-font);
+  font-synthesis: none;
+}
+.mine-page {
+  --start-surface: #142827ee;
+  --start-text: #f3f2e6;
+  --start-muted: #c4cebc;
+  --start-action: #b6e3c6;
+  --start-on-action: #142b25;
+  --start-border: #bfdcc84d;
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  color: #f0f0e2;
+  background: #202b2b;
+}
+.mine-page [hidden] { display: none !important; }
+.mine-backdrop, .mine-playfield, .mine-death-tint, .mine-placements,
+.mine-backdrop > *, .mine-effects, .mine-viewmodel, .mine-cookie-crumbs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mine-backdrop { background: #293c39; }
+.mine-page[data-phase=ready] .mine-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1a242344;
+  pointer-events: none;
+}
+.mine-title-landscape { image-rendering: pixelated; }
+
+#app .mine-start .start-content {
+  width: min(580px,100%);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app .mine-start .start-content h1 {
+  font: 400 clamp(46px,10vw,112px)/1.07 var(--mine-font);
+  letter-spacing: 0;
+  color: #f3f0d4;
+  text-shadow: 0 4px #66918a, 5px 5px #182b2c, 8px 9px #25272a;
+}
+#app .mine-start .start-description {
+  margin: 18px 0 0;
+  color: #f2e9ce;
+  font: 400 13px/1.55 var(--mine-font);
+  text-shadow: 1px 2px #21282b;
+}
+#app .mine-start .start-actions {
+  width: min(298px, 100%);
+  margin: 30px auto 0;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+#app .mine-start .start-content :is(.start-primary,.start-secondary) {
+  font: 400 14px/1.35 var(--mine-font);
+  color: #fff8e7;
+  text-shadow: 1px 2px #24251f;
+  background: #405747;
+  border: 2px solid #212625;
+  border-radius: 0;
+  box-shadow: var(--mine-bevel);
+}
+#app .mine-start .start-content .start-secondary { background: #353b38; }
+.mine-backdrop > * { object-fit: cover; }
+.mine-demo { image-rendering: pixelated; }
+.mine-backdrop .is-mirrored { transform: scaleX(-1); }
+.mine-page[data-phase=dead] .mine-backdrop { filter: blur(9px); transform: scale(1.035); }
+.mine-death-tint { background: #591626; mix-blend-mode: multiply; opacity: .3; pointer-events: none; }
+.mine-playfield { touch-action: none; cursor: crosshair; outline: none; }
+.mine-playfield:focus-visible { box-shadow: inset 0 0 0 2px #a3dabb; }
+.mine-effects, .mine-viewmodel, .mine-placements, .mine-crosshair, .mine-tool-fallback, .mine-cookie-crumbs { pointer-events: none; }
+.mine-effects { z-index: 1; }
+.mine-viewmodel { image-rendering: pixelated; }
+.mine-placements { z-index: 2; }
+.mine-viewmodel, .mine-tool-fallback { z-index: 3; }
+.mine-cookie-crumbs { z-index: 4; image-rendering: pixelated; }
+.mine-placements canvas {
+  position: absolute;
+  width: auto;
+  height: clamp(74px, 24vmin, 225px);
+  max-width: 34vw;
+  object-fit: contain;
+  transform: translate(-50%, -72%);
+  filter: drop-shadow(3px 4px #12182194);
+  image-rendering: pixelated;
+}
+.mine-crosshair {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  transform: translate(-50%,-50%);
+  filter: drop-shadow(1px 1px #1b1922b8);
+}
+.mine-crosshair::before, .mine-crosshair::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #f6f7e8;
+  transform: translate(-50%,-50%);
+}
+.mine-crosshair::after { transform: translate(-50%,-50%) rotate(90deg); }
+.mine-tool-fallback {
+  position: absolute;
+  right: 4vw;
+  bottom: 10vh;
+  width: min(38vw, 300px);
+  transform: rotate(-26deg);
+}
+.mine-tool-fallback canvas { width: 100%; image-rendering: pixelated; }
+.mine-tool-fallback[data-eating] {
+  bottom: auto;
+  right: auto;
+  left: var(--mine-cookie-x);
+  top: var(--mine-cookie-y);
+  width: var(--mine-cookie-size);
+  transform: translate(-50%, -50%);
+}
+.mine-top {
+  position: absolute;
+  z-index: 5;
+  top: max(15px,env(safe-area-inset-top));
+  left: max(15px,env(safe-area-inset-left));
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid #dde6c048;
+  border-left: 3px solid #b3e1bf;
+  background: #142624e7;
+  box-shadow: 3px 3px #101b2194;
+  pointer-events: none;
+}
+.mine-top strong { font: 400 19px/1.1 var(--mine-font); letter-spacing: 0; }
+.mine-top span { color: #bed3c3; font-size: 10px; white-space: nowrap; }
+.mine-switch {
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+  border: 1px solid #cde3c242;
+  border-radius: 0;
+  background: #354c48;
+  color: #eaf0df;
+  pointer-events: auto;
+}
+.mine-switch canvas, .mine-camera canvas { width: 20px; height: 20px; image-rendering: pixelated; }
+.mine-feedback {
+  position: absolute;
+  top: max(76px, calc(env(safe-area-inset-top) + 64px));
+  left: max(15px,env(safe-area-inset-left));
+  z-index: 7;
+  max-width: min(365px,calc(100% - 30px));
+  padding: 8px 12px;
+  margin: 0;
+  color: #eef0e1;
+  background: #132521e8;
+  border-left: 2px solid #a9c8af;
+  font-size: 11px;
+  line-height: 1.55;
+  pointer-events: none;
+}
+.mine-feedback:empty { display: none; }
+/* The two sprite rows sit on the same nine-cell strip. */
+.mine-hud {
+  --slot: clamp(29px, 8.5vw, 45px);
+  --glyph: calc(var(--slot) * .38);
+  position: absolute;
+  z-index: 5;
+  bottom: max(19px,env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  width: calc(var(--slot) * 9 + 6px);
+  gap: 3px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+.mine-meters { display: flex; justify-content: space-between; padding: 0 3px; }
+.mine-hearts, .mine-hunger { display: flex; align-items: center; }
+.mine-meters canvas {
+  width: var(--glyph);
+  height: var(--glyph);
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 1px #110e12a8);
+}
+.mine-meters canvas[data-full=false] { filter: grayscale(.85) brightness(.38) drop-shadow(1px 1px #100c0ec0); }
+.mine-progress { height: 6px; margin-inline: 2px; border: 2px solid #201d23; background: #54483c; }
+.mine-progress i { display: block; width: var(--mine-progress, 0%); height: 100%; background: #a4bf57; box-shadow: inset 0 1px #d5df8a; }
+.mine-slots {
+  display: grid;
+  grid-template-columns: repeat(9,var(--slot));
+  padding: 2px;
+  border: 1px solid #1b1920;
+  background: #67605e;
+  box-shadow: 2px 2px #141218a8;
+}
+.mine-slots button, .mine-empty-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--slot);
+  height: var(--slot);
+  padding: 0;
+  border: 1px solid #3c383d;
+  border-radius: 0;
+  background: #29282bd1;
+  box-shadow: inset 2px 2px #18171cca, inset -2px -2px #9a90898c;
+  color: #f2eadb;
+}
+.mine-slots button[aria-pressed=true] {
+  z-index: 1;
+  outline: 2px solid #f6ddb5;
+  outline-offset: -1px;
+  box-shadow: inset 3px 3px #72523f, inset -2px -2px #e6ccac;
+  background: #534943e8;
+}
+.mine-slots button:focus-visible { outline: 2px solid #f5f3d9; outline-offset: 1px; z-index: 2; }
+.mine-slots button canvas { width: 82%; height: 82%; image-rendering: pixelated; }
+.mine-cookie-count { position: absolute; bottom: 3px; right: 4px; font: 700 10px/1 monospace; text-shadow: 1px 1px #231b20; }
+.mine-selected { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.mine-page[data-placing=true] .mine-selected {
+  top: -27px; left: 0; width: 100%; height: auto; clip-path: none;
+  text-align: center; color: #fff3d8; font-size: 12px; text-shadow: 1px 2px #251b23;
+}
+.mine-controls { position: absolute; z-index: 8; right: max(16px,env(safe-area-inset-right)); top: max(60px,calc(env(safe-area-inset-top) + 51px)); }
+#app .mine-page[data-phase=playing] .mine-controls { flex-direction: column; align-items: stretch; }
+.mine-page[data-phase=ready] .mine-controls { top: auto; bottom: max(22px,env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); }
+.mine-page[data-phase=dead] .mine-controls { display: none !important; }
+.mine-controls .mine-find-count { min-width: 13px; color: #e2c789; }
+.mine-bag {
+  background: #172725f5;
+  border: 1px solid #b9cbb273;
+  box-shadow: var(--mine-bevel);
+}
+.mine-bag {
+  position: absolute;
+  z-index: 10;
+  bottom: max(115px,calc(env(safe-area-inset-bottom) + 96px));
+  left: 50%;
+  width: min(420px,calc(100% - 32px));
+  max-height: calc(100% - 125px);
+  overflow: auto;
+  padding: 16px;
+  transform: translateX(-50%);
+}
+.mine-bag-title { display: flex; align-items: center; justify-content: space-between; }
+.mine-bag-title h2 { margin: 0; font-size: 16px; }
+.mine-bag-title button { min-width: 38px; min-height: 38px; }
+.mine-find-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin: 9px 0; }
+.mine-find-list button { height: 52px; border: 1px solid #829c83; background: #334744; }
+.mine-find-list button[aria-pressed=true] { border: 2px solid #f2d594; }
+.mine-find-list canvas { max-width: 100%; max-height: 41px; object-fit: contain; image-rendering: pixelated; }
+.mine-bag-note { color: #c3d1bf; margin: 10px 0; font-size: 11px; }
+.mine-bag-actions, .mine-death-actions { display: flex; gap: 7px; }
+.mine-bag-actions > *, .mine-death-actions button, .mine-bag-close, .mine-xr button {
+  min-height: 43px;
+  padding: 8px 13px;
+  display: grid;
+  place-items: center;
+  color: #eee8d7;
+  background: #2c403e;
+  border: 1px solid #a8be9b83;
+  border-radius: 0;
+  box-shadow: var(--mine-bevel);
+  font: 400 13px/1.45 var(--mine-font);
+  text-decoration: none;
+}
+.mine-bag-actions > * { flex: 1; }
+.mine-quicklook img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mine-page[data-phase=dead] .mine-hud { opacity: .46; }
+.mine-death {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 42px 19px 96px;
+  background: #3f192c45;
+}
+.mine-death-card {
+  width: min(570px,100%);
+  padding: 0;
+  text-align: center;
+}
+.mine-death-card h2 {
+  margin: 0;
+  outline: none;
+  color: #faeed7;
+  font: 400 clamp(42px,9vw,94px)/1.06 var(--mine-font);
+  letter-spacing: 0;
+  text-shadow: 4px 5px #472b3e, 7px 8px #211a28;
+}
+.mine-death-card p {
+  color: #f8eadb;
+  font: 400 clamp(19px,3vw,30px)/1.35 var(--mine-font);
+  text-shadow: 2px 2px #422837;
+}
+.mine-death-card .mine-death-cause {
+  margin: clamp(12px,3vh,23px) 0 0;
+  font-size: clamp(13px,2vw,20px);
+}
+.mine-score-line { margin: 10px 0 clamp(23px,5.4vh,55px); }
+.mine-final-score { margin-left: 10px; color: #f0cc75; font-weight: 400; }
+.mine-death-actions { display: grid; gap: 10px; width: min(428px,100%); margin-inline: auto; }
+.mine-death-actions button {
+  min-height: 48px;
+  border: 2px solid #1d1922;
+  background: #38343b;
+  color: #f4eadb;
+  text-shadow: 1px 2px #1c1a21;
+  font-size: 14px;
+}
+.mine-death-actions .mine-respawn { background: #52464b; border-block-start-color: #875c60; }
+.mine-death-actions button:hover { filter: brightness(1.13); }
+.mine-death-actions button:focus-visible { outline: 2px solid #f7d18a; outline-offset: 2px; }
+
+#app[data-example=minecraft] :is(.examples-home-link,.mine-controls,.experience-tutorial) {
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--mine-bevel);
+}
+#app[data-example=minecraft] .tutorial-art,
+#app[data-example=minecraft] .tutorial-close svg { display: none; }
+#app[data-example=minecraft] #panel-minecraft .mine-controls button,
+#app[data-example=minecraft] .experience-tutorial :is(button,.tutorial-progress span),
+#app[data-example=minecraft] .tutorial-launch > span:first-child { border-radius: 0; }
+#app[data-example=minecraft] .mine-controls button,
+#app[data-example=minecraft] .experience-tutorial :is(button,h2,p,.tutorial-step-count) { font-family: var(--mine-font); }
+#app[data-example=minecraft] .tutorial-launch > span:first-child { font-family: var(--mine-font); }
+#app[data-example=minecraft] .tutorial-close::before { content: '×'; font: 20px/1 var(--mine-font); }
+#app[data-example=minecraft] .tutorial-step-count { display: inline-block; margin-top: 22px; }
+#app[data-example=minecraft] .experience-tutorial::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mine-xr { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.mine-xr-note {
+  position: absolute;
+  bottom: max(16px,env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 9px 13px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #f5f0e0;
+  background: #162824d9;
+}
+.mine-xr button { position: absolute; top: max(16px,env(safe-area-inset-top)); right: 14px; pointer-events: auto; }
+@media (max-width: 720px), (max-height: 520px) {
+  .mine-hud { bottom: max(15px,env(safe-area-inset-bottom)); }
+  .mine-page[data-phase=playing] .mine-feedback { max-width: min(340px,calc(100% - 122px)); }
+  .mine-bag { bottom: max(90px,calc(env(safe-area-inset-bottom) + 72px)); }
+}
+@media (max-height: 440px) {
+  #app .mine-start .start-content h1 { font-size: clamp(42px,9vh,68px); }
+  #app .mine-start .start-actions { margin-top: 17px; gap: 6px; }
+  #app .mine-start .start-description { margin-top: 11px; }
+  .mine-death { padding-block: 22px 58px; }
+  .mine-death-card h2 { font-size: clamp(34px,12vh,60px); }
+  .mine-death-card .mine-death-cause { margin-top: 8px; }
+  .mine-score-line { margin-block: 5px 16px; }
+  .mine-bag { bottom: 55px; }
+}

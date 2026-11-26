@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "length": 100,
+      "widthSteps": 0,
+      "pattern": 0,
+      "expected": "neck"
+    },
+    {
+      "length": 130,
+      "widthSteps": 0,
+      "pattern": 2,
+      "expected": "drape"
+    },
+    {
+      "length": 150,
+      "widthSteps": 15,
+      "pattern": 4,
+      "expected": "loop"
+    },
+    {
+      "length": 170,
+      "widthSteps": 12,
+      "pattern": 3,
+      "expected": "hood"
+    },
+    {
+      "length": 200,
+      "widthSteps": 22,
+      "pattern": 1,
+      "expected": "hood"
+    }
+  ],
+  "errors": []
+}

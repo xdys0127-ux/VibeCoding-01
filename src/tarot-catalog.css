@@ -1,0 +1,15 @@
+#app .tarot-toolbar .tarot-catalog-open{border:1px solid var(--ui-line);background:var(--ui-hover)}
+#app .tarot-catalog{width:1120px;max-width:calc(100vw - 32px);max-height:calc(100svh - 110px);padding:0;border:1px solid var(--ui-line);border-radius:30px;background:var(--ui-modal);color:var(--ui-text);box-shadow:0 24px 100px #0005,inset 0 1px #ffffff30;backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);overflow:hidden;text-align:left}
+#app .tarot-catalog[open]{display:flex;flex-direction:column}
+#app .tarot-catalog::backdrop{background:#07120e66;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#app .tarot-catalog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px 16px;flex-shrink:0}
+#app .tarot-catalog-header h2{display:flex;align-items:center;gap:10px;margin:0;color:var(--ui-text);font:500 16px/1.5 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;letter-spacing:-.3px}
+#app .tarot-catalog-header h2 span{font:10px ui-monospace,monospace;color:var(--ui-muted);padding:4px 7px;border:1px solid var(--ui-line);border-radius:10px}
+#app .tarot-catalog-close{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;padding:7px;border:0;border-radius:50%;background:var(--ui-hover);color:var(--ui-text)}#app .tarot-catalog-close:hover{background:var(--ui-selected)}#app .tarot-catalog-close svg{width:18px;height:18px}
+#app .tarot-catalog-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));align-content:start;gap:10px;padding:4px 24px 24px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a3b4a74d transparent;-webkit-overflow-scrolling:touch}
+#app .tarot-catalog-grid img{display:block;width:100%;height:auto;aspect-ratio:600/940;object-fit:contain;border:1px solid #d9c89c33;border-radius:5px;background:#0d1b15;box-shadow:0 2px 5px #0003;user-select:none;-webkit-user-select:none}
+#app .tarot-catalog-grid:focus-visible{outline:1px solid var(--ui-accent);outline-offset:-5px}
+@media(max-width:1050px){#app .tarot-catalog-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:9px}}
+@media(max-width:750px){#app .tarot-catalog-grid{grid-template-columns:repeat(8,minmax(0,1fr));padding:2px 18px 20px;gap:8px}#app .tarot-catalog-header{padding:17px 18px 14px}}
+@media(max-width:600px){#app .tarot-toolbar .tarot-catalog-open{width:34px;flex:0 0 34px;padding:8px}#app .tarot-catalog-label{display:none}#app .tarot-catalog{position:fixed;inset:auto 0 max(14px,env(safe-area-inset-bottom));margin:0 auto;max-width:calc(100vw - 24px);max-height:calc(100svh - 94px);border-radius:27px}#app .tarot-catalog-grid{grid-template-columns:repeat(5,minmax(0,1fr));padding:2px 15px 18px;gap:8px}#app .tarot-catalog-header{padding:16px 16px 13px}#app .tarot-catalog-header h2{font-size:14px}#app .tarot-toolbar button{padding-inline:7px}}
+@media(max-width:360px){#app .tarot-catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#app .tarot-toolbar{gap:2px;padding:5px}#app .tarot-toolbar button{padding-inline:6px}}

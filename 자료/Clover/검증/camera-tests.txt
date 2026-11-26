@@ -1,0 +1,15 @@
+
+> vibe-coding-class-test@0.0.0 test:clover:browser
+> node scripts/qa-clover.mjs --camera-only
+
+[
+  {
+    "test": "index aiming, single pinch, loss of tracking, pause/help timer, small preview, stream/worker cleanup and pending permission"
+  },
+  {
+    "test": "camera denied, keyboard fallback and paused navigation"
+  },
+  {
+    "test": "recognition failure preserves camera, same-stream retry and camera off"
+  }
+]

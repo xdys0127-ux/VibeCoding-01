@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "바이브코딩수업테스트",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}"
+  }
+}

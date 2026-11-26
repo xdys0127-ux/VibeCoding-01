@@ -1,0 +1,27 @@
+#app #firework-drawing-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:none;cursor:crosshair;outline:none}
+#app #firework-drawing-canvas[hidden],#app #firework-drawing-tools[hidden]{display:none}
+#app #firework-drawing-tools{position:absolute;z-index:9;bottom:92px;left:50%;transform:translateX(-50%);width:530px;max-width:calc(100% - 32px);padding:12px 14px 9px;border:1px solid var(--ui-line);border-radius:26px;background:var(--ui-glass);box-shadow:var(--ui-shadow);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);color:var(--ui-text)}
+#app #firework-drawing-toggle svg{width:16px;height:16px}#app #firework-drawing-toggle[aria-pressed=true]{background:var(--ui-selected);color:var(--ui-accent)}
+#app .drawing-tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#app .drawing-kinds{display:flex;gap:3px;border-radius:19px;padding:3px;background:var(--ui-hover)}
+#app #firework-drawing-tools button{height:32px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;border:0;border-radius:18px;background:transparent;color:var(--ui-text);font:inherit;font-size:10px;white-space:nowrap;transition:background .2s}
+#app #firework-drawing-tools button:hover{background:var(--ui-hover)}#app #firework-drawing-tools button[aria-pressed=true]{background:var(--ui-selected);box-shadow:0 1px 3px #0000000a}
+#app #firework-drawing-tools button:disabled{opacity:.35;cursor:default}#app #firework-drawing-tools button svg{width:17px;height:17px}
+#app .drawing-count,#app .drawing-time{font:10px ui-monospace,monospace;color:var(--ui-muted);white-space:nowrap}
+#app .drawing-palette{display:flex;gap:7px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#69786130 transparent;padding:2px 1px 5px}
+#app #firework-drawing-tools .drawing-palette button{height:49px;flex:1 0 48px;flex-direction:column;gap:3px;padding:5px 9px;border:1px solid transparent;border-radius:14px;background:#ffffff25;font-size:8px}
+#app #firework-drawing-tools .drawing-palette button[aria-pressed=true]{border-color:#7f987b66;background:#ffffffaa}
+#app #firework-drawing-tools .drawing-palette button svg{width:22px;height:22px}
+#app #firework-drawing-tools .drawing-palette.is-characters button{flex:0 0 46px;height:46px;padding:3px}
+#app .drawing-palette img{display:block;width:36px;height:36px;object-fit:contain;border-radius:8px;pointer-events:none}
+#app .drawing-size{display:flex;align-items:center;gap:12px;margin:8px 3px 5px;color:var(--ui-muted);font-size:10px}#app .drawing-size label{flex-shrink:0}#app .drawing-size input{flex:1;min-width:0;height:18px;margin:0;accent-color:var(--ui-accent);cursor:pointer}#app .drawing-size input:disabled{opacity:.35;cursor:default}#app .drawing-size output{min-width:36px;text-align:right;font:10px ui-monospace,monospace;color:var(--ui-text)}
+#app .drawing-actions{display:flex;align-items:center;gap:5px;margin-top:6px}#app .drawing-actions .drawing-time{margin-right:auto;margin-left:6px}
+#app #firework-drawing-tools .drawing-clear{width:31px;padding:7px}
+#app .drawing-object-row{display:flex;align-items:center;gap:10px;margin:5px 3px 3px}#app .drawing-object-row[hidden]{display:none}#app .drawing-object-row>span{flex-shrink:0;font-size:9px;color:var(--ui-muted)}#app .drawing-objects{display:flex;gap:5px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#69786130 transparent;padding:2px 0 4px}#app #firework-drawing-tools .drawing-objects button{width:28px;height:28px;flex:0 0 28px;padding:0;border:1px solid var(--ui-line);border-radius:50%;background:var(--ui-hover);font:10px ui-monospace,monospace}#app #firework-drawing-tools .drawing-objects button:hover{color:#a23f30;background:#fff4e5c9}
+#app #firework-drawing-tools .drawing-play{background:var(--ui-accent);color:#fffcef;padding-inline:15px}
+#app .drawing-progress{display:block;width:100%;height:3px;margin-top:9px;border:0;border-radius:3px;overflow:hidden;background:#54664a1a;color:var(--ui-accent);accent-color:var(--ui-accent)}#app .drawing-progress::-webkit-progress-bar{background:#54664a1a}#app .drawing-progress::-webkit-progress-value{background:var(--ui-accent);border-radius:3px}#app .drawing-progress::-moz-progress-bar{background:var(--ui-accent)}
+#app .night[data-drawing-mode=true] .toast{bottom:323px}
+@media(max-width:600px){#app #firework-drawing-tools{bottom:83px;max-width:calc(100% - 24px);padding:10px 11px 8px;border-radius:23px}#app .drawing-tool-top{margin-bottom:7px}#app #firework-drawing-tools .drawing-palette button{flex:0 0 43px;padding-inline:6px;height:45px}#app .drawing-palette{gap:5px}#app .drawing-actions{gap:3px}#app #firework-drawing-tools .drawing-palette.is-characters button{flex-basis:42px;height:42px}#app .drawing-palette img{width:34px;height:34px}#app .night .controls #firework-drawing-toggle{gap:5px;padding-inline:9px}#app .night .controls #firework-drawing-toggle span{font-size:9px}#app .night[data-drawing-mode=true] .toast{bottom:278px}}
+@media(max-width:600px){#app .night[data-drawing-mode=true] .toast{bottom:306px}}
+@media(max-width:360px){#app .night .controls{gap:2px;padding:6px}#app .night .controls #auto{padding-inline:8px;font-size:9px}#app .night .controls .control-divider{margin:0}#app .drawing-actions .drawing-time{margin-left:2px}}
+@media(prefers-reduced-motion:reduce){#app #firework-drawing-tools button{transition:none}}

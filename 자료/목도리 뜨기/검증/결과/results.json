@@ -1,0 +1,81 @@
+{
+  "origin": "https://localhost:5173",
+  "results": [
+    {
+      "test": "real matching local MediaPipe models detect face and both hands",
+      "messages": [
+        {
+          "type": "progress",
+          "task": "hands"
+        },
+        {
+          "type": "progress",
+          "task": "face"
+        },
+        {
+          "type": "ready",
+          "available": {
+            "hands": true,
+            "face": true
+          }
+        }
+      ],
+      "frames": [
+        {
+          "hands": 1,
+          "face": true,
+          "duration": 134.2000000178814
+        },
+        {
+          "hands": 1,
+          "face": false,
+          "duration": 65.5
+        },
+        {
+          "hands": 2,
+          "face": false,
+          "duration": 53.900000005960464
+        }
+      ]
+    },
+    {
+      "test": "index dwell and multicolor, two-fist alternating strokes, frozen completion, real face motion, manual fitting, PNG save, tab cleanup and pending-camera cancellation",
+      "rows": 46,
+      "faceBefore": {
+        "x": 724.1723539662426,
+        "y": 369.18483083966305,
+        "width": 242.9695904910011,
+        "headHeight": 291.3715169294238,
+        "angle": 0.0003241748036837903
+      },
+      "faceAfter": {
+        "x": 609.9313830094545,
+        "y": 369.09367521685704,
+        "width": 243.1854093191314,
+        "headHeight": 291.02459836857906,
+        "angle": 0.0028590819441440198
+      }
+    },
+    {
+      "test": "missing hand model retains face and camera, recovers in place"
+    },
+    {
+      "test": "worker crash retry keeps camera live"
+    },
+    {
+      "test": "mobile controls fit viewport, denied camera is recoverable, custom yarn/wood work, manual knit-finish-resume and tutorial",
+      "tray": {
+        "x": 101,
+        "y": 402,
+        "width": 264,
+        "height": 353
+      },
+      "fit": {
+        "x": 101,
+        "y": 311,
+        "width": 264,
+        "height": 444
+      }
+    }
+  ]
+}

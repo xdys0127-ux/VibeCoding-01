@@ -1,0 +1,6 @@
+
+> vibe-coding-class-test@0.0.0 test:scarf:browser
+> node scripts/qa-scarf.mjs
+
+Checking real local hand and face inference
+Checking index yarn selection, bilateral motion, finish and face-following fit

@@ -1,0 +1,16 @@
+{
+  "verifiedRoot": "/Users/ichaeyeong/output/바이브코딩수업테스트",
+  "panels": [
+    "fireworks",
+    "bubble-wrap",
+    "character-orb",
+    "tarot",
+    "typing-dog",
+    "claw-machine",
+    "tarot-room"
+  ],
+  "typingModes": 5,
+  "roomProtocol": 2,
+  "browserErrors": [],
+  "missingResources": []
+}

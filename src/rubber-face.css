@@ -1,0 +1,72 @@
+#app[data-example="rubber-face"] {
+  --ui-text: #fff0e3;
+  --ui-accent: #ffc29f;
+  --ui-line: #ffddca38;
+  --ui-glass: #231d30e8;
+  --ui-modal: #231d30ed;
+  --ui-hover: #ffd0b51c;
+  --ui-selected: #ffd0b529;
+}
+.rubber-page {
+  --start-surface: #262033f5;
+  --start-text: #fff3e7;
+  --start-muted: #d9bec1;
+  --start-action: #ffc4a5;
+  --start-on-action: #382434;
+  --start-border: #f1bca13b;
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--start-text);
+  background: radial-gradient(ellipse at 48% 38%, #4e344e 0%, #2d243c 44%, #161625 90%);
+}
+.rubber-page [hidden] { display: none !important; }
+.rubber-stage,
+.rubber-stage > video,
+.rubber-overlay,
+.rubber-overlay > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rubber-stage { touch-action: none; outline: 0; }
+.rubber-stage:focus-visible { outline: 2px solid var(--start-action); outline-offset: -4px; }
+.rubber-stage > video { object-fit: cover; transform: scaleX(-1); }
+.rubber-demo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.rubber-overlay, .rubber-demo, .rubber-video, .rubber-key-focus { pointer-events: none; }
+.rubber-key-focus {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #281c2b, 0 1px 8px #17121d;
+}
+.rubber-feedback {
+  position: absolute;
+  z-index: 4;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  max-width: min(420px, calc(100% - 80px));
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #21192ce8;
+  color: var(--start-text);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+  pointer-events: none;
+}
+.rubber-feedback:empty { display: none; }
+.rubber-controls {
+  position: absolute;
+  z-index: 4;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}

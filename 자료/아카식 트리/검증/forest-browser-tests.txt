@@ -1,0 +1,210 @@
+
+> vibe-coding-class-test@0.0.0 test:akashic:browser
+> node scripts/qa-akashic.mjs
+
+(node:64275) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[
+  {
+    "test": "two-hand typing, 3s reveal / 10s completion, stop/resume code and growth, hood/keyboard, navigation and scarf",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "test": "two-hand typing, 3s reveal / 10s completion, stop/resume code and growth, hood/keyboard, navigation and scarf",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "test": "two-hand typing, 3s reveal / 10s completion, stop/resume code and growth, hood/keyboard, navigation and scarf",
+    "width": 320,
+    "height": 568
+  },
+  {
+    "test": "two-hand typing, 3s reveal / 10s completion, stop/resume code and growth, hood/keyboard, navigation and scarf",
+    "width": 844,
+    "height": 390
+  },
+  {
+    "test": "camera-denied keyboard fallback, held-key rejection, 10s timing under reduced motion, touch keys"
+  },
+  {
+    "test": "hand recovery keeps camera, one hand/waving ignored, pending camera and both workers cleaned up"
+  },
+  {
+    "test": "optional face failure does not interrupt hand typing or camera"
+  },
+  {
+    "test": "real unchanged hand worker and new optional face worker with local matching models",
+    "detections": [
+      {
+        "type": "result",
+        "hands": 2,
+        "face": false
+      },
+      {
+        "type": "result",
+        "face": true
+      }
+    ]
+  },
+  {
+    "test": "bottom-up foliage appears alone, followed by gold ribbon, then red ornaments; stage screenshots captured",
+    "rendering": [
+      {
+        "progress": 0.12,
+        "upper": 0,
+        "lower": 9610,
+        "red": 0,
+        "gold": 0
+      },
+      {
+        "progress": 0.4,
+        "upper": 5465,
+        "lower": 19055,
+        "red": 0,
+        "gold": 0
+      },
+      {
+        "progress": 0.6,
+        "upper": 5037,
+        "lower": 16989,
+        "red": 0,
+        "gold": 3012
+      },
+      {
+        "progress": 0.79,
+        "upper": 5012,
+        "lower": 16141,
+        "red": 1331,
+        "gold": 3099
+      },
+      {
+        "progress": 0.86,
+        "upper": 4985,
+        "lower": 16141,
+        "red": 1331,
+        "gold": 3099
+      },
+      {
+        "progress": 0.89,
+        "upper": 4985,
+        "lower": 13856,
+        "red": 1331,
+        "gold": 3146
+      },
+      {
+        "progress": 0.94,
+        "upper": 4985,
+        "lower": 13870,
+        "red": 1331,
+        "gold": 3169
+      },
+      {
+        "progress": 1,
+        "upper": 4985,
+        "lower": 13932,
+        "red": 1331,
+        "gold": 3168
+      }
+    ]
+  },
+  {
+    "test": "shared full revolution, gift orbit and depth occlusion, star side face and lighting, code snowfall, reduced motion",
+    "frames": [
+      {
+        "angle": 0,
+        "star": {
+          "count": 265,
+          "x": 300.5132075471698,
+          "width": 57,
+          "green": 200.59622641509435
+        },
+        "blue": {
+          "count": 1290,
+          "x": 121.21317829457364,
+          "width": 105,
+          "green": 140.353488372093
+        }
+      },
+      {
+        "angle": 1.5707963267948966,
+        "star": {
+          "count": 307,
+          "x": 298.5472312703583,
+          "width": 32,
+          "green": 225.8273615635179
+        },
+        "blue": {
+          "count": 927,
+          "x": 459.9395900755124,
+          "width": 71,
+          "green": 198.7411003236246
+        }
+      },
+      {
+        "angle": 3.141592653589793,
+        "star": {
+          "count": 382,
+          "x": 300.30104712041884,
+          "width": 61,
+          "green": 202.26439790575915
+        },
+        "blue": {
+          "count": 17,
+          "x": 516.4117647058823,
+          "width": 11,
+          "green": 113.47058823529412
+        }
+      },
+      {
+        "angle": 4.71238898038469,
+        "star": {
+          "count": 187,
+          "x": 300.6096256684492,
+          "width": 32,
+          "green": 180.67914438502675
+        },
+        "blue": {
+          "count": 1123,
+          "x": 447.7916295636687,
+          "width": 87,
+          "green": 169.20837043633125
+        }
+      },
+      {
+        "angle": 6.283185307179586,
+        "star": {
+          "count": 277,
+          "x": 301.05054151624546,
+          "width": 57,
+          "green": 201.8158844765343
+        },
+        "blue": {
+          "count": 1294,
+          "x": 121.28902627511592,
+          "width": 105,
+          "green": 139.89876352395672
+        }
+      }
+    ],
+    "cycleMatch": 0.9992169146436961,
+    "reducedStable": true,
+    "snow": {
+      "codes": [
+        "0",
+        "[]",
+        "::",
+        "+=",
+        "{}",
+        ";",
+        "*",
+        "1",
+        "<>",
+        "/"
+      ],
+      "aligned": true,
+      "falls": true
+    }
+  }
+]

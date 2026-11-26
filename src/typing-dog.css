@@ -1,0 +1,46 @@
+@font-face{font-family:'Mona12';src:url('/fonts/mona/Mona12.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+#app[data-example=typing-dog]{--ui-text:#17382c;--ui-muted:#3c6046;--ui-accent:#204b36;--ui-glass:#e4f3c78c;--ui-line:#f0ffdc85;--ui-hover:#234b2b12;--ui-selected:#f1ffdba6;--ui-modal:#e6f2d6f5;--ui-shadow:0 8px 28px #193d2014,inset 0 1px 0 #f2ffdf99;font-family:'Mona12',monospace;font-synthesis:none}
+/* This single scope also includes the shared navigation and tutorial. Leaving
+   the tab restores their existing font rules without changing other examples. */
+#app[data-example=typing-dog] *{font-family:'Mona12',monospace!important}
+.typing-page{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#87b96d;color:#17382c}
+.typing-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#app .typing-score{position:absolute;top:91px;right:26px;display:flex;gap:18px;padding:10px 16px;border:1px solid var(--ui-line);border-radius:24px;background:var(--ui-glass);backdrop-filter:blur(18px);font-size:12px;color:var(--ui-muted)}
+.typing-score strong{font-size:12px;margin-left:7px;color:var(--ui-text)}
+.typing-prompt{position:absolute;top:var(--typing-prompt-top,50%);left:16px;right:16px;translate:0 -50%;text-align:center;cursor:text}
+.typing-language{font-size:12px;letter-spacing:2px;color:#254d3d66}
+#app .typing-word{display:flex;justify-content:center;align-items:center;font-size:72px;font-weight:400;line-height:1.4;letter-spacing:0;margin:14px 0;color:#244f3838}
+.typing-word span{white-space:pre}
+.typing-word .is-typed{color:#276453a3}
+.typing-word .is-composing{color:#32664b75}
+.typing-jamo{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;max-width:calc(100% - 20px);margin:0 auto 18px;color:#244f383b;font-size:24px;line-height:1.4}
+.typing-jamo[hidden]{display:none}
+.typing-jamo .is-typed{color:#276453b3}
+.typing-prompt label{display:inline-block;color:#254b393d;font-size:12px;cursor:text}
+.typing-page[data-state=over] .typing-prompt{visibility:hidden}
+.typing-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app .typing-toolbar{position:absolute;left:50%;bottom:calc(var(--typing-keyboard-inset,0px) + max(24px,env(safe-area-inset-bottom)));transform:translateX(-50%);z-index:4}
+#app .typing-toolbar .typing-keyboard{font-size:18px;gap:8px}#app .typing-keyboard span{font-size:12px}
+#app .typing-mode{min-width:112px;max-width:130px;height:36px;padding:6px 24px 6px 12px;border:1px solid var(--ui-line);border-radius:20px;background:#edffcf66;color:var(--ui-text);font-size:12px;cursor:pointer;outline-offset:3px}
+.typing-mode option{background:#e6f2d6;color:#17382c}
+#app .typing-page[data-mode=sentence] .typing-word{display:block;max-width:880px;margin:14px auto;font-size:36px;line-height:1.9;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.typing-page[data-mode=sentence] .typing-word span{white-space:pre-wrap}
+#app .typing-page[data-mode=free] .typing-word{font-size:36px;color:#244f3828}
+#app .typing-input{display:block;width:124px;height:36px;padding:6px 10px;margin:0 4px 0 0;border:1px solid var(--ui-line);border-radius:19px;background:#edffcf55;color:var(--ui-text);font-size:24px;line-height:24px;outline-offset:2px}
+.typing-input::placeholder{color:#44694c88;font-size:12px}
+#app .typing-input[aria-invalid=true]{color:#975545;border-color:#a16f5a88}
+#app .typing-result{position:absolute;z-index:3;left:50%;top:var(--typing-result-top,42%);translate:-50% -50%;width:320px;max-width:calc(100% - 36px);padding:28px;text-align:center;border:1px solid var(--ui-line);border-radius:30px;background:#e6f2d6d9;backdrop-filter:blur(22px);box-shadow:0 20px 70px #21452920}
+.typing-result[hidden]{display:none}
+.typing-result-icon{display:grid;place-items:center;margin:0 auto 14px;width:36px;height:36px;border:2px solid #37583e;border-radius:50%;font-size:24px}
+#app .typing-result h2{font-size:24px;letter-spacing:0;margin:0 0 12px;color:#17382c}
+.typing-result-text{font-size:12px;line-height:1.8;margin:0 0 24px;color:#44634c}
+#app .typing-restart{padding:12px 23px;border:1px solid #ffffff66;border-radius:24px;background:#244d35;color:#f2f9dc;font:inherit;font-size:12px}
+@media(max-width:600px){#app .typing-score{top:82px;right:14px;gap:12px;padding:9px 12px}.typing-score strong{margin-left:4px}.typing-prompt{top:var(--typing-prompt-top,50%)}#app .typing-word{font-size:48px;margin-block:12px}.typing-jamo{gap:6px;font-size:24px;margin-bottom:14px}#app .typing-toolbar{bottom:calc(var(--typing-keyboard-inset,0px) + max(18px,env(safe-area-inset-bottom)))}#app .typing-toolbar .typing-keyboard{padding-inline:8px}#app .typing-input{width:110px}}
+@media(max-height:500px){.typing-prompt{top:var(--typing-prompt-top,48%)}.typing-language,.typing-prompt label{display:none}#app .typing-word{font-size:36px;line-height:1.2;margin-block:4px}.typing-jamo{font-size:12px;margin-bottom:0}#app .typing-score{top:78px;padding-block:6px}#app .typing-result{top:var(--typing-result-top,44%);padding:15px 24px}.typing-result-icon{display:none}#app .typing-result h2{font-size:24px}.typing-result-text{margin-bottom:12px}}
+
+.typing-page[data-keyboard=true] .typing-language,.typing-page[data-keyboard=true] .typing-prompt label{display:none}
+#app .typing-page[data-keyboard=true] .typing-word{font-size:36px;line-height:1.2;margin-block:4px}
+.typing-page[data-keyboard=true] .typing-jamo{font-size:12px;margin-bottom:0}
+@media(max-width:600px){#app .typing-toolbar{gap:4px;padding:7px;max-width:calc(100% - 20px)}#app .typing-toolbar .typing-keyboard{min-width:34px;width:34px;padding:6px}#app .typing-keyboard span{display:none}#app .typing-mode{min-width:96px;width:96px;padding-inline:8px 14px}#app .typing-input{width:88px;min-width:0;margin-right:0}#app .typing-page[data-mode=sentence] .typing-word{font-size:24px;line-height:1.8;max-width:480px}#app .typing-page[data-mode=free] .typing-word{font-size:24px}}
+@media(max-height:500px){#app .typing-page[data-mode=sentence] .typing-word{font-size:24px;line-height:1.5;margin-block:4px}}
+#app .typing-page[data-keyboard=true][data-mode=sentence] .typing-word{font-size:24px;line-height:1.5}

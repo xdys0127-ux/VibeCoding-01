@@ -1,0 +1,48 @@
+{
+  "name": "vibe-coding-class-test",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "https:setup": "node scripts/setup-https.mjs",
+    "https:trust": "node scripts/setup-https.mjs --trust",
+    "build": "tsc && vite build",
+    "test:claw": "node --experimental-strip-types --test tests/claw-game.test.mjs",
+    "test:typing": "node --experimental-strip-types --test tests/typing-modes.test.mjs",
+    "test:water": "node --experimental-strip-types --test tests/water-touch.test.mjs",
+    "test:water:browser": "node scripts/qa-water-touch.mjs",
+    "test:snow": "node --experimental-strip-types --test tests/snow.test.mjs",
+    "test:snow:browser": "node scripts/qa-snow.mjs",
+    "test:salon": "node --experimental-strip-types --test tests/salon-room.test.mjs tests/salon-network.test.mjs tests/salon-world.test.mjs tests/salon-dev.test.mjs tests/salon-follow-motion.test.mjs tests/salon-camera-orbit.test.mjs",
+    "preview": "vite preview",
+    "share": "npm run build && vite preview --host 0.0.0.0 --port 4173 --strictPort",
+    "test": "npm run test:typing && npm run test:claw && npm run test:salon && npm run test:water && npm run test:snow && npm run test:scarf && npm run test:akashic && npm run test:clover && npm run test:paper && npm run test:voyage && npm run test:pixel-studio",
+    "test:scarf": "node --experimental-strip-types --test tests/scarf.test.mjs",
+    "test:scarf:browser": "node scripts/qa-scarf.mjs",
+    "test:scarf:production": "node scripts/qa-scarf-production.mjs",
+    "test:akashic": "node --experimental-strip-types --test tests/akashic.test.mjs",
+    "test:akashic:browser": "node scripts/qa-akashic.mjs",
+    "test:clover": "node --experimental-strip-types --test tests/clover.test.mjs",
+    "test:clover:browser": "node scripts/qa-clover.mjs",
+    "test:rubber:browser": "node scripts/qa-rubber-face.mjs",
+    "test:mine:browser": "node scripts/qa-minecraft.mjs",
+    "test:paper:browser": "node scripts/qa-paper-punch.mjs",
+    "test:paper": "node --test tests/paper-matte.test.mjs",
+    "test:voyage": "node --experimental-strip-types --test tests/voyage.test.mjs",
+    "test:voyage:browser": "node scripts/qa-voyage.mjs",
+    "test:pixel-studio": "node --experimental-strip-types --test tests/pixel-studio.test.mjs",
+    "test:pixel-studio:browser": "node scripts/qa-pixel-studio.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright": "^1.64.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.0",
+    "three": "^0.187.0",
+    "ws": "^8.22.1"
+  }
+}

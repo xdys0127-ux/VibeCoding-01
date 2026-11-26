@@ -1,0 +1,56 @@
+/* Shared example panel sizing. */
+#app{height:100svh;min-height:0;display:grid;grid-template-rows:62px minmax(0,1fr);overflow:hidden}.example-panels,.example-panel{position:relative;min-height:0;height:100%;overflow:hidden}.example-panel[hidden]{display:none!important}.example-panel .night{height:100%;min-height:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Clear heart-shaped air pockets with welded seams and fractured reflections. */
+.bubble-page{height:100%;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 35% 12%,#4b4e4e33,transparent 64%),repeating-linear-gradient(113deg,#ffffff01 0 1px,transparent 1px 5px),linear-gradient(120deg,#2a2d2e,#232627 52%,#2d3031);color:#e7ebe6;color-scheme:dark}
+.bubble-sheet{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:repeating-linear-gradient(27deg,transparent 0 111px,#ffffff02 111px 112px,transparent 112px 224px)}
+.bubble{position:absolute;display:block;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;isolation:isolate;outline-offset:3px!important}
+.bubble>span{position:absolute;display:block;pointer-events:none;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+.bubble-rim{background-image:var(--heart-seam);filter:drop-shadow(1px 3px 2px #0003)}
+.bubble-dome{background-image:var(--heart-dome);transform:scale(1);opacity:1;filter:drop-shadow(0 1px 1px #0003);transition:transform .1s ease-out,opacity .1s ease-out;transform-origin:50% 58%}
+.bubble-dome::after{content:'';position:absolute;inset:0;background-image:var(--heart-dome);background-size:100% 100%;opacity:calc(var(--reflection-opacity) - .72);mix-blend-mode:screen;pointer-events:none}
+.bubble:hover .bubble-dome{filter:brightness(1.14) drop-shadow(0 1px 1px #0003)}.bubble:focus-visible{outline:1px solid #e2cbc1;outline-offset:0}
+.bubble-crease{background-image:var(--heart-crease);opacity:0;transition:opacity .12s}
+.bubble[data-state=popped] .bubble-dome,.bubble[data-state=refilling] .bubble-dome{transform:scale(.94,.86);opacity:.12;filter:blur(.2px)}
+.bubble[data-state=popped] .bubble-crease,.bubble[data-state=refilling] .bubble-crease{opacity:1}
+.bubble[data-state=refilling] .bubble-dome{filter:drop-shadow(0 1px 1px #0003)}
+.bubble-pop-ring{background-image:var(--heart-pop-ring);opacity:0}.bubble[data-state=popped] .bubble-pop-ring{animation:bubble-pop-ring .3s ease-out both}
+@keyframes bubble-pop-ring{0%{transform:scale(.98);opacity:.65}100%{transform:scale(1.14);opacity:0}}
+.bubble-top-shade{position:absolute;z-index:1;pointer-events:none;left:0;top:0;width:100%;height:215px;background:linear-gradient(#eaf3f5f5,#eaf3f5d6 38%,#eaf3f500)}.bubble-header{position:absolute;z-index:2;left:0;top:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:34px 42px;pointer-events:none;gap:20px}.bubble-eyebrow{display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:2.8px;color:#6e9199}.bubble-eyebrow>span{height:4px;width:4px;background:#719b9c;border-radius:50%}.bubble-header h1{font-size:34px;font-weight:500;color:#365a65;letter-spacing:-1.4px;margin:14px 0 8px;line-height:1.4;filter:none;text-shadow:none;opacity:1}.bubble-header h1::before,.bubble-header h1::after{display:none}.bubble-header h1>span{color:#81a9a6}.bubble-header p{margin:0;color:#819ba4;font-size:11px;letter-spacing:.1px}.bubble-actions{display:flex;align-items:center;gap:10px;margin-top:10px;pointer-events:auto}.bubble-actions button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:30px;border:1px solid #ffffffb3;background:#edf6f78f;backdrop-filter:blur(10px);box-shadow:0 2px 8px #507b8710;padding:10px 16px;font-size:10px;color:#688791;transition:background .2s,transform .2s}.bubble-actions button:hover{background:#f6fcfd;transform:translateY(-1px)}.bubble-actions button svg{height:15px;width:15px}.bubble-actions button:focus-visible{outline:2px solid #699c9a;outline-offset:3px}.bubble-actions .bubble-reset{background:#608b8a;color:#f3fafa;border-color:#608b8a;padding-inline:18px}.bubble-actions .bubble-reset:hover{background:#507f7e}.bubble-sound[aria-pressed=false]{color:#95a9b0}
+.bubble-bottom-shade{pointer-events:none;position:absolute;z-index:1;bottom:0;left:0;right:0;height:145px;background:linear-gradient(0deg,#d6e5ebd9,#d6e5eb00)}.bubble-footer{position:absolute;bottom:25px;left:32px;right:32px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none}.bubble-footer-note,.bubble-footer-label{font-size:9px;letter-spacing:.3px;color:#829fa8;flex:1}.bubble-footer-label{font-size:7px;letter-spacing:2px;text-align:right}.bubble-dock{display:flex;align-items:center;gap:24px;padding:17px 26px;background:#f4fafbc9;border:1px solid #ffffffe0;border-radius:18px;box-shadow:0 8px 30px #7898a322,inset 0 1px #fff;backdrop-filter:blur(18px)}.bubble-counter{display:flex;align-items:center;gap:12px}.bubble-counter-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#dceae9;color:#759c99}.bubble-counter-icon svg{width:19px;height:19px}.bubble-counter div>span{display:block;font-size:8px;color:#85a0a6;margin-bottom:3px}.bubble-counter strong{font-family:ui-monospace,monospace;font-weight:400;font-size:20px;letter-spacing:1.2px;color:#50797b;font-variant-numeric:tabular-nums}.bubble-counter small{font-family:'Noto Sans KR',sans-serif;font-size:7px;letter-spacing:1.5px;color:#9bb0b5}.bubble-dock-divider{height:26px;width:1px;background:#7c9fa027}.bubble-tip{display:flex;align-items:center;gap:9px;color:#7d9a9f;font-size:10px;white-space:nowrap}.bubble-tip svg{height:18px;width:18px;color:#83a5a7}.bubble-refill-note{display:flex;gap:8px;align-items:center;font-size:9px;color:#8da6aa;white-space:nowrap}.refill-indicator{height:5px;width:5px;border-radius:50%;background:#89aea5;box-shadow:0 0 0 4px #8eaba012}
+@media(max-width:1050px){.bubble-footer-note,.bubble-footer-label{display:none}.bubble-footer{justify-content:center}.bubble-dock{gap:24px}.bubble-header{padding:30px}.bubble-actions button{padding:10px 13px}}
+@media(max-width:600px){#app{grid-template-rows:56px minmax(0,1fr)}.bubble-header{padding:25px 22px;gap:12px}.bubble-eyebrow{font-size:6px;letter-spacing:1.6px;gap:5px}.bubble-header h1{font-size:27px;margin-top:13px;letter-spacing:-1px}.bubble-header p{font-size:9px;max-width:160px;line-height:1.7}.bubble-actions{margin:0;gap:8px;flex-direction:column;align-items:flex-end}.bubble-actions button{padding:9px 11px;font-size:8px;gap:6px}.bubble-actions button svg{width:13px;height:13px}.bubble-actions .bubble-reset{padding-inline:12px}.bubble-top-shade{height:195px}.bubble-footer{bottom:20px;left:16px;right:16px;gap:0}.bubble-dock{width:100%;justify-content:center;gap:16px;padding:15px 17px;border-radius:15px}.bubble-counter{gap:9px}.bubble-counter-icon{width:28px;height:28px}.bubble-counter div>span{font-size:7px}.bubble-counter strong{font-size:19px}.bubble-tip{font-size:9px;gap:7px}.bubble-refill-note,.bubble-dock-divider:last-of-type{display:none}.bubble-counter small{font-size:6px}.bubble-bottom-shade{height:120px}}
+@media(max-height:650px){.bubble-header{padding-top:20px}.bubble-header h1{font-size:26px;margin-top:9px}.bubble-footer{bottom:14px}.bubble-dock{padding-block:12px}.bubble-top-shade{height:170px}}
+@media(prefers-reduced-motion:reduce){.bubble-pop-ring{animation:none!important}.bubble-dome{transition:none!important}}
+@media(max-width:360px){.bubble-dock{gap:12px;padding:14px 12px}.bubble-counter{gap:6px}.bubble-counter-icon{width:24px;height:24px}.bubble-tip{font-size:8px;gap:6px}}
+
+/* Smoky surroundings make the clear film and silver glints visible. */
+.bubble-top-shade{background:linear-gradient(#292d2ef5,#292d2ecc 36%,#292d2e00)}
+.bubble-header h1{color:#e7ebe5;font-weight:400}.bubble-header h1>span{color:#c6aba0}
+.bubble-eyebrow{color:#a2aaa4}.bubble-eyebrow>span{background:#baa497}
+.bubble-header p{color:#929d98}
+.bubble-actions button{border-color:#ffffff22;background:#353b3b9c;color:#b8c3bb;box-shadow:0 2px 8px #0001}
+.bubble-actions button:hover{background:#48504e}
+.bubble-actions .bubble-reset{background:#b6b9a9;border-color:#b6b9a9;color:#29332e}
+.bubble-actions .bubble-reset:hover{background:#c6c8b9}
+.bubble-sound[aria-pressed=false]{color:#7a8680}
+.bubble-bottom-shade{background:linear-gradient(0deg,#252a2be6,#252a2b00)}
+.bubble-footer-note,.bubble-footer-label{color:#88948e}
+.bubble-dock{background:#2a3130d9;border-color:#ffffff19;box-shadow:0 8px 30px #0002,inset 0 1px #ffffff04}
+.bubble-counter-icon{background:#9baba014;color:#b3bdb0}
+.bubble-counter div>span{color:#8e9c93}.bubble-counter strong{color:#dadfd1}.bubble-counter small{color:#86948c}
+.bubble-dock-divider{background:#ffffff13}.bubble-tip{color:#a4b0a6}.bubble-tip svg{color:#aab7aa}
+.bubble-refill-note{color:#95a58f}.refill-indicator{background:#a9b29a;box-shadow:0 0 0 4px #a9b29a0d}
+
+/* The membrane is lit from its changing height field, with a fixed welded edge. */
+.heart-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bubble-sheet.has-film .bubble>span{visibility:hidden}
+.bubble-sheet.has-film .bubble{background:none}
+.bubble-sheet.has-film .bubble:focus-visible{outline:1px solid #c9d7cd;outline-offset:-4px}
+.bubble-sheet:not(.has-film) .bubble-dome{opacity:calc(.3 + var(--air-pressure,1)*.7);transform:perspective(200px) rotateX(calc((1 - var(--air-pressure,1))*16deg)) scale(calc(.92 + var(--air-pressure,1)*.08),calc(.78 + var(--air-pressure,1)*.22));filter:brightness(calc(.7 + var(--air-pressure,1)*.3));transition:none}
+.bubble-sheet:not(.has-film) .bubble-crease{opacity:calc(1 - var(--air-pressure,1));transform:rotate(var(--crumple-angle,0rad)) translateX(var(--fold-shift,0));clip-path:inset(8% 7% 12%);transition:none}
+.bubble-sheet:not(.has-film) .bubble-pop-ring{display:none}
+.film-clip-defs{position:absolute;pointer-events:none}
+.bubble-sheet:not(.has-film) .bubble-crease{background-image:none;transform:none;clip-path:url(#heart-film-clip)}
+.bubble-sheet:not(.has-film) .bubble-crease::before{content:'';position:absolute;inset:0;background-image:var(--heart-crease);background-size:100% 100%;transform:rotate(var(--crumple-angle,0rad)) translateX(var(--fold-shift,0))}

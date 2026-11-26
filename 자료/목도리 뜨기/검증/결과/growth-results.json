@@ -1,0 +1,34 @@
+{
+  "gauges": [
+    {
+      "weight": 0.6,
+      "loops": 24
+    },
+    {
+      "weight": 1,
+      "loops": 16
+    },
+    {
+      "weight": 1.6,
+      "loops": 10
+    }
+  ],
+  "beforeWidth": 183,
+  "afterWidth": 459,
+  "animatingWidthStart": 185,
+  "animatingWidthEnd": 205,
+  "distinctEdgePatterns": 6,
+  "centerPixelDelta": 4,
+  "beforeTextureWidth": 384,
+  "afterTextureWidth": 960,
+  "beforeHeight": 512,
+  "afterHeight": 512,
+  "wearBefore": 179,
+  "wearAfter": 259,
+  "previewBefore": 21,
+  "previewAfter": 55,
+  "changed": 8043,
+  "lengthBefore": 16,
+  "lengthAfter": 16,
+  "errors": []
+}

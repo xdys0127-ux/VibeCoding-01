@@ -1,0 +1,126 @@
+/* One quiet entry layout: feature name, instruction, primary / secondary action. */
+.snow-page { --start-surface: #263e52ed; --start-text: #f2f8ff; --start-muted: #ccdfed; --start-action: #e1f0ff; --start-on-action: #20384a; --start-border: #a3c4df55; }
+.water-page { --start-surface: #10383fee; --start-text: #f0fcfa; --start-muted: #c4e0de; --start-action: #bdeae2; --start-on-action: #153b38; --start-border: #a9d8d255; }
+.scarf-page { --start-surface: #fffaf2f2; --start-text: #514035; --start-muted: #796352; --start-action: #94513e; --start-on-action: #fffaf4; --start-border: #b79c814d; }
+.salon-page { --start-surface: #fcf8fff5; --start-text: #584261; --start-muted: #796482; --start-action: #78538e; --start-on-action: #fff; --start-border: #b59ec04d; }
+.clover-page { --start-surface: #142f23f5; --start-text: #eef3df; --start-muted: #c3d0b6; --start-action: #d0dfaa; --start-on-action: #203a28; --start-border: #b6cb9755; }
+
+#app .experience-start {
+  position: absolute; inset: 0; z-index: 3;
+  display: grid; place-items: center; justify-content: stretch; align-content: stretch;
+  padding: 72px 20px 96px; overflow: auto;
+  pointer-events: none; text-align: center;
+}
+#app .experience-start[hidden],
+#app .scarf-page[data-started=true] .scarf-intro { display: none; }
+#app .start-content {
+  width: min(360px, 100%); min-width: 0; margin: 0; padding: 28px;
+  border: 1px solid var(--start-border); border-radius: 14px;
+  background: var(--start-surface); color: var(--start-text);
+  box-shadow: 0 12px 44px #0000000d;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+#app .start-content :is(h1,h2) {
+  margin: 0; color: var(--start-text); opacity: 1;
+  font: 600 25px/1.4 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  letter-spacing: -.6px; text-shadow: none; filter: none; word-break: keep-all;
+}
+#app .start-content :is(h1,h2)::before,
+#app .start-content :is(h1,h2)::after { display: none; }
+#app .start-content .start-description {
+  display: block; margin: 10px 0 0; color: var(--start-muted);
+  font: 400 12px/1.8 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  letter-spacing: 0; word-break: keep-all;
+}
+#app .start-actions { display: grid; gap: 8px; margin: 24px 0 0; }
+#app .start-content :is(.start-primary,.start-secondary) {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; min-width: 0; min-height: 48px; height: auto; margin: 0; padding: 12px 14px;
+  border: 1px solid var(--start-action); border-radius: 8px;
+  color: var(--start-on-action); background: var(--start-action);
+  font: 600 13px/1.5 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;
+  box-shadow: none; cursor: pointer; transition: filter .15s; pointer-events: auto;
+}
+#app .start-content .start-secondary {
+  min-height: 44px; font-weight: 500;
+  color: var(--start-text); background: transparent; border-color: var(--start-border);
+}
+#app .start-content button:hover { filter: brightness(1.08); }
+#app .start-content button:disabled { opacity: .55; cursor: wait; filter: none; }
+#app .start-content button:focus-visible { outline: 2px solid var(--start-action); outline-offset: 4px; }
+#app .start-content button svg { width: 18px; height: 18px; flex-shrink: 0; }
+#app .start-content button span { padding: 0; margin: 0; color: inherit; }
+
+/* Keep status and help available without repeating the entry actions. */
+#app :is(.snow-status,.water-status) { top: max(18px,env(safe-area-inset-top)); left: 20px; right: auto; border-radius: 8px; }
+.snow-page[data-camera=off] .snow-status,
+.water-page:is([data-camera=off],[data-camera=error]) .water-status,
+.scarf-page[data-started=false] .scarf-heading,
+.salon-page:not([data-joined=true]) :is(.salon-heading,.salon-presence),
+.clover-page[data-phase=ready] .clover-heading { display: none; }
+#app :is(.snow-page,.water-page):not([data-started=true]) .experience-dock > :not(.tutorial-launch) { display: none; }
+#app .scarf-page[data-started=false] .scarf-controls {
+  top: auto; right: auto; left: 50%; bottom: max(24px,env(safe-area-inset-bottom)); transform: translateX(-50%);
+}
+.scarf-feedback:empty { display: none; }
+
+/* The nickname field is the only extra input on the shared start card. */
+#app .salon-entry { z-index: 8; background: #eee6ef30; }
+#app .salon-entry-card label { margin: 22px 0 8px; color: var(--start-muted); font-size: 11px; }
+#app .salon-entry-card input { height: 48px; border-radius: 8px; font-size: 14px; color: var(--start-text); }
+#app .salon-entry-card input::placeholder { color: #89728f; }
+#app .salon-entry-card .salon-enter { margin-top: 10px; }
+#app .salon-entry-card > small { min-height: 0; color: var(--start-muted); font-size: 11px; }
+.salon-entry-card > small:empty { display: none !important; }
+#app .salon-page:not([data-joined=true]) .salon-controls {
+  left: 50%; right: auto; bottom: max(24px,env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex;
+}
+#app .salon-page:not([data-joined=true]) .salon-controls > :not(.tutorial-launch) { display: none; }
+
+#app .clover-overlay { padding: 16px; pointer-events: auto; }
+#app .clover-card-note { margin: 16px 0 0; color: var(--start-muted); font-size: 11px; line-height: 1.7; }
+.clover-card-note:empty { display: none; }
+
+/* Clear control surfaces and larger targets for the existing direct-play demos. */
+#app[data-example] .experience-dock,
+#app .orb-console { border-radius: 12px; background: var(--ui-modal); }
+#app[data-example] .experience-dock:not(.claw-controls):not(.salon-controls) button {
+  min-height: 44px; min-width: 44px; border-radius: 7px;
+}
+#app[data-example] .experience-dock:not(.claw-controls):not(.salon-controls) { flex-wrap: wrap; }
+#app .orb-controls.experience-dock { background: transparent; border-radius: 0; }
+#app .experience-dock .tutorial-launch { background: var(--ui-hover); }
+#app .claw-controls .claw-grab { background: #98516f; border-color: #98516f; color: #fff; }
+#app .tarot-toolbar .tarot-draw { background: #ddc9a3; color: #332b20; }
+#app .bubble-actions .bubble-reset { border: 1px solid var(--ui-line); background: var(--ui-selected); }
+#app .water-controls .water-camera,
+#app .snow-controls .snow-camera { border: 1px solid var(--ui-line); background: var(--ui-selected); }
+
+@media(max-width:600px) {
+  #app .experience-start { padding: 64px 20px 88px; }
+  #app .start-content { padding: 24px; }
+  #app .start-content :is(h1,h2) { font-size: 23px; }
+  #app .start-actions { margin-top: 20px; }
+  #app .clover-overlay { padding: 12px; }
+  #app .clover-card { padding: 20px; }
+  #app .water-strength input { width: 44px; }
+  #app .experience-dock:not(.claw-controls):not(.salon-controls) { gap: 4px; padding: 5px; }
+  #app .orb-controls.experience-dock { padding: 0; }
+}
+@media(max-height:450px) {
+  #app .experience-start { padding: 55px 16px 70px; }
+  #app .start-content { width: min(460px,100%); padding: 18px 24px; }
+  #app .start-content :is(h1,h2) { font-size: 22px; }
+  #app .start-content .start-description { margin-top: 6px; }
+  #app .start-actions { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 16px; }
+  #app .start-actions > :only-child { grid-column: 1 / -1; }
+  #app .clover-overlay { padding: 10px; }
+  #app .clover-card { padding: 14px 20px; }
+  #app .clover-card-note { display: block; margin-top: 8px; font-size: 10px; }
+  #app .clover-card-note:empty { display: none; }
+  #app .salon-entry-card label { margin-top: 10px; }
+  #app .salon-entry-card .start-description { display: none; }
+}
+@media(prefers-reduced-motion:reduce) { #app .start-content button { transition: none; } }

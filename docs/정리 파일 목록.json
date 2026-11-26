@@ -1,0 +1,1885 @@
+{
+  "project": "바이브코딩수업테스트",
+  "currentRoot": "/Users/ichaeyeong/output/바이브코딩수업테스트",
+  "description": "정리 시점의 파일 목록입니다. 이후 작업은 이 폴더의 실제 파일을 기준으로 합니다.",
+  "originalSourceFilesPreserved": 308,
+  "standaloneAdjustments": [
+    "tests/salon-dev.test.mjs",
+    "package.json",
+    "package-lock.json"
+  ],
+  "files": [
+    {
+      "file": ".gitignore",
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "source": "/Users/ichaeyeong/output/.gitignore",
+      "sourceSha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "a575fc1c26c8c44a144db48ea3541e916cfaa3a6a2672890f4e6b494f5b0b58d"
+    },
+    {
+      "file": "README.md",
+      "sha256": "109562f3bfa4ff109a2ac8ab9fea2df1cd5186c6626e7122b3e06cfd540a0de8"
+    },
+    {
+      "file": "docs/tarot-salon.md",
+      "sha256": "173844079f8b8931bb8a99a311c9f02275c17f1a88c6a5a5afec0a657b7f233c",
+      "source": "/Users/ichaeyeong/output/docs/tarot-salon.md",
+      "sourceSha256": "173844079f8b8931bb8a99a311c9f02275c17f1a88c6a5a5afec0a657b7f233c"
+    },
+    {
+      "file": "docs/정리 실행 확인.json",
+      "sha256": "838d754ce4c4f3b5aa689e2e556f5103675528e57a74582f117870677df45049"
+    },
+    {
+      "file": "index.html",
+      "sha256": "0daf1730468cb70d8e55c6bcfa2c152574319fd79fbe86058eb3961141590a23",
+      "source": "/Users/ichaeyeong/output/index.html",
+      "sourceSha256": "0daf1730468cb70d8e55c6bcfa2c152574319fd79fbe86058eb3961141590a23"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "d50eeefd9c7747892c42b9b19f47ccd6111e8f8f93e684e3d3239e19763e78b7",
+      "source": "/Users/ichaeyeong/output/package-lock.json",
+      "sourceSha256": "d855837050a38e6aab039c324da892eff0323625cb98e5c8a582941bbcf1a2c5"
+    },
+    {
+      "file": "package.json",
+      "sha256": "12223671fa8c596a097dbbad64ca5dae754b1a5a273ffd3d31c68f66f93b5f9d",
+      "source": "/Users/ichaeyeong/output/package.json",
+      "sourceSha256": "2a48f9f7656ee08d7da86831b0a9c2ab4af114b0eefbf46d1eb3d6d69ced80a0"
+    },
+    {
+      "file": "public/characters/face-01.jpg",
+      "sha256": "c189d1f7033705b46ddd350051c2fb56054aa379464ec9db5a9227ecd3761d6c",
+      "source": "/Users/ichaeyeong/output/public/characters/face-01.jpg",
+      "sourceSha256": "c189d1f7033705b46ddd350051c2fb56054aa379464ec9db5a9227ecd3761d6c"
+    },
+    {
+      "file": "public/characters/face-02.jpg",
+      "sha256": "827e8617f4d48dc31d6a59341778f6be050edb6405e34ccb7eb9d2a511a6a406",
+      "source": "/Users/ichaeyeong/output/public/characters/face-02.jpg",
+      "sourceSha256": "827e8617f4d48dc31d6a59341778f6be050edb6405e34ccb7eb9d2a511a6a406"
+    },
+    {
+      "file": "public/characters/face-03.jpg",
+      "sha256": "5b8a530511ac944114ba72cd27caf4f7566e8829b2c6379ee79ed23e4bb61ac0",
+      "source": "/Users/ichaeyeong/output/public/characters/face-03.jpg",
+      "sourceSha256": "5b8a530511ac944114ba72cd27caf4f7566e8829b2c6379ee79ed23e4bb61ac0"
+    },
+    {
+      "file": "public/characters/face-04.jpg",
+      "sha256": "11a653870d6db612496e026c15122099ff9f59f1c01bdb72b1b879497a3fd530",
+      "source": "/Users/ichaeyeong/output/public/characters/face-04.jpg",
+      "sourceSha256": "11a653870d6db612496e026c15122099ff9f59f1c01bdb72b1b879497a3fd530"
+    },
+    {
+      "file": "public/characters/face-05.jpg",
+      "sha256": "77181ad4b66cefc2d381092984fa7ef7b6374d27e108151cff08fdd85bf6d8c2",
+      "source": "/Users/ichaeyeong/output/public/characters/face-05.jpg",
+      "sourceSha256": "77181ad4b66cefc2d381092984fa7ef7b6374d27e108151cff08fdd85bf6d8c2"
+    },
+    {
+      "file": "public/characters/face-06.jpg",
+      "sha256": "968e2ffbb0e1e2debd68ba516d1e81b4f1ff8eb4e0f54024a575ae6e78fb85d3",
+      "source": "/Users/ichaeyeong/output/public/characters/face-06.jpg",
+      "sourceSha256": "968e2ffbb0e1e2debd68ba516d1e81b4f1ff8eb4e0f54024a575ae6e78fb85d3"
+    },
+    {
+      "file": "public/characters/face-07.jpg",
+      "sha256": "a9ef724a911877a420bef5e8aa2a1a9ed20742f6db4417af2cdd0915776a43a9",
+      "source": "/Users/ichaeyeong/output/public/characters/face-07.jpg",
+      "sourceSha256": "a9ef724a911877a420bef5e8aa2a1a9ed20742f6db4417af2cdd0915776a43a9"
+    },
+    {
+      "file": "public/characters/face-08.jpg",
+      "sha256": "d2e4c253cfff872071b8b368d3b5408d663bd57a4387d0072bba49e6826648af",
+      "source": "/Users/ichaeyeong/output/public/characters/face-08.jpg",
+      "sourceSha256": "d2e4c253cfff872071b8b368d3b5408d663bd57a4387d0072bba49e6826648af"
+    },
+    {
+      "file": "public/characters/face-09.jpg",
+      "sha256": "c5abed6cb539220378a90a9ded448c923335dbbaa7fe08b71fe26598c3f04780",
+      "source": "/Users/ichaeyeong/output/public/characters/face-09.jpg",
+      "sourceSha256": "c5abed6cb539220378a90a9ded448c923335dbbaa7fe08b71fe26598c3f04780"
+    },
+    {
+      "file": "public/favicon.svg",
+      "sha256": "c8b16fd98dd80f1690b852d00f00cec956511af495064bae029281cea7100e9e",
+      "source": "/Users/ichaeyeong/output/public/favicon.svg",
+      "sourceSha256": "c8b16fd98dd80f1690b852d00f00cec956511af495064bae029281cea7100e9e"
+    },
+    {
+      "file": "public/fireworks/background.png",
+      "sha256": "3a844e286ab093aa30a2185ec55eb2d07d3c97f73bcd43676262d4c7bbc8f152",
+      "source": "/Users/ichaeyeong/output/public/fireworks/background.png",
+      "sourceSha256": "3a844e286ab093aa30a2185ec55eb2d07d3c97f73bcd43676262d4c7bbc8f152"
+    },
+    {
+      "file": "public/fonts/mona/Mona12.woff2",
+      "sha256": "c6a8f197ee2c1c65c0d34230e25fb31050286e2b147644a865a31da739c43555",
+      "source": "/Users/ichaeyeong/output/public/fonts/mona/Mona12.woff2",
+      "sourceSha256": "c6a8f197ee2c1c65c0d34230e25fb31050286e2b147644a865a31da739c43555"
+    },
+    {
+      "file": "public/fonts/mona/OFL.txt",
+      "sha256": "edc25f105101679128588ab4cde86871d21c882e0abef2a0d3f0143cf496e171",
+      "source": "/Users/ichaeyeong/output/public/fonts/mona/OFL.txt",
+      "sourceSha256": "edc25f105101679128588ab4cde86871d21c882e0abef2a0d3f0143cf496e171"
+    },
+    {
+      "file": "public/fonts/mona/README.txt",
+      "sha256": "79dabbe0060b35c5c7d1a8297a2bde770556994a7afc2dbfd8710eb95820c8ad",
+      "source": "/Users/ichaeyeong/output/public/fonts/mona/README.txt",
+      "sourceSha256": "79dabbe0060b35c5c7d1a8297a2bde770556994a7afc2dbfd8710eb95820c8ad"
+    },
+    {
+      "file": "public/icons.svg",
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "source": "/Users/ichaeyeong/output/public/icons.svg",
+      "sourceSha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "file": "public/orb/reference-1.jpg",
+      "sha256": "25b251b696ac8a5c72bec285766b8f3e62c7a6539326592db59ea9596875ac6b",
+      "source": "/Users/ichaeyeong/output/public/orb/reference-1.jpg",
+      "sourceSha256": "25b251b696ac8a5c72bec285766b8f3e62c7a6539326592db59ea9596875ac6b"
+    },
+    {
+      "file": "public/orb/reference-5.jpg",
+      "sha256": "3a44486c4c40a02c3c88527b1b9bcee9ac7d4f9eb60a01ddfef5cb117ad91ec7",
+      "source": "/Users/ichaeyeong/output/public/orb/reference-5.jpg",
+      "sourceSha256": "3a44486c4c40a02c3c88527b1b9bcee9ac7d4f9eb60a01ddfef5cb117ad91ec7"
+    },
+    {
+      "file": "public/tarot/01.webp",
+      "sha256": "f3bc4d005572b9913739ac79bbc10d98bd8059edc38de24d38499338e3095c4f",
+      "source": "/Users/ichaeyeong/output/public/tarot/01.webp",
+      "sourceSha256": "f3bc4d005572b9913739ac79bbc10d98bd8059edc38de24d38499338e3095c4f"
+    },
+    {
+      "file": "public/tarot/02.webp",
+      "sha256": "4293815023cc7fd755b795ae1a9d37c8c7af98001b316188709c63195994d131",
+      "source": "/Users/ichaeyeong/output/public/tarot/02.webp",
+      "sourceSha256": "4293815023cc7fd755b795ae1a9d37c8c7af98001b316188709c63195994d131"
+    },
+    {
+      "file": "public/tarot/03.webp",
+      "sha256": "fbc95dbd21a1bf65b4ea61bd47262a7d0195413641b509991d213f0f0402c071",
+      "source": "/Users/ichaeyeong/output/public/tarot/03.webp",
+      "sourceSha256": "fbc95dbd21a1bf65b4ea61bd47262a7d0195413641b509991d213f0f0402c071"
+    },
+    {
+      "file": "public/tarot/04.webp",
+      "sha256": "f7b88bcac41e70d77b8938c5546cb71f949217dc6022fc46b47cdad190ca6747",
+      "source": "/Users/ichaeyeong/output/public/tarot/04.webp",
+      "sourceSha256": "f7b88bcac41e70d77b8938c5546cb71f949217dc6022fc46b47cdad190ca6747"
+    },
+    {
+      "file": "public/tarot/05.webp",
+      "sha256": "e02150edba070b9d92e3cb9703581ac7b75c0bce7d5417329fe91d0330071297",
+      "source": "/Users/ichaeyeong/output/public/tarot/05.webp",
+      "sourceSha256": "e02150edba070b9d92e3cb9703581ac7b75c0bce7d5417329fe91d0330071297"
+    },
+    {
+      "file": "public/tarot/06.webp",
+      "sha256": "f9591c5c4c215661173a6e970b44500512f5874e74b831b5e5ae1bb62dc426ec",
+      "source": "/Users/ichaeyeong/output/public/tarot/06.webp",
+      "sourceSha256": "f9591c5c4c215661173a6e970b44500512f5874e74b831b5e5ae1bb62dc426ec"
+    },
+    {
+      "file": "public/tarot/07.webp",
+      "sha256": "6712d20f7d71c2f874f32f94c005c8514d754301ab5f4bd5a9a5314862533e68",
+      "source": "/Users/ichaeyeong/output/public/tarot/07.webp",
+      "sourceSha256": "6712d20f7d71c2f874f32f94c005c8514d754301ab5f4bd5a9a5314862533e68"
+    },
+    {
+      "file": "public/tarot/08.webp",
+      "sha256": "7bc0bca572264283fc9f448684c130a3c5c31d77ccb18fd20e2070f35e8b4766",
+      "source": "/Users/ichaeyeong/output/public/tarot/08.webp",
+      "sourceSha256": "7bc0bca572264283fc9f448684c130a3c5c31d77ccb18fd20e2070f35e8b4766"
+    },
+    {
+      "file": "public/tarot/09.webp",
+      "sha256": "30e95a8be0656678adc1d4b7affb6504cf7ba11696f713fd422c98b2ba6dd31b",
+      "source": "/Users/ichaeyeong/output/public/tarot/09.webp",
+      "sourceSha256": "30e95a8be0656678adc1d4b7affb6504cf7ba11696f713fd422c98b2ba6dd31b"
+    },
+    {
+      "file": "public/tarot/10.webp",
+      "sha256": "c795cc21916a9dcbd63972767aba404279568e7495193590da0057253c2cf9a4",
+      "source": "/Users/ichaeyeong/output/public/tarot/10.webp",
+      "sourceSha256": "c795cc21916a9dcbd63972767aba404279568e7495193590da0057253c2cf9a4"
+    },
+    {
+      "file": "public/tarot/11.webp",
+      "sha256": "ccb3bdd399241788e4cf5df65c05fa3b3a5316d3204b35dfc918472146f355b6",
+      "source": "/Users/ichaeyeong/output/public/tarot/11.webp",
+      "sourceSha256": "ccb3bdd399241788e4cf5df65c05fa3b3a5316d3204b35dfc918472146f355b6"
+    },
+    {
+      "file": "public/tarot/12.webp",
+      "sha256": "358095e29a94ff6b34ec03cebfdf0ecd7df0b8ca336309a206ca686821e0c8a6",
+      "source": "/Users/ichaeyeong/output/public/tarot/12.webp",
+      "sourceSha256": "358095e29a94ff6b34ec03cebfdf0ecd7df0b8ca336309a206ca686821e0c8a6"
+    },
+    {
+      "file": "public/tarot/13.webp",
+      "sha256": "1fd51fd1ad3369293f0ee7b7dd605dcda4eff47e4818f0cd7b5072cbce7d9fef",
+      "source": "/Users/ichaeyeong/output/public/tarot/13.webp",
+      "sourceSha256": "1fd51fd1ad3369293f0ee7b7dd605dcda4eff47e4818f0cd7b5072cbce7d9fef"
+    },
+    {
+      "file": "public/tarot/14.webp",
+      "sha256": "1fec7ea0b1eef45dc08dff9bc3596faea45edf5c67f521c6643ec1056e2be5a0",
+      "source": "/Users/ichaeyeong/output/public/tarot/14.webp",
+      "sourceSha256": "1fec7ea0b1eef45dc08dff9bc3596faea45edf5c67f521c6643ec1056e2be5a0"
+    },
+    {
+      "file": "public/tarot/15.webp",
+      "sha256": "14a170de162cb2836d73805d7977e6d324fbc6c19052f0a65cc53e40055ae976",
+      "source": "/Users/ichaeyeong/output/public/tarot/15.webp",
+      "sourceSha256": "14a170de162cb2836d73805d7977e6d324fbc6c19052f0a65cc53e40055ae976"
+    },
+    {
+      "file": "public/tarot/16.webp",
+      "sha256": "b63e32f73a0d21ac5717b2d3f876a80bca1a8eb1a44977968344d5e221bd752f",
+      "source": "/Users/ichaeyeong/output/public/tarot/16.webp",
+      "sourceSha256": "b63e32f73a0d21ac5717b2d3f876a80bca1a8eb1a44977968344d5e221bd752f"
+    },
+    {
+      "file": "public/tarot/17.webp",
+      "sha256": "019cbf1c3025db98917202c30b0f54cea29512d5b498f305c98e6e3813442b8b",
+      "source": "/Users/ichaeyeong/output/public/tarot/17.webp",
+      "sourceSha256": "019cbf1c3025db98917202c30b0f54cea29512d5b498f305c98e6e3813442b8b"
+    },
+    {
+      "file": "public/tarot/18.webp",
+      "sha256": "2b00a5f3466831b5cda35d2dc101d24bbab76817bc457a1836fd47f83024a488",
+      "source": "/Users/ichaeyeong/output/public/tarot/18.webp",
+      "sourceSha256": "2b00a5f3466831b5cda35d2dc101d24bbab76817bc457a1836fd47f83024a488"
+    },
+    {
+      "file": "public/tarot/19.webp",
+      "sha256": "7351b35bde21c07975d5c36cf1b363ded31e4ffefc266bf71d8e5594f778a47d",
+      "source": "/Users/ichaeyeong/output/public/tarot/19.webp",
+      "sourceSha256": "7351b35bde21c07975d5c36cf1b363ded31e4ffefc266bf71d8e5594f778a47d"
+    },
+    {
+      "file": "public/tarot/20.webp",
+      "sha256": "824c94811765923cca842b8cad2ed2b9a3ebf6205b5e6b95bb18ed06303f482a",
+      "source": "/Users/ichaeyeong/output/public/tarot/20.webp",
+      "sourceSha256": "824c94811765923cca842b8cad2ed2b9a3ebf6205b5e6b95bb18ed06303f482a"
+    },
+    {
+      "file": "public/tarot/21.webp",
+      "sha256": "8eb94fb72cd99e7b618faa8afdc160e945e05ad69eb44890a47575a0d29a604a",
+      "source": "/Users/ichaeyeong/output/public/tarot/21.webp",
+      "sourceSha256": "8eb94fb72cd99e7b618faa8afdc160e945e05ad69eb44890a47575a0d29a604a"
+    },
+    {
+      "file": "public/tarot/22.webp",
+      "sha256": "3befffd94b14f19573b54850500166189eae3c5892b879f18d908d37039407ed",
+      "source": "/Users/ichaeyeong/output/public/tarot/22.webp",
+      "sourceSha256": "3befffd94b14f19573b54850500166189eae3c5892b879f18d908d37039407ed"
+    },
+    {
+      "file": "public/tarot/23.webp",
+      "sha256": "174b3c0e7d0c9e6af0be0938ee05973d6a6f9e4236babcb7644900d6d81514b2",
+      "source": "/Users/ichaeyeong/output/public/tarot/23.webp",
+      "sourceSha256": "174b3c0e7d0c9e6af0be0938ee05973d6a6f9e4236babcb7644900d6d81514b2"
+    },
+    {
+      "file": "public/tarot/24.webp",
+      "sha256": "4b21c077a3761ea47b62fee640b8b9eadb356f8e54787ab5548d4c9c8f90765a",
+      "source": "/Users/ichaeyeong/output/public/tarot/24.webp",
+      "sourceSha256": "4b21c077a3761ea47b62fee640b8b9eadb356f8e54787ab5548d4c9c8f90765a"
+    },
+    {
+      "file": "public/tarot/25.webp",
+      "sha256": "3c7657a0af55c47bd672c9ff2189afb906f8d23af88b7ade855bc87a08214e1a",
+      "source": "/Users/ichaeyeong/output/public/tarot/25.webp",
+      "sourceSha256": "3c7657a0af55c47bd672c9ff2189afb906f8d23af88b7ade855bc87a08214e1a"
+    },
+    {
+      "file": "public/tarot/26.webp",
+      "sha256": "12c44a751328091a6e4e1bd9d9bd1cbef149916a2093983382570b5b1cf2c970",
+      "source": "/Users/ichaeyeong/output/public/tarot/26.webp",
+      "sourceSha256": "12c44a751328091a6e4e1bd9d9bd1cbef149916a2093983382570b5b1cf2c970"
+    },
+    {
+      "file": "public/tarot/27.webp",
+      "sha256": "39afda5fc1fac88e8d935225789b3ddac2077218eeee774f50a2b7affc95d1a6",
+      "source": "/Users/ichaeyeong/output/public/tarot/27.webp",
+      "sourceSha256": "39afda5fc1fac88e8d935225789b3ddac2077218eeee774f50a2b7affc95d1a6"
+    },
+    {
+      "file": "public/tarot/28.webp",
+      "sha256": "47b0de0b9b934b3261d9d91ad8ab40f3d1684796bc3d61186a87401a75d4a96e",
+      "source": "/Users/ichaeyeong/output/public/tarot/28.webp",
+      "sourceSha256": "47b0de0b9b934b3261d9d91ad8ab40f3d1684796bc3d61186a87401a75d4a96e"
+    },
+    {
+      "file": "public/tarot/29.webp",
+      "sha256": "1c6e532b4a3b7dd194ed25106c48a209e3acb1574a770bdcf6fe93bac3e6b66a",
+      "source": "/Users/ichaeyeong/output/public/tarot/29.webp",
+      "sourceSha256": "1c6e532b4a3b7dd194ed25106c48a209e3acb1574a770bdcf6fe93bac3e6b66a"
+    },
+    {
+      "file": "public/tarot/30.webp",
+      "sha256": "cce07e49bfae861f92df515514ba5c281afe048fabc37c6ae805878c689d2034",
+      "source": "/Users/ichaeyeong/output/public/tarot/30.webp",
+      "sourceSha256": "cce07e49bfae861f92df515514ba5c281afe048fabc37c6ae805878c689d2034"
+    },
+    {
+      "file": "public/tarot/31.webp",
+      "sha256": "6f6abe12eeb5c76cd55c48c4eb437b52546ea6f116b54281efaccedb561902f4",
+      "source": "/Users/ichaeyeong/output/public/tarot/31.webp",
+      "sourceSha256": "6f6abe12eeb5c76cd55c48c4eb437b52546ea6f116b54281efaccedb561902f4"
+    },
+    {
+      "file": "public/tarot/32.webp",
+      "sha256": "3538992be9b2c81c48b5a07d290d78e0139559a648102148a6614f110d918b56",
+      "source": "/Users/ichaeyeong/output/public/tarot/32.webp",
+      "sourceSha256": "3538992be9b2c81c48b5a07d290d78e0139559a648102148a6614f110d918b56"
+    },
+    {
+      "file": "public/tarot/33.webp",
+      "sha256": "9e8fde990ec56f5e22fe5883aa4c9bba6dfdcbe5b7098aaa0e4cb16966966955",
+      "source": "/Users/ichaeyeong/output/public/tarot/33.webp",
+      "sourceSha256": "9e8fde990ec56f5e22fe5883aa4c9bba6dfdcbe5b7098aaa0e4cb16966966955"
+    },
+    {
+      "file": "public/tarot/34.webp",
+      "sha256": "96e31187537cf1c4f8b2dd100b70e43a1b7b980b6cec034393daf4b234848e14",
+      "source": "/Users/ichaeyeong/output/public/tarot/34.webp",
+      "sourceSha256": "96e31187537cf1c4f8b2dd100b70e43a1b7b980b6cec034393daf4b234848e14"
+    },
+    {
+      "file": "public/tarot/35.webp",
+      "sha256": "84695f4d78aaf804a7ddfa49c204b36004030be3604d8918e75518ed29078f1c",
+      "source": "/Users/ichaeyeong/output/public/tarot/35.webp",
+      "sourceSha256": "84695f4d78aaf804a7ddfa49c204b36004030be3604d8918e75518ed29078f1c"
+    },
+    {
+      "file": "public/tarot/36.webp",
+      "sha256": "0cc846310ba0e9c02b915576b36a3eacaf194af3d1687fa35bdb85ae0b56b67c",
+      "source": "/Users/ichaeyeong/output/public/tarot/36.webp",
+      "sourceSha256": "0cc846310ba0e9c02b915576b36a3eacaf194af3d1687fa35bdb85ae0b56b67c"
+    },
+    {
+      "file": "public/tarot/37.webp",
+      "sha256": "a96bf425b0ed605d05132b0ee6d85445858fda3e98a1dd38b663a9524333afba",
+      "source": "/Users/ichaeyeong/output/public/tarot/37.webp",
+      "sourceSha256": "a96bf425b0ed605d05132b0ee6d85445858fda3e98a1dd38b663a9524333afba"
+    },
+    {
+      "file": "public/tarot/38.webp",
+      "sha256": "840c9124d8fd2a9398c277b26443bbb665654982e99ac423bc0feb4a8c65c0de",
+      "source": "/Users/ichaeyeong/output/public/tarot/38.webp",
+      "sourceSha256": "840c9124d8fd2a9398c277b26443bbb665654982e99ac423bc0feb4a8c65c0de"
+    },
+    {
+      "file": "public/tarot/39.webp",
+      "sha256": "4995e56ffb7edc904fcf88ee54bd699f7afc42d04a2d37bb15917d096ba07fec",
+      "source": "/Users/ichaeyeong/output/public/tarot/39.webp",
+      "sourceSha256": "4995e56ffb7edc904fcf88ee54bd699f7afc42d04a2d37bb15917d096ba07fec"
+    },
+    {
+      "file": "public/tarot/40.webp",
+      "sha256": "b3ba7085f22855a66500141a13006de15d5a55d75bcaa3aecbb9e124150d2d28",
+      "source": "/Users/ichaeyeong/output/public/tarot/40.webp",
+      "sourceSha256": "b3ba7085f22855a66500141a13006de15d5a55d75bcaa3aecbb9e124150d2d28"
+    },
+    {
+      "file": "public/tarot/41.webp",
+      "sha256": "ae0e45bba1de2e0fbe1dd7e6ff05a4c6a47742f756fd77465b93ea72f6d7dac4",
+      "source": "/Users/ichaeyeong/output/public/tarot/41.webp",
+      "sourceSha256": "ae0e45bba1de2e0fbe1dd7e6ff05a4c6a47742f756fd77465b93ea72f6d7dac4"
+    },
+    {
+      "file": "public/tarot/42.webp",
+      "sha256": "9d82dc87f0b9902cb46023d3002950521348c0cfc7a366b657fe2249836e3632",
+      "source": "/Users/ichaeyeong/output/public/tarot/42.webp",
+      "sourceSha256": "9d82dc87f0b9902cb46023d3002950521348c0cfc7a366b657fe2249836e3632"
+    },
+    {
+      "file": "public/tarot/43.webp",
+      "sha256": "a115c6c9173ddd564e77933718d8263b6a4446a138ea3f27caca424c641d5f78",
+      "source": "/Users/ichaeyeong/output/public/tarot/43.webp",
+      "sourceSha256": "a115c6c9173ddd564e77933718d8263b6a4446a138ea3f27caca424c641d5f78"
+    },
+    {
+      "file": "public/tarot/44.webp",
+      "sha256": "7bb069c0894678d2713c836dcd13e40438fb858cfe58d59a1d3d2f781f2a6d8c",
+      "source": "/Users/ichaeyeong/output/public/tarot/44.webp",
+      "sourceSha256": "7bb069c0894678d2713c836dcd13e40438fb858cfe58d59a1d3d2f781f2a6d8c"
+    },
+    {
+      "file": "public/tarot/45.webp",
+      "sha256": "8db0b7d033cfc4c53100be36cf1bffaf78d86a2f6c7b76272ad1d92f259d5879",
+      "source": "/Users/ichaeyeong/output/public/tarot/45.webp",
+      "sourceSha256": "8db0b7d033cfc4c53100be36cf1bffaf78d86a2f6c7b76272ad1d92f259d5879"
+    },
+    {
+      "file": "public/tarot/46.webp",
+      "sha256": "c8ed2f45c29be390d704987dc94271aff18f128d4cc36e46f45fd1fd183355d7",
+      "source": "/Users/ichaeyeong/output/public/tarot/46.webp",
+      "sourceSha256": "c8ed2f45c29be390d704987dc94271aff18f128d4cc36e46f45fd1fd183355d7"
+    },
+    {
+      "file": "public/tarot/47.webp",
+      "sha256": "7ee08c5fdab626dd1b0201657e8144528e92efee9be0735a040f25f5bc9e4d5c",
+      "source": "/Users/ichaeyeong/output/public/tarot/47.webp",
+      "sourceSha256": "7ee08c5fdab626dd1b0201657e8144528e92efee9be0735a040f25f5bc9e4d5c"
+    },
+    {
+      "file": "public/tarot/48.webp",
+      "sha256": "4fd66dcfcbc3f448b3157f6d15636c88d4526796159ee3643afc930ef3053731",
+      "source": "/Users/ichaeyeong/output/public/tarot/48.webp",
+      "sourceSha256": "4fd66dcfcbc3f448b3157f6d15636c88d4526796159ee3643afc930ef3053731"
+    },
+    {
+      "file": "public/tarot/49.webp",
+      "sha256": "72e0d65557bb21c1ffc6366c2b903130e81da2f284e6e5ac04d974972bf60b68",
+      "source": "/Users/ichaeyeong/output/public/tarot/49.webp",
+      "sourceSha256": "72e0d65557bb21c1ffc6366c2b903130e81da2f284e6e5ac04d974972bf60b68"
+    },
+    {
+      "file": "public/tarot/50.webp",
+      "sha256": "c773390c016d3ca440a81b99413b633574f68ac3cefbcd9fc9e3a962365f3932",
+      "source": "/Users/ichaeyeong/output/public/tarot/50.webp",
+      "sourceSha256": "c773390c016d3ca440a81b99413b633574f68ac3cefbcd9fc9e3a962365f3932"
+    },
+    {
+      "file": "public/tarot/51.webp",
+      "sha256": "9d946d81c3dcb04b42a834a5e47c5dc26dc168caaf463f5e5fc61240b09abc41",
+      "source": "/Users/ichaeyeong/output/public/tarot/51.webp",
+      "sourceSha256": "9d946d81c3dcb04b42a834a5e47c5dc26dc168caaf463f5e5fc61240b09abc41"
+    },
+    {
+      "file": "public/tarot/52.webp",
+      "sha256": "b7ceb58f9693bcf2c25f1954403e01c55638e73f8120bd0163aa3ec47053c621",
+      "source": "/Users/ichaeyeong/output/public/tarot/52.webp",
+      "sourceSha256": "b7ceb58f9693bcf2c25f1954403e01c55638e73f8120bd0163aa3ec47053c621"
+    },
+    {
+      "file": "public/tarot/53.webp",
+      "sha256": "c74540ecc206648200f2541cbcf0b0a8d343753a227148806eb3b8756b03f15a",
+      "source": "/Users/ichaeyeong/output/public/tarot/53.webp",
+      "sourceSha256": "c74540ecc206648200f2541cbcf0b0a8d343753a227148806eb3b8756b03f15a"
+    },
+    {
+      "file": "public/tarot/54.webp",
+      "sha256": "31648e2f1a52ebb8ddfef20e507d8632d54f8c2767933eb59fd7b3997a5d7e38",
+      "source": "/Users/ichaeyeong/output/public/tarot/54.webp",
+      "sourceSha256": "31648e2f1a52ebb8ddfef20e507d8632d54f8c2767933eb59fd7b3997a5d7e38"
+    },
+    {
+      "file": "public/tarot/55.webp",
+      "sha256": "4ed8f99e9d9ee894d2f3c131d97850b5c99a0090566dbff69d3b1e135918dd2f",
+      "source": "/Users/ichaeyeong/output/public/tarot/55.webp",
+      "sourceSha256": "4ed8f99e9d9ee894d2f3c131d97850b5c99a0090566dbff69d3b1e135918dd2f"
+    },
+    {
+      "file": "public/tarot/56.webp",
+      "sha256": "056902496f0b61e1322e1c777db92037d906a582d9d8c35ef897a828e4beb4e0",
+      "source": "/Users/ichaeyeong/output/public/tarot/56.webp",
+      "sourceSha256": "056902496f0b61e1322e1c777db92037d906a582d9d8c35ef897a828e4beb4e0"
+    },
+    {
+      "file": "public/tarot/57.webp",
+      "sha256": "6fc461df120722b15577edabbd9bc542f9e271ec734d94fd29deaace4be09132",
+      "source": "/Users/ichaeyeong/output/public/tarot/57.webp",
+      "sourceSha256": "6fc461df120722b15577edabbd9bc542f9e271ec734d94fd29deaace4be09132"
+    },
+    {
+      "file": "public/tarot/58.webp",
+      "sha256": "3cbd7a5cf16c7cc6c5a8a152fd74ea3634590ba885f2958f0f61df0247b94552",
+      "source": "/Users/ichaeyeong/output/public/tarot/58.webp",
+      "sourceSha256": "3cbd7a5cf16c7cc6c5a8a152fd74ea3634590ba885f2958f0f61df0247b94552"
+    },
+    {
+      "file": "public/tarot/59.webp",
+      "sha256": "8fb9ba0bde8ca8f9e76141151cd913ae1daa1ea9762370af154688e0872727d0",
+      "source": "/Users/ichaeyeong/output/public/tarot/59.webp",
+      "sourceSha256": "8fb9ba0bde8ca8f9e76141151cd913ae1daa1ea9762370af154688e0872727d0"
+    },
+    {
+      "file": "public/tarot/60.webp",
+      "sha256": "5d19a7777ca618b0c1f2fc6b65207eb94d198899e0d8f2c1af2df99c12bd23eb",
+      "source": "/Users/ichaeyeong/output/public/tarot/60.webp",
+      "sourceSha256": "5d19a7777ca618b0c1f2fc6b65207eb94d198899e0d8f2c1af2df99c12bd23eb"
+    },
+    {
+      "file": "public/tarot/61.webp",
+      "sha256": "e94368f906a4dd6c8bbc126e5425c66e77bc00abff10d3065d476c7245bc6776",
+      "source": "/Users/ichaeyeong/output/public/tarot/61.webp",
+      "sourceSha256": "e94368f906a4dd6c8bbc126e5425c66e77bc00abff10d3065d476c7245bc6776"
+    },
+    {
+      "file": "public/tarot/62.webp",
+      "sha256": "d79e06f0a42687d130f5f2bc9dee47da256c4fb8d3244de6b533c5b35a4d4e0e",
+      "source": "/Users/ichaeyeong/output/public/tarot/62.webp",
+      "sourceSha256": "d79e06f0a42687d130f5f2bc9dee47da256c4fb8d3244de6b533c5b35a4d4e0e"
+    },
+    {
+      "file": "public/tarot/63.webp",
+      "sha256": "30e051345ed8e3a09f34a8400b83977e0409de3e42a5d38fff67f8da1882575e",
+      "source": "/Users/ichaeyeong/output/public/tarot/63.webp",
+      "sourceSha256": "30e051345ed8e3a09f34a8400b83977e0409de3e42a5d38fff67f8da1882575e"
+    },
+    {
+      "file": "public/tarot/64.webp",
+      "sha256": "822f0adc769b761ff5994956119f3a2bee7a64093b06c867c96ba62b1ecb982c",
+      "source": "/Users/ichaeyeong/output/public/tarot/64.webp",
+      "sourceSha256": "822f0adc769b761ff5994956119f3a2bee7a64093b06c867c96ba62b1ecb982c"
+    },
+    {
+      "file": "public/tarot/back.webp",
+      "sha256": "0649151a5dcd94b0acb168d5dc085c4b7fc7e40b4c9f3ca5c394ca10561b0e6c",
+      "source": "/Users/ichaeyeong/output/public/tarot/back.webp",
+      "sourceSha256": "0649151a5dcd94b0acb168d5dc085c4b7fc7e40b4c9f3ca5c394ca10561b0e6c"
+    },
+    {
+      "file": "public/tarot/thumbnails/01.webp",
+      "sha256": "706ab868eeab8862b3e52ea2b4e6a3bb1cdfa0965de9cd2a6b6f6a69a1a23f27",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/01.webp",
+      "sourceSha256": "706ab868eeab8862b3e52ea2b4e6a3bb1cdfa0965de9cd2a6b6f6a69a1a23f27"
+    },
+    {
+      "file": "public/tarot/thumbnails/02.webp",
+      "sha256": "3fdc9c1b9ef164229eb0b6ddd7826fcd8804eae79cf40b1ccbac9ed7dd0b9247",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/02.webp",
+      "sourceSha256": "3fdc9c1b9ef164229eb0b6ddd7826fcd8804eae79cf40b1ccbac9ed7dd0b9247"
+    },
+    {
+      "file": "public/tarot/thumbnails/03.webp",
+      "sha256": "79406a865bd17f0cb095d7f1fa4780445250479857ab06bc461ba122873e4209",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/03.webp",
+      "sourceSha256": "79406a865bd17f0cb095d7f1fa4780445250479857ab06bc461ba122873e4209"
+    },
+    {
+      "file": "public/tarot/thumbnails/04.webp",
+      "sha256": "431902a9356bdaf01fe3120aa95eefdff4a90663792ba66b415cadff7e02265f",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/04.webp",
+      "sourceSha256": "431902a9356bdaf01fe3120aa95eefdff4a90663792ba66b415cadff7e02265f"
+    },
+    {
+      "file": "public/tarot/thumbnails/05.webp",
+      "sha256": "9371dfd13e8c28d82cada9cda2645023ad353f164724c1339e794a4e93acd12f",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/05.webp",
+      "sourceSha256": "9371dfd13e8c28d82cada9cda2645023ad353f164724c1339e794a4e93acd12f"
+    },
+    {
+      "file": "public/tarot/thumbnails/06.webp",
+      "sha256": "2b18c90d7a5b9c7fba1ab37d9e0bccd96979fb47fdd65032e577a7f7d3d2efae",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/06.webp",
+      "sourceSha256": "2b18c90d7a5b9c7fba1ab37d9e0bccd96979fb47fdd65032e577a7f7d3d2efae"
+    },
+    {
+      "file": "public/tarot/thumbnails/07.webp",
+      "sha256": "c3dee07bb160005e823f4e122722b5136e1e6f37c20883a301820ceacce30925",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/07.webp",
+      "sourceSha256": "c3dee07bb160005e823f4e122722b5136e1e6f37c20883a301820ceacce30925"
+    },
+    {
+      "file": "public/tarot/thumbnails/08.webp",
+      "sha256": "994efe4110c6b8bbbd42551ccd5c8f33f6255bcf23e8ec6b5da137bf20a17bf1",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/08.webp",
+      "sourceSha256": "994efe4110c6b8bbbd42551ccd5c8f33f6255bcf23e8ec6b5da137bf20a17bf1"
+    },
+    {
+      "file": "public/tarot/thumbnails/09.webp",
+      "sha256": "50de63537d2fac230daaade413fccb4f075ca458df72f92a315fadc5a545f257",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/09.webp",
+      "sourceSha256": "50de63537d2fac230daaade413fccb4f075ca458df72f92a315fadc5a545f257"
+    },
+    {
+      "file": "public/tarot/thumbnails/10.webp",
+      "sha256": "6dce5788634b523f298f5ced73b3b264cc90f0042ff7f8086c846cde05cf0e3e",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/10.webp",
+      "sourceSha256": "6dce5788634b523f298f5ced73b3b264cc90f0042ff7f8086c846cde05cf0e3e"
+    },
+    {
+      "file": "public/tarot/thumbnails/11.webp",
+      "sha256": "0b8f1276f662b5fd0d51538b113b9ce835e0cef83e3c3feaccff909728e39317",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/11.webp",
+      "sourceSha256": "0b8f1276f662b5fd0d51538b113b9ce835e0cef83e3c3feaccff909728e39317"
+    },
+    {
+      "file": "public/tarot/thumbnails/12.webp",
+      "sha256": "db5d5bba62564ba2bee5d5f9c320dd825a77b31a14f76c1ec0b174cf498f8f23",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/12.webp",
+      "sourceSha256": "db5d5bba62564ba2bee5d5f9c320dd825a77b31a14f76c1ec0b174cf498f8f23"
+    },
+    {
+      "file": "public/tarot/thumbnails/13.webp",
+      "sha256": "dc3e3e39540b233e460477f2a803be3d9ad02dccb371bb786d39e1f33d963e00",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/13.webp",
+      "sourceSha256": "dc3e3e39540b233e460477f2a803be3d9ad02dccb371bb786d39e1f33d963e00"
+    },
+    {
+      "file": "public/tarot/thumbnails/14.webp",
+      "sha256": "4e259d1af895e8a151ff900dcf0ad82e3b64fcb886ba2d5256dd11eed34de2db",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/14.webp",
+      "sourceSha256": "4e259d1af895e8a151ff900dcf0ad82e3b64fcb886ba2d5256dd11eed34de2db"
+    },
+    {
+      "file": "public/tarot/thumbnails/15.webp",
+      "sha256": "4087a2eac8f8afd270b1eaf4991363c1c33ae38044a9daa0227d0a5a31cd33c2",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/15.webp",
+      "sourceSha256": "4087a2eac8f8afd270b1eaf4991363c1c33ae38044a9daa0227d0a5a31cd33c2"
+    },
+    {
+      "file": "public/tarot/thumbnails/16.webp",
+      "sha256": "3ceffcc0fdb9aa6a68b2b1bcfaf1eb2b9e412687c553c4bfb59a137b75649d21",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/16.webp",
+      "sourceSha256": "3ceffcc0fdb9aa6a68b2b1bcfaf1eb2b9e412687c553c4bfb59a137b75649d21"
+    },
+    {
+      "file": "public/tarot/thumbnails/17.webp",
+      "sha256": "fd4335b359acaa59430d601d65515c99a8a3683eebdecab583d3056c2edab01c",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/17.webp",
+      "sourceSha256": "fd4335b359acaa59430d601d65515c99a8a3683eebdecab583d3056c2edab01c"
+    },
+    {
+      "file": "public/tarot/thumbnails/18.webp",
+      "sha256": "cd3d38940b1528dab7787fa0cc86db248e38d794ba1692ec5eb7cf1021fd7ce1",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/18.webp",
+      "sourceSha256": "cd3d38940b1528dab7787fa0cc86db248e38d794ba1692ec5eb7cf1021fd7ce1"
+    },
+    {
+      "file": "public/tarot/thumbnails/19.webp",
+      "sha256": "17caa76337e5922218d368246115b525a1d2c246fdbed1c70cd621b2b63c0bf0",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/19.webp",
+      "sourceSha256": "17caa76337e5922218d368246115b525a1d2c246fdbed1c70cd621b2b63c0bf0"
+    },
+    {
+      "file": "public/tarot/thumbnails/20.webp",
+      "sha256": "71597b7df1acf376664c795193b0f57eb677f966196a842c29de7b2253dcdf94",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/20.webp",
+      "sourceSha256": "71597b7df1acf376664c795193b0f57eb677f966196a842c29de7b2253dcdf94"
+    },
+    {
+      "file": "public/tarot/thumbnails/21.webp",
+      "sha256": "bad9fcfd37c6e9dcccc976a3ec9d16530dcb347e4dc050e3133f1b1f7f0b006f",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/21.webp",
+      "sourceSha256": "bad9fcfd37c6e9dcccc976a3ec9d16530dcb347e4dc050e3133f1b1f7f0b006f"
+    },
+    {
+      "file": "public/tarot/thumbnails/22.webp",
+      "sha256": "f548de8eb76ecf2094087fe51660fa1299ac0acadcfdad6a065b2d21622d8e2b",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/22.webp",
+      "sourceSha256": "f548de8eb76ecf2094087fe51660fa1299ac0acadcfdad6a065b2d21622d8e2b"
+    },
+    {
+      "file": "public/tarot/thumbnails/23.webp",
+      "sha256": "52bccd234f3bfc7c7b108bb3eef6119538b5b505442e49eececaec2540fe8d69",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/23.webp",
+      "sourceSha256": "52bccd234f3bfc7c7b108bb3eef6119538b5b505442e49eececaec2540fe8d69"
+    },
+    {
+      "file": "public/tarot/thumbnails/24.webp",
+      "sha256": "dc2ccb8b6fa922d40fae5ccff3189762c63f292b493b618d37b5516fa0fc7eda",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/24.webp",
+      "sourceSha256": "dc2ccb8b6fa922d40fae5ccff3189762c63f292b493b618d37b5516fa0fc7eda"
+    },
+    {
+      "file": "public/tarot/thumbnails/25.webp",
+      "sha256": "69673fca99440c33945e596e90c0d867c0bf2c4b196fa4978c696d4ccd46c479",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/25.webp",
+      "sourceSha256": "69673fca99440c33945e596e90c0d867c0bf2c4b196fa4978c696d4ccd46c479"
+    },
+    {
+      "file": "public/tarot/thumbnails/26.webp",
+      "sha256": "427fb63f02e73a929a0cc57674034e3d7a52d97163e8752e4eea150b5a679c35",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/26.webp",
+      "sourceSha256": "427fb63f02e73a929a0cc57674034e3d7a52d97163e8752e4eea150b5a679c35"
+    },
+    {
+      "file": "public/tarot/thumbnails/27.webp",
+      "sha256": "203335af61730b3da4b3831aaaecb2a604d1fc730d89cb64807b1954ca3aa778",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/27.webp",
+      "sourceSha256": "203335af61730b3da4b3831aaaecb2a604d1fc730d89cb64807b1954ca3aa778"
+    },
+    {
+      "file": "public/tarot/thumbnails/28.webp",
+      "sha256": "a709a4c65aff9b8f089fa378e3101239cc033538fefcbcca3210739f474bddfe",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/28.webp",
+      "sourceSha256": "a709a4c65aff9b8f089fa378e3101239cc033538fefcbcca3210739f474bddfe"
+    },
+    {
+      "file": "public/tarot/thumbnails/29.webp",
+      "sha256": "f8e5f6eed88add53fbb12f8d25240491664ef7cfb3523af7399203c89cefeb19",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/29.webp",
+      "sourceSha256": "f8e5f6eed88add53fbb12f8d25240491664ef7cfb3523af7399203c89cefeb19"
+    },
+    {
+      "file": "public/tarot/thumbnails/30.webp",
+      "sha256": "48af877663691c74ceb27d001383d884daf83808d6307e5d847033709888ed65",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/30.webp",
+      "sourceSha256": "48af877663691c74ceb27d001383d884daf83808d6307e5d847033709888ed65"
+    },
+    {
+      "file": "public/tarot/thumbnails/31.webp",
+      "sha256": "d6a9825d3733b2e55a5b4d65693f1a1ff566deac2aa16ba93a2305cb37926a7e",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/31.webp",
+      "sourceSha256": "d6a9825d3733b2e55a5b4d65693f1a1ff566deac2aa16ba93a2305cb37926a7e"
+    },
+    {
+      "file": "public/tarot/thumbnails/32.webp",
+      "sha256": "63bd8e3dffd89604d6d6c2f08d67e518242f348c7f64f7cd1ff3a6ae78f43624",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/32.webp",
+      "sourceSha256": "63bd8e3dffd89604d6d6c2f08d67e518242f348c7f64f7cd1ff3a6ae78f43624"
+    },
+    {
+      "file": "public/tarot/thumbnails/33.webp",
+      "sha256": "06ce690f5df1cb0161389915c4cc4482c8622e31f682b17941922c82e74d998c",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/33.webp",
+      "sourceSha256": "06ce690f5df1cb0161389915c4cc4482c8622e31f682b17941922c82e74d998c"
+    },
+    {
+      "file": "public/tarot/thumbnails/34.webp",
+      "sha256": "89386af82fb76f311644f0ca9517e99220bc7b61612094371e1ccd0a72adebb4",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/34.webp",
+      "sourceSha256": "89386af82fb76f311644f0ca9517e99220bc7b61612094371e1ccd0a72adebb4"
+    },
+    {
+      "file": "public/tarot/thumbnails/35.webp",
+      "sha256": "dec6a151dd8b08d5ae9f2c6da8c5b8423d40767f2a1968750ae5350855f5b6dd",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/35.webp",
+      "sourceSha256": "dec6a151dd8b08d5ae9f2c6da8c5b8423d40767f2a1968750ae5350855f5b6dd"
+    },
+    {
+      "file": "public/tarot/thumbnails/36.webp",
+      "sha256": "586248c058ac4892875b5301046964ef1a6bea89d02de05ad094c5657a6659a7",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/36.webp",
+      "sourceSha256": "586248c058ac4892875b5301046964ef1a6bea89d02de05ad094c5657a6659a7"
+    },
+    {
+      "file": "public/tarot/thumbnails/37.webp",
+      "sha256": "a313cb2f41dd49f6f8047b086fc69d3b8c6efb8729a0b3f09586bed2760427e8",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/37.webp",
+      "sourceSha256": "a313cb2f41dd49f6f8047b086fc69d3b8c6efb8729a0b3f09586bed2760427e8"
+    },
+    {
+      "file": "public/tarot/thumbnails/38.webp",
+      "sha256": "b2108472f90d4c28f36197c40eaa15094fba2d5bd3ac1c8a1a5059062983c64d",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/38.webp",
+      "sourceSha256": "b2108472f90d4c28f36197c40eaa15094fba2d5bd3ac1c8a1a5059062983c64d"
+    },
+    {
+      "file": "public/tarot/thumbnails/39.webp",
+      "sha256": "b1eca4b3401d8243a857028ddcbca52887a9b8b80befdbe6815e5071a053c445",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/39.webp",
+      "sourceSha256": "b1eca4b3401d8243a857028ddcbca52887a9b8b80befdbe6815e5071a053c445"
+    },
+    {
+      "file": "public/tarot/thumbnails/40.webp",
+      "sha256": "f69cac6f7f09c337080034801a1a5ba1883af0a81f1dc139e97ec6c953ff83cc",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/40.webp",
+      "sourceSha256": "f69cac6f7f09c337080034801a1a5ba1883af0a81f1dc139e97ec6c953ff83cc"
+    },
+    {
+      "file": "public/tarot/thumbnails/41.webp",
+      "sha256": "cfd0fa84e7911db6b1b79d136ac208d51caf477fd72efcd8915011ab8e2fde0f",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/41.webp",
+      "sourceSha256": "cfd0fa84e7911db6b1b79d136ac208d51caf477fd72efcd8915011ab8e2fde0f"
+    },
+    {
+      "file": "public/tarot/thumbnails/42.webp",
+      "sha256": "81f3c4bcf069009f9522c859adefa8866b7800b843c9fc6573c7b5ed89279d9c",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/42.webp",
+      "sourceSha256": "81f3c4bcf069009f9522c859adefa8866b7800b843c9fc6573c7b5ed89279d9c"
+    },
+    {
+      "file": "public/tarot/thumbnails/43.webp",
+      "sha256": "93622d49807e34b10ae6ec3a96dd9db8e0c3ee80f44184926650773124c37d0e",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/43.webp",
+      "sourceSha256": "93622d49807e34b10ae6ec3a96dd9db8e0c3ee80f44184926650773124c37d0e"
+    },
+    {
+      "file": "public/tarot/thumbnails/44.webp",
+      "sha256": "935ce1fdb3a7bc170561fd180c6591f60b78424b77a290f80cbb25c4fc32c95b",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/44.webp",
+      "sourceSha256": "935ce1fdb3a7bc170561fd180c6591f60b78424b77a290f80cbb25c4fc32c95b"
+    },
+    {
+      "file": "public/tarot/thumbnails/45.webp",
+      "sha256": "79073eac2e7b2e830880c72bcb95c621f638f6f2653cdd3bc2f68a9a47d17a62",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/45.webp",
+      "sourceSha256": "79073eac2e7b2e830880c72bcb95c621f638f6f2653cdd3bc2f68a9a47d17a62"
+    },
+    {
+      "file": "public/tarot/thumbnails/46.webp",
+      "sha256": "a2e655d6764a635e29b971ae05e6beeb1b935ca19d9008dc85b232caf2603039",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/46.webp",
+      "sourceSha256": "a2e655d6764a635e29b971ae05e6beeb1b935ca19d9008dc85b232caf2603039"
+    },
+    {
+      "file": "public/tarot/thumbnails/47.webp",
+      "sha256": "13125eb8682ff990da39af17a12ec9d1bd7b3c616615195c6c0c816b6b5fd06b",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/47.webp",
+      "sourceSha256": "13125eb8682ff990da39af17a12ec9d1bd7b3c616615195c6c0c816b6b5fd06b"
+    },
+    {
+      "file": "public/tarot/thumbnails/48.webp",
+      "sha256": "4bb4d914199c9cdc13df5039df51636076b10745fe222602122097a8e73334bc",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/48.webp",
+      "sourceSha256": "4bb4d914199c9cdc13df5039df51636076b10745fe222602122097a8e73334bc"
+    },
+    {
+      "file": "public/tarot/thumbnails/49.webp",
+      "sha256": "14cd2a50c3f145cce2be91199d5603658874d83597479f8e72e063e6e3996e01",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/49.webp",
+      "sourceSha256": "14cd2a50c3f145cce2be91199d5603658874d83597479f8e72e063e6e3996e01"
+    },
+    {
+      "file": "public/tarot/thumbnails/50.webp",
+      "sha256": "188442addb3345425146d497dc3b7b0a1e997b8d7dc35727af27c81b4b3c0629",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/50.webp",
+      "sourceSha256": "188442addb3345425146d497dc3b7b0a1e997b8d7dc35727af27c81b4b3c0629"
+    },
+    {
+      "file": "public/tarot/thumbnails/51.webp",
+      "sha256": "df38d0c645a5da08fd4b268128a0608866ccfa45c2812684dda45c53f6393811",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/51.webp",
+      "sourceSha256": "df38d0c645a5da08fd4b268128a0608866ccfa45c2812684dda45c53f6393811"
+    },
+    {
+      "file": "public/tarot/thumbnails/52.webp",
+      "sha256": "1140755d70d88a6355d21ae54c8aecb5c2f10d5596e0a16bcf3e7cba31118462",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/52.webp",
+      "sourceSha256": "1140755d70d88a6355d21ae54c8aecb5c2f10d5596e0a16bcf3e7cba31118462"
+    },
+    {
+      "file": "public/tarot/thumbnails/53.webp",
+      "sha256": "51b9dfec9240f53a0b9db767868c0d63f3856162056f7df1070896ca55b081ce",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/53.webp",
+      "sourceSha256": "51b9dfec9240f53a0b9db767868c0d63f3856162056f7df1070896ca55b081ce"
+    },
+    {
+      "file": "public/tarot/thumbnails/54.webp",
+      "sha256": "d9872d0dcffda6f246ea74ac91b2b89ebf34dcba104174f17e3a3795333c0594",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/54.webp",
+      "sourceSha256": "d9872d0dcffda6f246ea74ac91b2b89ebf34dcba104174f17e3a3795333c0594"
+    },
+    {
+      "file": "public/tarot/thumbnails/55.webp",
+      "sha256": "6602ff1e46f18e923be9430385733f022ca602ac9a2ec6d301a8f859d543a9cc",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/55.webp",
+      "sourceSha256": "6602ff1e46f18e923be9430385733f022ca602ac9a2ec6d301a8f859d543a9cc"
+    },
+    {
+      "file": "public/tarot/thumbnails/56.webp",
+      "sha256": "449771dabd867a53c451cd2d0c455762fa73f4076447a6ed7f32c0a40f778a47",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/56.webp",
+      "sourceSha256": "449771dabd867a53c451cd2d0c455762fa73f4076447a6ed7f32c0a40f778a47"
+    },
+    {
+      "file": "public/tarot/thumbnails/57.webp",
+      "sha256": "878eb8dbb4160163804f952216bc87c492ea02e9c97b4b3ad87077c69dca557c",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/57.webp",
+      "sourceSha256": "878eb8dbb4160163804f952216bc87c492ea02e9c97b4b3ad87077c69dca557c"
+    },
+    {
+      "file": "public/tarot/thumbnails/58.webp",
+      "sha256": "9659e4ea65b09006bb2afb874a484a7f3d77ced18e7409ca99886d92782a1069",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/58.webp",
+      "sourceSha256": "9659e4ea65b09006bb2afb874a484a7f3d77ced18e7409ca99886d92782a1069"
+    },
+    {
+      "file": "public/tarot/thumbnails/59.webp",
+      "sha256": "777d74397f3320c99de423df5a6e704874d03527e15f6a474d9fa4f18e33b3f7",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/59.webp",
+      "sourceSha256": "777d74397f3320c99de423df5a6e704874d03527e15f6a474d9fa4f18e33b3f7"
+    },
+    {
+      "file": "public/tarot/thumbnails/60.webp",
+      "sha256": "5001411e4d3f83fa7d49861defe6129ac1767b3fe2a2797ee541e7c0e2175297",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/60.webp",
+      "sourceSha256": "5001411e4d3f83fa7d49861defe6129ac1767b3fe2a2797ee541e7c0e2175297"
+    },
+    {
+      "file": "public/tarot/thumbnails/61.webp",
+      "sha256": "bbd7f0df3c70a24fdaa63e52cda7eb4d668deefe7a2f7a9ec146d18b6669d9b8",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/61.webp",
+      "sourceSha256": "bbd7f0df3c70a24fdaa63e52cda7eb4d668deefe7a2f7a9ec146d18b6669d9b8"
+    },
+    {
+      "file": "public/tarot/thumbnails/62.webp",
+      "sha256": "7ad1ea4b0a5f1e0ac2c931e7983c3b922d24b711c6ca5466ca421bd6ae49cdc1",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/62.webp",
+      "sourceSha256": "7ad1ea4b0a5f1e0ac2c931e7983c3b922d24b711c6ca5466ca421bd6ae49cdc1"
+    },
+    {
+      "file": "public/tarot/thumbnails/63.webp",
+      "sha256": "e68845defb4b6425c8087ee6aa11210829b796e840f86566c21acae50b62cd31",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/63.webp",
+      "sourceSha256": "e68845defb4b6425c8087ee6aa11210829b796e840f86566c21acae50b62cd31"
+    },
+    {
+      "file": "public/tarot/thumbnails/64.webp",
+      "sha256": "fe143ed4559fc1460e852159797ec415b131deb7a657cd41f65c158380767529",
+      "source": "/Users/ichaeyeong/output/public/tarot/thumbnails/64.webp",
+      "sourceSha256": "fe143ed4559fc1460e852159797ec415b131deb7a657cd41f65c158380767529"
+    },
+    {
+      "file": "public/vision/models/face_detector.tflite",
+      "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "source": "/Users/ichaeyeong/output/public/vision/models/face_detector.tflite",
+      "sourceSha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+    },
+    {
+      "file": "public/vision/models/hand_landmarker.task",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "source": "/Users/ichaeyeong/output/public/vision/models/hand_landmarker.task",
+      "sourceSha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "file": "public/vision/wasm/vision_wasm_internal.js",
+      "sha256": "85c1a342be70427987f900969a5f26e17557351111364e6585e97fb03e93e108",
+      "source": "/Users/ichaeyeong/output/public/vision/wasm/vision_wasm_internal.js",
+      "sourceSha256": "85c1a342be70427987f900969a5f26e17557351111364e6585e97fb03e93e108"
+    },
+    {
+      "file": "public/vision/wasm/vision_wasm_internal.wasm",
+      "sha256": "bcc13df22d3d69ec8cbe8e280989356d844ae00f4523eb82072d2484f44134dc",
+      "source": "/Users/ichaeyeong/output/public/vision/wasm/vision_wasm_internal.wasm",
+      "sourceSha256": "bcc13df22d3d69ec8cbe8e280989356d844ae00f4523eb82072d2484f44134dc"
+    },
+    {
+      "file": "public/vision/wasm/vision_wasm_nosimd_internal.js",
+      "sha256": "e9b2b799e0f1078f5538b300a57835b823742c37e2646308a03f0f25b39fdcdc",
+      "source": "/Users/ichaeyeong/output/public/vision/wasm/vision_wasm_nosimd_internal.js",
+      "sourceSha256": "e9b2b799e0f1078f5538b300a57835b823742c37e2646308a03f0f25b39fdcdc"
+    },
+    {
+      "file": "public/vision/wasm/vision_wasm_nosimd_internal.wasm",
+      "sha256": "ed5e5e5812490bd90d6a440290845ff9e4c516f696847a28a0c0e0573470d469",
+      "source": "/Users/ichaeyeong/output/public/vision/wasm/vision_wasm_nosimd_internal.wasm",
+      "sourceSha256": "ed5e5e5812490bd90d6a440290845ff9e4c516f696847a28a0c0e0573470d469"
+    },
+    {
+      "file": "scripts/extract-character-points.py",
+      "sha256": "fd044e4566bc9fd1c38d0b7de45fa4bc9e0de030e1a5d238abcaac580b1f4fb2",
+      "source": "/Users/ichaeyeong/output/scripts/extract-character-points.py",
+      "sourceSha256": "fd044e4566bc9fd1c38d0b7de45fa4bc9e0de030e1a5d238abcaac580b1f4fb2"
+    },
+    {
+      "file": "server/salon-room.mjs",
+      "sha256": "5e8042fe04bb9bbef658c511ff16830dc1a9e7c63a3fc9343259a78d03577c43",
+      "source": "/Users/ichaeyeong/output/server/salon-room.mjs",
+      "sourceSha256": "5e8042fe04bb9bbef658c511ff16830dc1a9e7c63a3fc9343259a78d03577c43"
+    },
+    {
+      "file": "server/salon-server.mjs",
+      "sha256": "47349777505442d642659688571eaa99dcc375c8dfe88378292e4113e0d9943d",
+      "source": "/Users/ichaeyeong/output/server/salon-server.mjs",
+      "sourceSha256": "47349777505442d642659688571eaa99dcc375c8dfe88378292e4113e0d9943d"
+    },
+    {
+      "file": "server/salon-vite.mjs",
+      "sha256": "7afc2489c821442ca0cb079759340675bdf4feb2bbbb27cf222e707fd37cb4e3",
+      "source": "/Users/ichaeyeong/output/server/salon-vite.mjs",
+      "sourceSha256": "7afc2489c821442ca0cb079759340675bdf4feb2bbbb27cf222e707fd37cb4e3"
+    },
+    {
+      "file": "src/assets/character-points.json",
+      "sha256": "a0688bfadb834382c708a475cf16416ac1f07ed064ecd26b47786422fb3b72a7",
+      "source": "/Users/ichaeyeong/output/src/assets/character-points.json",
+      "sourceSha256": "a0688bfadb834382c708a475cf16416ac1f07ed064ecd26b47786422fb3b72a7"
+    },
+    {
+      "file": "src/assets/hero.png",
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "source": "/Users/ichaeyeong/output/src/assets/hero.png",
+      "sourceSha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "file": "src/assets/tarot-cards.json",
+      "sha256": "dc594b2bc4bee386a7949964732082ffae7a153ba5d65c35bbeabddc45d9bf62",
+      "source": "/Users/ichaeyeong/output/src/assets/tarot-cards.json",
+      "sourceSha256": "dc594b2bc4bee386a7949964732082ffae7a153ba5d65c35bbeabddc45d9bf62"
+    },
+    {
+      "file": "src/assets/tarot-meanings.json",
+      "sha256": "041bcf46c2c51c8d2e881f69531e84d1e43a358ed2c47b622953d54d04750e2c",
+      "source": "/Users/ichaeyeong/output/src/assets/tarot-meanings.json",
+      "sourceSha256": "041bcf46c2c51c8d2e881f69531e84d1e43a358ed2c47b622953d54d04750e2c"
+    },
+    {
+      "file": "src/assets/typescript.svg",
+      "sha256": "e45b2f008f0a40c1011b0fd460081f8bb00df063a41240449159da164724d96c",
+      "source": "/Users/ichaeyeong/output/src/assets/typescript.svg",
+      "sourceSha256": "e45b2f008f0a40c1011b0fd460081f8bb00df063a41240449159da164724d96c"
+    },
+    {
+      "file": "src/assets/vite.svg",
+      "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "source": "/Users/ichaeyeong/output/src/assets/vite.svg",
+      "sourceSha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f"
+    },
+    {
+      "file": "src/bubble-wrap.css",
+      "sha256": "3f6d6d495da257dd693dd0c3277e33bd9e2367cfd61687436e1638d4398cb313",
+      "source": "/Users/ichaeyeong/output/src/bubble-wrap.css",
+      "sourceSha256": "3f6d6d495da257dd693dd0c3277e33bd9e2367cfd61687436e1638d4398cb313"
+    },
+    {
+      "file": "src/bubble-wrap.ts",
+      "sha256": "be08c4ee5fdb98bafa06151c1813d2c379cb94d35078ce995dcf52fd8113dc84",
+      "source": "/Users/ichaeyeong/output/src/bubble-wrap.ts",
+      "sourceSha256": "be08c4ee5fdb98bafa06151c1813d2c379cb94d35078ce995dcf52fd8113dc84"
+    },
+    {
+      "file": "src/character-orb.css",
+      "sha256": "f8c929b83844f25114a6e2110a8aac2f8ced0c8c3da44ab2ffcd6db72a3e7b0d",
+      "source": "/Users/ichaeyeong/output/src/character-orb.css",
+      "sourceSha256": "f8c929b83844f25114a6e2110a8aac2f8ced0c8c3da44ab2ffcd6db72a3e7b0d"
+    },
+    {
+      "file": "src/character-orb.ts",
+      "sha256": "33147a7d8e7b0de80bc3959bf0d7919428c0efa0c84d5a00275dcd6b63e9db6d",
+      "source": "/Users/ichaeyeong/output/src/character-orb.ts",
+      "sourceSha256": "33147a7d8e7b0de80bc3959bf0d7919428c0efa0c84d5a00275dcd6b63e9db6d"
+    },
+    {
+      "file": "src/characters.ts",
+      "sha256": "927d5a16bd78a50f1dc9ecd185ebccbe3a2099b3a997452b3ac36f7209b0f447",
+      "source": "/Users/ichaeyeong/output/src/characters.ts",
+      "sourceSha256": "927d5a16bd78a50f1dc9ecd185ebccbe3a2099b3a997452b3ac36f7209b0f447"
+    },
+    {
+      "file": "src/claw-game.ts",
+      "sha256": "40c3c80900fe948a882c22fb637166c1dccfaa7492ca1043b2a181b17d5966dd",
+      "source": "/Users/ichaeyeong/output/src/claw-game.ts",
+      "sourceSha256": "40c3c80900fe948a882c22fb637166c1dccfaa7492ca1043b2a181b17d5966dd"
+    },
+    {
+      "file": "src/claw-machine.css",
+      "sha256": "a64d0dac793322de901eda013ec77e919ab24159d77e50d6dbf0ca16259921f5",
+      "source": "/Users/ichaeyeong/output/src/claw-machine.css",
+      "sourceSha256": "a64d0dac793322de901eda013ec77e919ab24159d77e50d6dbf0ca16259921f5"
+    },
+    {
+      "file": "src/claw-machine.ts",
+      "sha256": "1cd3cd64400620e1181750831e910de797dd3845e9c875c15c2a733d21f1d404",
+      "source": "/Users/ichaeyeong/output/src/claw-machine.ts",
+      "sourceSha256": "1cd3cd64400620e1181750831e910de797dd3845e9c875c15c2a733d21f1d404"
+    },
+    {
+      "file": "src/claw-models.ts",
+      "sha256": "04872ecc4a70192983dc637dbc4a29a340a54f6d47441395f3b579b65f21c652",
+      "source": "/Users/ichaeyeong/output/src/claw-models.ts",
+      "sourceSha256": "04872ecc4a70192983dc637dbc4a29a340a54f6d47441395f3b579b65f21c652"
+    },
+    {
+      "file": "src/claw-scene.ts",
+      "sha256": "6cd1bbf82c01bb454b0e4a3582c9564548640db5e25ab21d27e6a5d4d8d1ded8",
+      "source": "/Users/ichaeyeong/output/src/claw-scene.ts",
+      "sourceSha256": "6cd1bbf82c01bb454b0e4a3582c9564548640db5e25ab21d27e6a5d4d8d1ded8"
+    },
+    {
+      "file": "src/constellation-drawing.css",
+      "sha256": "31c8f71826782331f3385f28e6b7a079d25edea12937537f46846adb3baf0798",
+      "source": "/Users/ichaeyeong/output/src/constellation-drawing.css",
+      "sourceSha256": "31c8f71826782331f3385f28e6b7a079d25edea12937537f46846adb3baf0798"
+    },
+    {
+      "file": "src/constellation-drawing.ts",
+      "sha256": "b1024c9b5b762cee0608eff86b4fffa481b691e911734c814bcdb9b698405c46",
+      "source": "/Users/ichaeyeong/output/src/constellation-drawing.ts",
+      "sourceSha256": "b1024c9b5b762cee0608eff86b4fffa481b691e911734c814bcdb9b698405c46"
+    },
+    {
+      "file": "src/constellations.ts",
+      "sha256": "4a901465a6cdff87bdbe4e078c08ef9da54a3d245fd922171fd507a0ac4a9e08",
+      "source": "/Users/ichaeyeong/output/src/constellations.ts",
+      "sourceSha256": "4a901465a6cdff87bdbe4e078c08ef9da54a3d245fd922171fd507a0ac4a9e08"
+    },
+    {
+      "file": "src/counter.ts",
+      "sha256": "463d42c0e00508ec48e0f349b6d0f161b5a88908f0416a7195090dced3adfc41",
+      "source": "/Users/ichaeyeong/output/src/counter.ts",
+      "sourceSha256": "463d42c0e00508ec48e0f349b6d0f161b5a88908f0416a7195090dced3adfc41"
+    },
+    {
+      "file": "src/experience-ui.css",
+      "sha256": "2a10ad14778d8c3d1e9984723a7b3ebadded96672d07ebb0ada5cd718dab8b50",
+      "source": "/Users/ichaeyeong/output/src/experience-ui.css",
+      "sourceSha256": "2a10ad14778d8c3d1e9984723a7b3ebadded96672d07ebb0ada5cd718dab8b50"
+    },
+    {
+      "file": "src/experience-ui.ts",
+      "sha256": "841cca81f3235d151e985e0fda848f3b80e5f2043fbe20ea6dd6b525cf9e1aad",
+      "source": "/Users/ichaeyeong/output/src/experience-ui.ts",
+      "sourceSha256": "841cca81f3235d151e985e0fda848f3b80e5f2043fbe20ea6dd6b525cf9e1aad"
+    },
+    {
+      "file": "src/firework-drawing.css",
+      "sha256": "3142c9796933f4fa6385e35dcda2ad4bb294cf563ea5741ae3643b74455725da",
+      "source": "/Users/ichaeyeong/output/src/firework-drawing.css",
+      "sourceSha256": "3142c9796933f4fa6385e35dcda2ad4bb294cf563ea5741ae3643b74455725da"
+    },
+    {
+      "file": "src/firework-drawing.ts",
+      "sha256": "c1a714c7c714214bcddeb5dbea136433e0ec9da6d774359ff8aa23ebc2b86bee",
+      "source": "/Users/ichaeyeong/output/src/firework-drawing.ts",
+      "sourceSha256": "c1a714c7c714214bcddeb5dbea136433e0ec9da6d774359ff8aa23ebc2b86bee"
+    },
+    {
+      "file": "src/firework-renderer.ts",
+      "sha256": "326d5d8080cefe4619667b0c0ba5a566b45bf63d392a4fcb35b930df9e274e1a",
+      "source": "/Users/ichaeyeong/output/src/firework-renderer.ts",
+      "sourceSha256": "326d5d8080cefe4619667b0c0ba5a566b45bf63d392a4fcb35b930df9e274e1a"
+    },
+    {
+      "file": "src/fireworks.ts",
+      "sha256": "32564a7dedf22e62510a2a5ff5f8f90cb861d07238b16cfb4ab17bae677c150a",
+      "source": "/Users/ichaeyeong/output/src/fireworks.ts",
+      "sourceSha256": "32564a7dedf22e62510a2a5ff5f8f90cb861d07238b16cfb4ab17bae677c150a"
+    },
+    {
+      "file": "src/heart-bubble.ts",
+      "sha256": "1b455d3a46f70a38c755a6ede20a9d5141c7bde1c4cdb372151376851f941f73",
+      "source": "/Users/ichaeyeong/output/src/heart-bubble.ts",
+      "sourceSha256": "1b455d3a46f70a38c755a6ede20a9d5141c7bde1c4cdb372151376851f941f73"
+    },
+    {
+      "file": "src/heart-film.ts",
+      "sha256": "760eded7319627ae7e5f83b18edc1d855b816efc8c8b9e655070d2a63b085a9a",
+      "source": "/Users/ichaeyeong/output/src/heart-film.ts",
+      "sourceSha256": "760eded7319627ae7e5f83b18edc1d855b816efc8c8b9e655070d2a63b085a9a"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "9e5f4a612d3850c5517bd45ae4fc968d30feb1aa9888e194af1b51b083f4fcf0",
+      "source": "/Users/ichaeyeong/output/src/main.ts",
+      "sourceSha256": "9e5f4a612d3850c5517bd45ae4fc968d30feb1aa9888e194af1b51b083f4fcf0"
+    },
+    {
+      "file": "src/orb-tilt.ts",
+      "sha256": "94b346bf5744854997e2409575e377673b760fcde6099aedc2e06a9922b07aec",
+      "source": "/Users/ichaeyeong/output/src/orb-tilt.ts",
+      "sourceSha256": "94b346bf5744854997e2409575e377673b760fcde6099aedc2e06a9922b07aec"
+    },
+    {
+      "file": "src/salon-camera-orbit.ts",
+      "sha256": "99f1416fbb1b48c9ae4062255233ea11ed9e3f53b8634e2210a42a2347547c04",
+      "source": "/Users/ichaeyeong/output/src/salon-camera-orbit.ts",
+      "sourceSha256": "99f1416fbb1b48c9ae4062255233ea11ed9e3f53b8634e2210a42a2347547c04"
+    },
+    {
+      "file": "src/salon-colors.ts",
+      "sha256": "b2f85f45b2e19e22a0e8b8113ac223b85b3d3a6b68494ddb152745c819b4f5d9",
+      "source": "/Users/ichaeyeong/output/src/salon-colors.ts",
+      "sourceSha256": "b2f85f45b2e19e22a0e8b8113ac223b85b3d3a6b68494ddb152745c819b4f5d9"
+    },
+    {
+      "file": "src/salon-follow-motion.ts",
+      "sha256": "9db62bd305b9e07de795edddcbaf88a3d8eaa9da3f83692d8f4fb3d3c7c96496",
+      "source": "/Users/ichaeyeong/output/src/salon-follow-motion.ts",
+      "sourceSha256": "9db62bd305b9e07de795edddcbaf88a3d8eaa9da3f83692d8f4fb3d3c7c96496"
+    },
+    {
+      "file": "src/salon-models.ts",
+      "sha256": "179e8d3ea2b632d5b911404f616db7504e0a567163eebe19234926b63c32bb5c",
+      "source": "/Users/ichaeyeong/output/src/salon-models.ts",
+      "sourceSha256": "179e8d3ea2b632d5b911404f616db7504e0a567163eebe19234926b63c32bb5c"
+    },
+    {
+      "file": "src/salon-scene.ts",
+      "sha256": "c407ca8bf7180de091e8360d84cb38cf008dd97e409836b141bd05f1a1a165c0",
+      "source": "/Users/ichaeyeong/output/src/salon-scene.ts",
+      "sourceSha256": "c407ca8bf7180de091e8360d84cb38cf008dd97e409836b141bd05f1a1a165c0"
+    },
+    {
+      "file": "src/salon-world.ts",
+      "sha256": "4ae1091875af70f0561ca5c237758ec372f818600ddac7abec5170baa1b9b7fb",
+      "source": "/Users/ichaeyeong/output/src/salon-world.ts",
+      "sourceSha256": "4ae1091875af70f0561ca5c237758ec372f818600ddac7abec5170baa1b9b7fb"
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "bd50944a14e882c855374e6e73911add7d10a510189c132c559a75e46dff4012",
+      "source": "/Users/ichaeyeong/output/src/style.css",
+      "sourceSha256": "bd50944a14e882c855374e6e73911add7d10a510189c132c559a75e46dff4012"
+    },
+    {
+      "file": "src/tarot-catalog.css",
+      "sha256": "4b5cc83abd8ae797d8e66439feee83904940c059baced3fad4dad6d2c22d03c6",
+      "source": "/Users/ichaeyeong/output/src/tarot-catalog.css",
+      "sourceSha256": "4b5cc83abd8ae797d8e66439feee83904940c059baced3fad4dad6d2c22d03c6"
+    },
+    {
+      "file": "src/tarot-catalog.ts",
+      "sha256": "52f995009c35ca02056f600b140c2ba7a995f342e9e1b490530c26093a9e639c",
+      "source": "/Users/ichaeyeong/output/src/tarot-catalog.ts",
+      "sourceSha256": "52f995009c35ca02056f600b140c2ba7a995f342e9e1b490530c26093a9e639c"
+    },
+    {
+      "file": "src/tarot-gestures.ts",
+      "sha256": "34cb73f325d89c97f7601be11af662d00c2c50a83aa6ab5693ea052fda0f43ba",
+      "source": "/Users/ichaeyeong/output/src/tarot-gestures.ts",
+      "sourceSha256": "34cb73f325d89c97f7601be11af662d00c2c50a83aa6ab5693ea052fda0f43ba"
+    },
+    {
+      "file": "src/tarot-room.css",
+      "sha256": "45ca8ada94a692d3a30a32841befec26b8f80a3c629ca8c5c52ce538af2204f3",
+      "source": "/Users/ichaeyeong/output/src/tarot-room.css",
+      "sourceSha256": "45ca8ada94a692d3a30a32841befec26b8f80a3c629ca8c5c52ce538af2204f3"
+    },
+    {
+      "file": "src/tarot-room.ts",
+      "sha256": "b9fc38ee5f277b455c9f11d70c11e387dc84ee91916510d36acc463ba7f4957d",
+      "source": "/Users/ichaeyeong/output/src/tarot-room.ts",
+      "sourceSha256": "b9fc38ee5f277b455c9f11d70c11e387dc84ee91916510d36acc463ba7f4957d"
+    },
+    {
+      "file": "src/tarot.css",
+      "sha256": "f20008c9853c9e3e5e5b255f4550dbc8a6174e429786fdd0c1dde2c2fb43f404",
+      "source": "/Users/ichaeyeong/output/src/tarot.css",
+      "sourceSha256": "f20008c9853c9e3e5e5b255f4550dbc8a6174e429786fdd0c1dde2c2fb43f404"
+    },
+    {
+      "file": "src/tarot.ts",
+      "sha256": "4d7c38ec9f3c83a1530bc7502376efd1bf85f4f2d3c14cd64cd611d289313b0a",
+      "source": "/Users/ichaeyeong/output/src/tarot.ts",
+      "sourceSha256": "4d7c38ec9f3c83a1530bc7502376efd1bf85f4f2d3c14cd64cd611d289313b0a"
+    },
+    {
+      "file": "src/typing-dog-sprites.ts",
+      "sha256": "4d0c9a8f2d579774bea2ffe8eab988c83c7482dd4120b36798caea22e865778d",
+      "source": "/Users/ichaeyeong/output/src/typing-dog-sprites.ts",
+      "sourceSha256": "4d0c9a8f2d579774bea2ffe8eab988c83c7482dd4120b36798caea22e865778d"
+    },
+    {
+      "file": "src/typing-dog.css",
+      "sha256": "57e059bde0a13616d67dcf21ab5ad4c4ab3e3f4c283937213eec5085c027a568",
+      "source": "/Users/ichaeyeong/output/src/typing-dog.css",
+      "sourceSha256": "57e059bde0a13616d67dcf21ab5ad4c4ab3e3f4c283937213eec5085c027a568"
+    },
+    {
+      "file": "src/typing-dog.ts",
+      "sha256": "f16b07538899c2dbab1315775091358e9df586b8359ceda0d4383eaf7e2927c1",
+      "source": "/Users/ichaeyeong/output/src/typing-dog.ts",
+      "sourceSha256": "f16b07538899c2dbab1315775091358e9df586b8359ceda0d4383eaf7e2927c1"
+    },
+    {
+      "file": "src/typing-words.ts",
+      "sha256": "6a167b6d51152a1ad86c19d25beeaa1d02f61218bc5c31d2c58c6fb22cdb51db",
+      "source": "/Users/ichaeyeong/output/src/typing-words.ts",
+      "sourceSha256": "6a167b6d51152a1ad86c19d25beeaa1d02f61218bc5c31d2c58c6fb22cdb51db"
+    },
+    {
+      "file": "tests/claw-game.test.mjs",
+      "sha256": "6be3af8ab113547fd1f4168b7fa53c86aadd15b3d48722e4f46cdcd37ee586c0",
+      "source": "/Users/ichaeyeong/output/tests/claw-game.test.mjs",
+      "sourceSha256": "6be3af8ab113547fd1f4168b7fa53c86aadd15b3d48722e4f46cdcd37ee586c0"
+    },
+    {
+      "file": "tests/salon-camera-orbit.test.mjs",
+      "sha256": "b45fb5f41cfef56c5de7ab03077ffdd470de763d4435c4a3d3fab71d582cf633",
+      "source": "/Users/ichaeyeong/output/tests/salon-camera-orbit.test.mjs",
+      "sourceSha256": "b45fb5f41cfef56c5de7ab03077ffdd470de763d4435c4a3d3fab71d582cf633"
+    },
+    {
+      "file": "tests/salon-dev.test.mjs",
+      "sha256": "4e1c799836bd20dcdf20a06fea224c1d7ee4836b2ccd5f80b423914469e7a79e",
+      "source": "/Users/ichaeyeong/output/tests/salon-dev.test.mjs",
+      "sourceSha256": "ec50ae0ec39c529992d97f8917cfb6a574a6c0fa1846f26e8591108baebdc9bd"
+    },
+    {
+      "file": "tests/salon-follow-motion.test.mjs",
+      "sha256": "a8de8f2868d483dd47fb2252a5d21cb7cb3224514d47875db736f0ac22710010",
+      "source": "/Users/ichaeyeong/output/tests/salon-follow-motion.test.mjs",
+      "sourceSha256": "a8de8f2868d483dd47fb2252a5d21cb7cb3224514d47875db736f0ac22710010"
+    },
+    {
+      "file": "tests/salon-network.test.mjs",
+      "sha256": "4504e81669c3e159369935854e38273371a9e88d7fbf03865e6f07989610a24e",
+      "source": "/Users/ichaeyeong/output/tests/salon-network.test.mjs",
+      "sourceSha256": "4504e81669c3e159369935854e38273371a9e88d7fbf03865e6f07989610a24e"
+    },
+    {
+      "file": "tests/salon-room.test.mjs",
+      "sha256": "4af36809b1c7aacdeb1cc1dae575761827d31cba41ac176bc03f4be0389a6566",
+      "source": "/Users/ichaeyeong/output/tests/salon-room.test.mjs",
+      "sourceSha256": "4af36809b1c7aacdeb1cc1dae575761827d31cba41ac176bc03f4be0389a6566"
+    },
+    {
+      "file": "tests/salon-world.test.mjs",
+      "sha256": "f95b2e5e142d7000b682ab62f31744e888035ab03bab59588e51b0791a068d39",
+      "source": "/Users/ichaeyeong/output/tests/salon-world.test.mjs",
+      "sourceSha256": "f95b2e5e142d7000b682ab62f31744e888035ab03bab59588e51b0791a068d39"
+    },
+    {
+      "file": "tests/typing-modes.test.mjs",
+      "sha256": "705d282646eccc4f34245a68c16edda04a115ab30ffaf316186005564f8c748b",
+      "source": "/Users/ichaeyeong/output/tests/typing-modes.test.mjs",
+      "sourceSha256": "705d282646eccc4f34245a68c16edda04a115ab30ffaf316186005564f8c748b"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "132c62cab1e0f7b7cdd6ab4c4ffe9e96dc959f41b7197607d18253a8a9402bd1",
+      "source": "/Users/ichaeyeong/output/tsconfig.json",
+      "sourceSha256": "132c62cab1e0f7b7cdd6ab4c4ffe9e96dc959f41b7197607d18253a8a9402bd1"
+    },
+    {
+      "file": "vite.config.mjs",
+      "sha256": "3ade5ab754b5664a3b5ba6b22aabcac7046b0021c30011915426364c9ea98f46"
+    },
+    {
+      "file": "바이브코딩수업테스트.code-workspace",
+      "sha256": "73a4dcce65c25f9af448c64a58e7fd7a3161c0d461f06c412c5a176920c2e6cc"
+    },
+    {
+      "file": "자료/README.md",
+      "sha256": "57db702591fce4eba139bda00e4b32debb47a929303b3f813d546c46c88d37d0"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/3번째 예제 얼굴.jpeg",
+      "sha256": "f54f04a0ea585bb6942c8f3aa1b0b000880f53a65fa7999cbab5ff81039eb9e7",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/3번째 예제 얼굴.jpeg",
+      "sourceSha256": "f54f04a0ea585bb6942c8f3aa1b0b000880f53a65fa7999cbab5ff81039eb9e7"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/같이.jpg",
+      "sha256": "262087ded8c01a804831203ac6c91404612c3ba322b4af8298f62971cc9db411",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/같이.jpg",
+      "sourceSha256": "262087ded8c01a804831203ac6c91404612c3ba322b4af8298f62971cc9db411"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/랏코 얼굴.jpg",
+      "sha256": "c189d1f7033705b46ddd350051c2fb56054aa379464ec9db5a9227ecd3761d6c",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/랏코 얼굴.jpg",
+      "sourceSha256": "c189d1f7033705b46ddd350051c2fb56054aa379464ec9db5a9227ecd3761d6c"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/모몽가 얼굴.jpg",
+      "sha256": "827e8617f4d48dc31d6a59341778f6be050edb6405e34ccb7eb9d2a511a6a406",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/모몽가 얼굴.jpg",
+      "sourceSha256": "827e8617f4d48dc31d6a59341778f6be050edb6405e34ccb7eb9d2a511a6a406"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/밤 먼작귀.jpg",
+      "sha256": "cb12810e24ebb1a0473b6a6edfd3bc14d70b27a6745f4daaf85083f9f842bf19",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/밤 먼작귀.jpg",
+      "sourceSha256": "cb12810e24ebb1a0473b6a6edfd3bc14d70b27a6745f4daaf85083f9f842bf19"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/밤하늘.jpg",
+      "sha256": "0d6b04730f424e4dbd2d6423ce82ec7d301c400f930248c0e520e6a4a8d839e6",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/밤하늘.jpg",
+      "sourceSha256": "0d6b04730f424e4dbd2d6423ce82ec7d301c400f930248c0e520e6a4a8d839e6"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/뽀야미 기본.jpg",
+      "sha256": "25b251b696ac8a5c72bec285766b8f3e62c7a6539326592db59ea9596875ac6b",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/뽀야미 기본.jpg",
+      "sourceSha256": "25b251b696ac8a5c72bec285766b8f3e62c7a6539326592db59ea9596875ac6b"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/뽀야미1.jpg",
+      "sha256": "d8b79c74c535501998c6a12b5b051adc626c529eeaff035b20a8173097503bd9",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/뽀야미1.jpg",
+      "sourceSha256": "d8b79c74c535501998c6a12b5b051adc626c529eeaff035b20a8173097503bd9"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/뽀야미2.jpg",
+      "sha256": "d7ef5d421a076fe18b74782bb89d2f9af68329ffb3a0d7253fbe142f84013096",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/뽀야미2.jpg",
+      "sourceSha256": "d7ef5d421a076fe18b74782bb89d2f9af68329ffb3a0d7253fbe142f84013096"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/뽀야미4.jpeg",
+      "sha256": "c47196591263a17f6a92ff7adbbf035437051f39ed5f12df4c7fb7af24d30038",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/뽀야미4.jpeg",
+      "sourceSha256": "c47196591263a17f6a92ff7adbbf035437051f39ed5f12df4c7fb7af24d30038"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/시사 얼굴.jpg",
+      "sha256": "5b8a530511ac944114ba72cd27caf4f7566e8829b2c6379ee79ed23e4bb61ac0",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/시사 얼굴.jpg",
+      "sourceSha256": "5b8a530511ac944114ba72cd27caf4f7566e8829b2c6379ee79ed23e4bb61ac0"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/아노코 얼굴.jpg",
+      "sha256": "11a653870d6db612496e026c15122099ff9f59f1c01bdb72b1b879497a3fd530",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/아노코 얼굴.jpg",
+      "sourceSha256": "11a653870d6db612496e026c15122099ff9f59f1c01bdb72b1b879497a3fd530"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/우사기 뒷모습.jpeg",
+      "sha256": "e128be772f565c000839e0c5480ecf247063641a45eae43373f4c7ad73409eee",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/우사기 뒷모습.jpeg",
+      "sourceSha256": "e128be772f565c000839e0c5480ecf247063641a45eae43373f4c7ad73409eee"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/우사기 얼굴.jpg",
+      "sha256": "77181ad4b66cefc2d381092984fa7ef7b6374d27e108151cff08fdd85bf6d8c2",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/우사기 얼굴.jpg",
+      "sourceSha256": "77181ad4b66cefc2d381092984fa7ef7b6374d27e108151cff08fdd85bf6d8c2"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/우사기.jpg",
+      "sha256": "fda48a7f91edd3e121c1d885bab0a2a5c90b638b717146996753dff27425bb40",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/우사기.jpg",
+      "sourceSha256": "fda48a7f91edd3e121c1d885bab0a2a5c90b638b717146996753dff27425bb40"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/원형뽁뽁이.jpg",
+      "sha256": "4e7937bebb18585da452d6555756c2cac947e77e9563e572f629137cb3260863",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/원형뽁뽁이.jpg",
+      "sourceSha256": "4e7937bebb18585da452d6555756c2cac947e77e9563e572f629137cb3260863"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/치이카와 얼굴.jpg",
+      "sha256": "968e2ffbb0e1e2debd68ba516d1e81b4f1ff8eb4e0f54024a575ae6e78fb85d3",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/치이카와 얼굴.jpg",
+      "sourceSha256": "968e2ffbb0e1e2debd68ba516d1e81b4f1ff8eb4e0f54024a575ae6e78fb85d3"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/카니 얼굴.jpg",
+      "sha256": "a9ef724a911877a420bef5e8aa2a1a9ed20742f6db4417af2cdd0915776a43a9",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/카니 얼굴.jpg",
+      "sourceSha256": "a9ef724a911877a420bef5e8aa2a1a9ed20742f6db4417af2cdd0915776a43a9"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/쿠리만주 얼굴.jpg",
+      "sha256": "d2e4c253cfff872071b8b368d3b5408d663bd57a4387d0072bba49e6826648af",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/쿠리만주 얼굴.jpg",
+      "sourceSha256": "d2e4c253cfff872071b8b368d3b5408d663bd57a4387d0072bba49e6826648af"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/하치와레 얼굴.jpg",
+      "sha256": "c5abed6cb539220378a90a9ded448c923335dbbaa7fe08b71fe26598c3f04780",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/하치와레 얼굴.jpg",
+      "sourceSha256": "c5abed6cb539220378a90a9ded448c923335dbbaa7fe08b71fe26598c3f04780"
+    },
+    {
+      "file": "자료/수업 원본/1주차 사이트/참고자료/하트 뽁뽁이.png",
+      "sha256": "728de1bb1ddbb84992f2d2428b997a8c7ee76a4e9acb7068114b2c84001046ae",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차 사이트/참고자료/하트 뽁뽁이.png",
+      "sourceSha256": "728de1bb1ddbb84992f2d2428b997a8c7ee76a4e9acb7068114b2c84001046ae"
+    },
+    {
+      "file": "자료/수업 원본/1주차_강의자료.pdf",
+      "sha256": "1c9e6f9cc86935d87d50b1e093e22f938de41a358523886c4be12d678f750017",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차_강의자료.pdf",
+      "sourceSha256": "1c9e6f9cc86935d87d50b1e093e22f938de41a358523886c4be12d678f750017"
+    },
+    {
+      "file": "자료/수업 원본/1주차_웹 사이트 생성 프롬프트.rtf",
+      "sha256": "6411c292ad840a96d38dfa2f14dfb87e503c0846b78f3fc8727ba736660623b4",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/1주차_웹 사이트 생성 프롬프트.rtf",
+      "sourceSha256": "6411c292ad840a96d38dfa2f14dfb87e503c0846b78f3fc8727ba736660623b4"
+    },
+    {
+      "file": "자료/수업 원본/2주차.pdf",
+      "sha256": "7a9495908edd67118776a6963de524c369ae7480aed1ac47937693ddeb6f9433",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/2주차.pdf",
+      "sourceSha256": "7a9495908edd67118776a6963de524c369ae7480aed1ac47937693ddeb6f9433"
+    },
+    {
+      "file": "자료/수업 원본/2주차_프롬프트.rtf",
+      "sha256": "6a008e40a6c425b888c03c26c27a1e6d4f77e3110701a3880276a4ed5fc08c35",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/2주차_프롬프트.rtf",
+      "sourceSha256": "6a008e40a6c425b888c03c26c27a1e6d4f77e3110701a3880276a4ed5fc08c35"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/01. 절.png",
+      "sha256": "b6c4cf41855f7df2a08ba9ec7be90caf4370bad2497612ef31d9407f6b771a0f",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/01. 절.png",
+      "sourceSha256": "b6c4cf41855f7df2a08ba9ec7be90caf4370bad2497612ef31d9407f6b771a0f"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/02. 태.png",
+      "sha256": "905fb91a3a52c0d34bee914478a5d3ffd76f6acb5dd4ec31d8fefe5d65f8aa52",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/02. 태.png",
+      "sourceSha256": "905fb91a3a52c0d34bee914478a5d3ffd76f6acb5dd4ec31d8fefe5d65f8aa52"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/03. 양.png",
+      "sha256": "4516516b50a1f08b683f1e51edc65e9cec22622762b5f1b827e24f3a5a35b198",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/03. 양.png",
+      "sourceSha256": "4516516b50a1f08b683f1e51edc65e9cec22622762b5f1b827e24f3a5a35b198"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/04. 장생.png",
+      "sha256": "cf1f31ee5837e8792b25a3949f6de0d4b44c28bd2127306548d13aacfa6954a4",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/04. 장생.png",
+      "sourceSha256": "cf1f31ee5837e8792b25a3949f6de0d4b44c28bd2127306548d13aacfa6954a4"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/05. 목욕.png",
+      "sha256": "a7ed98bd87e1ea2a8d4445e966ddc97acc4a373ad5a608841c8320e31df6ff32",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/05. 목욕.png",
+      "sourceSha256": "a7ed98bd87e1ea2a8d4445e966ddc97acc4a373ad5a608841c8320e31df6ff32"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/06. 관대.png",
+      "sha256": "03057caff81bdc119365899c3f105368dd83e3d401486dbe8de9bad63d23a5ae",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/06. 관대.png",
+      "sourceSha256": "03057caff81bdc119365899c3f105368dd83e3d401486dbe8de9bad63d23a5ae"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/07. 건록.png",
+      "sha256": "fb38e02187658b1c68388a71dff918ebd18af7db6823fec20fc9533dc4a87a45",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/07. 건록.png",
+      "sourceSha256": "fb38e02187658b1c68388a71dff918ebd18af7db6823fec20fc9533dc4a87a45"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/08. 제왕.png",
+      "sha256": "d45b7c0cc7dbdccb99b21e4d1c5d80211b7aea32d260ab5a2375cfea2cfa496a",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/08. 제왕.png",
+      "sourceSha256": "d45b7c0cc7dbdccb99b21e4d1c5d80211b7aea32d260ab5a2375cfea2cfa496a"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/09. 쇠.png",
+      "sha256": "4e5e05044b0bc6609e08aaeaf9f8084a06f8d05736dc4653be7cbbb80d31ced5",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/09. 쇠.png",
+      "sourceSha256": "4e5e05044b0bc6609e08aaeaf9f8084a06f8d05736dc4653be7cbbb80d31ced5"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/10. 병.png",
+      "sha256": "e306d1df2e01b7446bc6e64dc42e7e9f6d6842a8520a1d26d1bf4d58c5c5c7d8",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/10. 병.png",
+      "sourceSha256": "e306d1df2e01b7446bc6e64dc42e7e9f6d6842a8520a1d26d1bf4d58c5c5c7d8"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/11. 사.png",
+      "sha256": "a55095a1792f943de22dc23ca22cefcef662316448b8b9768cfe6a6752925a6b",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/11. 사.png",
+      "sourceSha256": "a55095a1792f943de22dc23ca22cefcef662316448b8b9768cfe6a6752925a6b"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/12. 묘.png",
+      "sha256": "f9d8e414eaae6d86e1de7093a9c37c8a392a714a66d90dafdcaa7400ab68e70b",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/12. 묘.png",
+      "sourceSha256": "f9d8e414eaae6d86e1de7093a9c37c8a392a714a66d90dafdcaa7400ab68e70b"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/13. 비견.png",
+      "sha256": "deb2c98a090f2ceeae33843ce76ae0628bd9d63ba9aacf45884ad2643cfda8c2",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/13. 비견.png",
+      "sourceSha256": "deb2c98a090f2ceeae33843ce76ae0628bd9d63ba9aacf45884ad2643cfda8c2"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/14. 겁재.png",
+      "sha256": "2dc737ddfb745341279db2feb4f5641ab001114b9a48f7bcd936bc5513f2bcf8",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/14. 겁재.png",
+      "sourceSha256": "2dc737ddfb745341279db2feb4f5641ab001114b9a48f7bcd936bc5513f2bcf8"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/15. 식신.png",
+      "sha256": "9f157c8e5d721138b3a4ccf7ab6aa17de154032006fe1baac7c1803a87808da9",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/15. 식신.png",
+      "sourceSha256": "9f157c8e5d721138b3a4ccf7ab6aa17de154032006fe1baac7c1803a87808da9"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/16. 상관.png",
+      "sha256": "92591b729f4bf09ba7d71cfd14e8b920ab8dd08a53a85d9f4d87a0ff43c61ee7",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/16. 상관.png",
+      "sourceSha256": "92591b729f4bf09ba7d71cfd14e8b920ab8dd08a53a85d9f4d87a0ff43c61ee7"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/17. 편재.png",
+      "sha256": "4b710dd318f3eb56bcc4e7ed311be81e72e72e240036fedd007d4a7aa31310a9",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/17. 편재.png",
+      "sourceSha256": "4b710dd318f3eb56bcc4e7ed311be81e72e72e240036fedd007d4a7aa31310a9"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/18. 정재.png",
+      "sha256": "d6704a72eba24f94b513aa5beab59c52833e58f864557f8cd9c2eca7e18c3639",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/18. 정재.png",
+      "sourceSha256": "d6704a72eba24f94b513aa5beab59c52833e58f864557f8cd9c2eca7e18c3639"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/19. 편관.png",
+      "sha256": "d8be18b339c10c40e7540d4417eccaa8856b794c5bc6c96ee1572add5818e956",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/19. 편관.png",
+      "sourceSha256": "d8be18b339c10c40e7540d4417eccaa8856b794c5bc6c96ee1572add5818e956"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/20. 정관.png",
+      "sha256": "591deccc7725734cc4243041d47bedc7ca23a7cb16e850957838350205f3de76",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/20. 정관.png",
+      "sourceSha256": "591deccc7725734cc4243041d47bedc7ca23a7cb16e850957838350205f3de76"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/21. 편인.png",
+      "sha256": "0feed9e87c0fa5f76815488bd861b1e293746914a74b0e2d396b2215a5519e00",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/21. 편인.png",
+      "sourceSha256": "0feed9e87c0fa5f76815488bd861b1e293746914a74b0e2d396b2215a5519e00"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/22. 정인.png",
+      "sha256": "77f55e25b23db3017591bd41ed4a15c65530e3ac5d4b175ee813e853f8e18e81",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/22. 정인.png",
+      "sourceSha256": "77f55e25b23db3017591bd41ed4a15c65530e3ac5d4b175ee813e853f8e18e81"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/23. 천을귀인.png",
+      "sha256": "0e2a609f9b21b189699f887481c7dd1336e733130b3ac5b297584b3d88397c45",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/23. 천을귀인.png",
+      "sourceSha256": "0e2a609f9b21b189699f887481c7dd1336e733130b3ac5b297584b3d88397c45"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/24. 천희성.png",
+      "sha256": "368b9ef6c5e6877829474e09c37889792cf7a09c09d62d63e26c03613717e9f4",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/24. 천희성.png",
+      "sourceSha256": "368b9ef6c5e6877829474e09c37889792cf7a09c09d62d63e26c03613717e9f4"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/25. 문창귀인.png",
+      "sha256": "3e5618bf2eb25ec5dd12f08fbaa0c08c6a4d93cbb8d8309f1a13656454b71e02",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/25. 문창귀인.png",
+      "sourceSha256": "3e5618bf2eb25ec5dd12f08fbaa0c08c6a4d93cbb8d8309f1a13656454b71e02"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/26. 천의성.png",
+      "sha256": "0fc463ae88acd7b359e781fda63a08c749f4113405a012cc47274c23d9f28b18",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/26. 천의성.png",
+      "sourceSha256": "0fc463ae88acd7b359e781fda63a08c749f4113405a012cc47274c23d9f28b18"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/27. 금여성.png",
+      "sha256": "29f7b0fcd04015f0bf81d3e1baf77c2f02c84db8529482649240523d51e747b5",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/27. 금여성.png",
+      "sourceSha256": "29f7b0fcd04015f0bf81d3e1baf77c2f02c84db8529482649240523d51e747b5"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/28. 암록.png",
+      "sha256": "ae544a1c39a0d62dd4966ed2d9a66877a5c642a071593d60dc7e44e1b9c1003c",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/28. 암록.png",
+      "sourceSha256": "ae544a1c39a0d62dd4966ed2d9a66877a5c642a071593d60dc7e44e1b9c1003c"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/29. 반안살.png",
+      "sha256": "f6b1e4c63cbda980edb953a3beb562a1184165d21f27759b4fe2301b61694616",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/29. 반안살.png",
+      "sourceSha256": "f6b1e4c63cbda980edb953a3beb562a1184165d21f27759b4fe2301b61694616"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/30. 장성살.png",
+      "sha256": "ac0803758dfb3beb683699ccea78e45de92006f387b7ae114c907059aa135938",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/30. 장성살.png",
+      "sourceSha256": "ac0803758dfb3beb683699ccea78e45de92006f387b7ae114c907059aa135938"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/31. 도화살.png",
+      "sha256": "a23bddb19c28ce39deec88bbf7448416c31658331034f1d0b15b6271574facc5",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/31. 도화살.png",
+      "sourceSha256": "a23bddb19c28ce39deec88bbf7448416c31658331034f1d0b15b6271574facc5"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/32. 홍염살.png",
+      "sha256": "005d5af0c5cbe5d30a6d86d97f4f12853fa2c6d62a177e5cc2fae1f0d1395746",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/32. 홍염살.png",
+      "sourceSha256": "005d5af0c5cbe5d30a6d86d97f4f12853fa2c6d62a177e5cc2fae1f0d1395746"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/33. 역마살.png",
+      "sha256": "bc04f45673a75076485ea2da302f16d1357f7183c5f10b1bcd49fa7b31de844c",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/33. 역마살.png",
+      "sourceSha256": "bc04f45673a75076485ea2da302f16d1357f7183c5f10b1bcd49fa7b31de844c"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/34. 화개살.png",
+      "sha256": "414bead2295669cf0f68d47ec51e3028e2e1e5cb99f1d1f090b04ada9f64abde",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/34. 화개살.png",
+      "sourceSha256": "414bead2295669cf0f68d47ec51e3028e2e1e5cb99f1d1f090b04ada9f64abde"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/35. 괴강살.png",
+      "sha256": "263474d37844375c212e84efe43b3e9d710b236ca4f58765766bb80fa9b6c311",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/35. 괴강살.png",
+      "sourceSha256": "263474d37844375c212e84efe43b3e9d710b236ca4f58765766bb80fa9b6c311"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/36. 귀문관살.png",
+      "sha256": "cc73335e4e83e905341fc4c3bb6ae9a8326a789eb3f234c1c866a48d41b7b283",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/36. 귀문관살.png",
+      "sourceSha256": "cc73335e4e83e905341fc4c3bb6ae9a8326a789eb3f234c1c866a48d41b7b283"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/37. 양인살.png",
+      "sha256": "4656387a63c9da5d86134b77d455b37cd45c91a4907b918402b67da55af02058",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/37. 양인살.png",
+      "sourceSha256": "4656387a63c9da5d86134b77d455b37cd45c91a4907b918402b67da55af02058"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/38. 원진살.png",
+      "sha256": "7454a9099120ecda4f2c85395ae0151eb49231f4eaa95b796c1c2fc47817d142",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/38. 원진살.png",
+      "sourceSha256": "7454a9099120ecda4f2c85395ae0151eb49231f4eaa95b796c1c2fc47817d142"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/39. 공망.png",
+      "sha256": "02e415e96adba5c1e04205c2c50e812e70b31846447b54729ce79f7903fd1aef",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/39. 공망.png",
+      "sourceSha256": "02e415e96adba5c1e04205c2c50e812e70b31846447b54729ce79f7903fd1aef"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/40. 겁살.png",
+      "sha256": "27152986b3f3213616be229123c49db8bde7081169205f097ff4b908207b9b33",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/40. 겁살.png",
+      "sourceSha256": "27152986b3f3213616be229123c49db8bde7081169205f097ff4b908207b9b33"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/41. 망신살.png",
+      "sha256": "cfb8e1a7e9bd9bdb065d73d913e4725d0fc5e9054f5f42898e8fcd2ff9df080b",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/41. 망신살.png",
+      "sourceSha256": "cfb8e1a7e9bd9bdb065d73d913e4725d0fc5e9054f5f42898e8fcd2ff9df080b"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/42. 월살.png",
+      "sha256": "57b6227a0f417eab771f399597a6c4cbb1a412b3f7a8a3fa5982de7c3e070150",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/42. 월살.png",
+      "sourceSha256": "57b6227a0f417eab771f399597a6c4cbb1a412b3f7a8a3fa5982de7c3e070150"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/43. 만남.png",
+      "sha256": "33e4ccecc7f8c15681813537e213494bff1c45594d1b7f088b7b36c0b28064f8",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/43. 만남.png",
+      "sourceSha256": "33e4ccecc7f8c15681813537e213494bff1c45594d1b7f088b7b36c0b28064f8"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/44. 끌림.png",
+      "sha256": "1131d4f19651a830e62a7077c0c1814c501d39cbe244b9e4de6e4e6529f69cd3",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/44. 끌림.png",
+      "sourceSha256": "1131d4f19651a830e62a7077c0c1814c501d39cbe244b9e4de6e4e6529f69cd3"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/45. 직진.png",
+      "sha256": "e2e5a43010e8a05ee1be37731733c663a2c6df6869f2d5e2936d9502211f4c5d",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/45. 직진.png",
+      "sourceSha256": "e2e5a43010e8a05ee1be37731733c663a2c6df6869f2d5e2936d9502211f4c5d"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/46. 재회.png",
+      "sha256": "e35fb2158ae1ccad67cd8f1f594b2b5a626fc532e5b86132e675a3db2f7852fe",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/46. 재회.png",
+      "sourceSha256": "e35fb2158ae1ccad67cd8f1f594b2b5a626fc532e5b86132e675a3db2f7852fe"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/47. 그리움.png",
+      "sha256": "5af8210f17a6047adaf286e0814879c1cb725e13e0a83cc55f13d97f70ed7700",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/47. 그리움.png",
+      "sourceSha256": "5af8210f17a6047adaf286e0814879c1cb725e13e0a83cc55f13d97f70ed7700"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/48. 정리.png",
+      "sha256": "f3ece83b76389bf0a2a87f6b6e3d1c338ca352373637e7745395a5dad77b38b4",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/48. 정리.png",
+      "sourceSha256": "f3ece83b76389bf0a2a87f6b6e3d1c338ca352373637e7745395a5dad77b38b4"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/49. 정체.png",
+      "sha256": "c3e4ae814cc2fb5486a43cfaa5a423978cbd14ce245acac61dd43289ffd62b94",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/49. 정체.png",
+      "sourceSha256": "c3e4ae814cc2fb5486a43cfaa5a423978cbd14ce245acac61dd43289ffd62b94"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/50. 인연.png",
+      "sha256": "069c3f27f4acac654fa1a53bce133169a60ae4c00872d1a60e0b38073788322b",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/50. 인연.png",
+      "sourceSha256": "069c3f27f4acac654fa1a53bce133169a60ae4c00872d1a60e0b38073788322b"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/51. 회복.png",
+      "sha256": "e8c2575b745ab4ae1d793b0536c7fd9109fccc02e450036061e9ffa0b7754cdb",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/51. 회복.png",
+      "sourceSha256": "e8c2575b745ab4ae1d793b0536c7fd9109fccc02e450036061e9ffa0b7754cdb"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/52. 소식.png",
+      "sha256": "ff7de3c57198cd02bd39fe7be6c510f3ed50dda057446d250257415e2807ffec",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/52. 소식.png",
+      "sourceSha256": "ff7de3c57198cd02bd39fe7be6c510f3ed50dda057446d250257415e2807ffec"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/53. 전환.png",
+      "sha256": "fef70c62c2fdfe9278ec83107c4b24772545de970f8527591418fb0bc2a43682",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/53. 전환.png",
+      "sourceSha256": "fef70c62c2fdfe9278ec83107c4b24772545de970f8527591418fb0bc2a43682"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/54. 인정.png",
+      "sha256": "086ab65c37f939b4bc76981ba96972a2a014b1202241407c02cb636f95775331",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/54. 인정.png",
+      "sourceSha256": "086ab65c37f939b4bc76981ba96972a2a014b1202241407c02cb636f95775331"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/55. 관문.png",
+      "sha256": "4bab8cf7ead68d74de49ace52c687e9fee30539efae792dbba47dcf138b4c39f",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/55. 관문.png",
+      "sourceSha256": "4bab8cf7ead68d74de49ace52c687e9fee30539efae792dbba47dcf138b4c39f"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/56. 상승.png",
+      "sha256": "d0a117d4a30de16502f20aa9243422db82559ba67d1a9735eae7429b84b3904a",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/56. 상승.png",
+      "sourceSha256": "d0a117d4a30de16502f20aa9243422db82559ba67d1a9735eae7429b84b3904a"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/57. 기회.png",
+      "sha256": "243c0a6aaa66cdf431e985964838f18d006ec9fe3d9cd2e73aa77ab471047bcf",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/57. 기회.png",
+      "sourceSha256": "243c0a6aaa66cdf431e985964838f18d006ec9fe3d9cd2e73aa77ab471047bcf"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/58. 약속.png",
+      "sha256": "69e8c52a02d40c098449f3e8679f5e67295c750add836d98d7e3c64594023111",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/58. 약속.png",
+      "sourceSha256": "69e8c52a02d40c098449f3e8679f5e67295c750add836d98d7e3c64594023111"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/59. 풍요.png",
+      "sha256": "f843a614585cc8684ac516c1f8c7544d03b776ca7a15088481974aad14ecff8e",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/59. 풍요.png",
+      "sourceSha256": "f843a614585cc8684ac516c1f8c7544d03b776ca7a15088481974aad14ecff8e"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/60. 때.png",
+      "sha256": "5885090fd0f48c7c6446f6e82b8f2ca3b344692f6db186c877f6653ebdb67a49",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/60. 때.png",
+      "sourceSha256": "5885090fd0f48c7c6446f6e82b8f2ca3b344692f6db186c877f6653ebdb67a49"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/61. 정착.png",
+      "sha256": "ed6b5c5417eab2eabf57f2dc6a9e9056d7df48f51670f53e1a503125553a76b7",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/61. 정착.png",
+      "sourceSha256": "ed6b5c5417eab2eabf57f2dc6a9e9056d7df48f51670f53e1a503125553a76b7"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/62. 떠남.png",
+      "sha256": "210891044cba271d9a5489b9d985fab4021ff4f7df45aa13428c069d6f6929e4",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/62. 떠남.png",
+      "sourceSha256": "210891044cba271d9a5489b9d985fab4021ff4f7df45aa13428c069d6f6929e4"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/63. 선택.png",
+      "sha256": "3b9a834748eb50c1c0df834fa5b8e4072d4e94ac74b6a35f2058f670b8ded637",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/63. 선택.png",
+      "sourceSha256": "3b9a834748eb50c1c0df834fa5b8e4072d4e94ac74b6a35f2058f670b8ded637"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/64. 기다림.png",
+      "sha256": "7bda533339904376f432dd94eb3e6cd2025fe71608e11435de43c372abe2770a",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/64. 기다림.png",
+      "sourceSha256": "7bda533339904376f432dd94eb3e6cd2025fe71608e11435de43c372abe2770a"
+    },
+    {
+      "file": "자료/수업 원본/타로카드 원본/뒷면.png",
+      "sha256": "fcb4cae94bb62c230ad50bb2b21e83d4ea57478febedcd4da2d2a454d7ee22f0",
+      "source": "/Users/ichaeyeong/Downloads/바이브코딩자료/타로카드 원본/뒷면.png",
+      "sourceSha256": "fcb4cae94bb62c230ad50bb2b21e83d4ea57478febedcd4da2d2a454d7ee22f0"
+    }
+  ]
+}

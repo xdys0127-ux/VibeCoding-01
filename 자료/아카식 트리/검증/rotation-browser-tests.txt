@@ -1,0 +1,219 @@
+
+> vibe-coding-class-test@0.0.0 test:akashic:browser
+> node scripts/qa-akashic.mjs --orbit-record
+
+(node:21634) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[
+  {
+    "test": "drawing, build, reset, keyboard preview, help and scarf regression",
+    "width": 1440,
+    "height": 1000,
+    "errors": []
+  },
+  {
+    "test": "drawing, build, reset, keyboard preview, help and scarf regression",
+    "width": 390,
+    "height": 844,
+    "errors": []
+  },
+  {
+    "test": "drawing, build, reset, keyboard preview, help and scarf regression",
+    "width": 320,
+    "height": 568,
+    "errors": []
+  },
+  {
+    "test": "drawing, build, reset, keyboard preview, help and scarf regression",
+    "width": 844,
+    "height": 390,
+    "errors": []
+  },
+  {
+    "test": "wide, small offset, narrow and asymmetric triangles produce an identical tree; responsive resize equals a fresh preview",
+    "errors": []
+  },
+  {
+    "test": "center approach ignored; three corners complete without closing stroke; 800ms hand loss retained; tab cleanup and pending-camera cancellation",
+    "errors": []
+  },
+  {
+    "test": "model failure retains live stream; retry reuses permission and stream",
+    "errors": []
+  },
+  {
+    "test": "camera denial retains drawing fallback",
+    "errors": []
+  },
+  {
+    "test": "real classic worker and local matching model/WASM",
+    "detection": {
+      "type": "result",
+      "hands": 2
+    },
+    "errors": []
+  },
+  {
+    "test": "bottom-up foliage appears alone, followed by gold ribbon, then red ornaments; stage screenshots captured",
+    "rendering": [
+      {
+        "progress": 0.12,
+        "upper": 0,
+        "lower": 9636,
+        "red": 0,
+        "gold": 0
+      },
+      {
+        "progress": 0.4,
+        "upper": 5469,
+        "lower": 19114,
+        "red": 0,
+        "gold": 0
+      },
+      {
+        "progress": 0.6,
+        "upper": 5041,
+        "lower": 17044,
+        "red": 0,
+        "gold": 2997
+      },
+      {
+        "progress": 0.79,
+        "upper": 5018,
+        "lower": 16189,
+        "red": 1332,
+        "gold": 3083
+      },
+      {
+        "progress": 0.86,
+        "upper": 4991,
+        "lower": 16189,
+        "red": 1332,
+        "gold": 3083
+      },
+      {
+        "progress": 0.89,
+        "upper": 4991,
+        "lower": 13900,
+        "red": 1332,
+        "gold": 3129
+      },
+      {
+        "progress": 0.94,
+        "upper": 4991,
+        "lower": 13914,
+        "red": 1332,
+        "gold": 3153
+      },
+      {
+        "progress": 1,
+        "upper": 4991,
+        "lower": 13978,
+        "red": 1332,
+        "gold": 3152
+      }
+    ]
+  },
+  {
+    "test": "shared full revolution, gift orbit and depth occlusion, star side face and lighting, code snowfall, reduced motion",
+    "frames": [
+      {
+        "angle": 0,
+        "star": {
+          "count": 264,
+          "x": 300.6060606060606,
+          "width": 57,
+          "green": 200.50757575757575
+        },
+        "blue": {
+          "count": 1292,
+          "x": 121.31191950464397,
+          "width": 105,
+          "green": 140.35835913312692
+        }
+      },
+      {
+        "angle": 1.5707963267948966,
+        "star": {
+          "count": 307,
+          "x": 298.5472312703583,
+          "width": 32,
+          "green": 225.8273615635179
+        },
+        "blue": {
+          "count": 927,
+          "x": 459.9395900755124,
+          "width": 71,
+          "green": 198.7292340884574
+        }
+      },
+      {
+        "angle": 3.141592653589793,
+        "star": {
+          "count": 382,
+          "x": 300.30104712041884,
+          "width": 61,
+          "green": 202.2670157068063
+        },
+        "blue": {
+          "count": 17,
+          "x": 516.4117647058823,
+          "width": 11,
+          "green": 113.47058823529412
+        }
+      },
+      {
+        "angle": 4.71238898038469,
+        "star": {
+          "count": 187,
+          "x": 300.6096256684492,
+          "width": 32,
+          "green": 180.67914438502675
+        },
+        "blue": {
+          "count": 1118,
+          "x": 447.7066189624329,
+          "width": 87,
+          "green": 169.33899821109122
+        }
+      },
+      {
+        "angle": 6.283185307179586,
+        "star": {
+          "count": 276,
+          "x": 301.14130434782606,
+          "width": 57,
+          "green": 201.7391304347826
+        },
+        "blue": {
+          "count": 1294,
+          "x": 121.37635239567233,
+          "width": 105,
+          "green": 139.89567233384852
+        }
+      }
+    ],
+    "cycleMatch": 0.9993844891259746,
+    "reducedStable": true,
+    "snow": {
+      "codes": [
+        "0",
+        "1",
+        "{}",
+        "[]",
+        "<>",
+        ";",
+        "::",
+        "/",
+        "*",
+        "+="
+      ],
+      "falls": true
+    }
+  },
+  {
+    "test": "full 360 degree orbit recorded at 600 × 700 (accelerated preview)",
+    "frames": 479,
+    "meanRenderMs": 8.6
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "productionCamera": {
+    "state": "live",
+    "tips": "10",
+    "hands": "2",
+    "track": "live"
+  },
+  "tabCount": 8,
+  "errors": []
+}

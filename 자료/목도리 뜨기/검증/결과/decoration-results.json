@@ -1,0 +1,23 @@
+[
+  {
+    "width": 1440,
+    "rows": 90,
+    "patterns": 6,
+    "motifs": 12,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "rows": 90,
+    "patterns": 6,
+    "motifs": 12,
+    "errors": []
+  },
+  {
+    "fixedWidth": [
+      183,
+      183,
+      183
+    ]
+  }
+]

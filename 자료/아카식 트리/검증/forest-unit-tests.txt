@@ -1,0 +1,21 @@
+
+> vibe-coding-class-test@0.0.0 test:akashic
+> node --experimental-strip-types --test tests/akashic.test.mjs
+
+✔ code snow stays in unique grid cells and every column advances on the same clock (3.329125ms)
+✔ a snow character remains in place while fading, then disappears after its trail passes (0.136458ms)
+✔ both hands typing accumulate time: reveal after three active seconds and complete at ten (4.958417ms)
+✔ stationary hands, one hand, sensor jitter and rigid waving do not type (6.907375ms)
+✔ typing pauses on stillness and lost hands, preserves progress, and ignores reordered results (1.202375ms)
+✔ invalid landmarks and a resumed stale frame cannot grant elapsed time (0.217458ms)
+✔ growth travels from roots to crown and completes every level (0.164875ms)
+✔ assembly finishes foliage, ribbon, ornaments and star in order before gifts appear separately (0.734459ms)
+✔ gift pop overshoots, lifts and settles; reduced motion fades without bouncing (0.158125ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.243208

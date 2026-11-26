@@ -1,0 +1,337 @@
+
+> vibe-coding-class-test@0.0.0 dev
+> vite --force --port 5173 --strictPort
+
+7:30:27 PM [vite] (client) Forced re-optimization of dependencies
+
+  VITE v8.3.5  ready in 175 ms
+
+  ➜  Local:   https://localhost:5173/
+  ➜  Network: https://172.30.1.67:5173/  en0
+7:30:40 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:30:44 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:30:44 PM [vite] (client) [console.warn] W1119 10:30:44.164000 2195520 gl_context.cc:1135] OpenGL error checking is disabled
+7:30:44 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+7:30:44 PM [vite] (client) [console.warn] W1119 10:30:44.191000 2195520 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+7:30:44 PM [vite] (client) [console.warn] W1119 10:30:44.198000 2195520 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+7:30:44 PM [vite] (client) [console.warn] W1119 10:30:44.252000 2195520 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+7:30:47 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:30:50 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:45:02 PM [vite] (client) page reload src/main.ts
+7:45:02 PM [vite] (client) page reload src/experience-ui.ts
+7:46:33 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:46:37 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:46:40 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:46:40 PM [vite] (client) page reload src/rubber-face-model.ts
+7:46:45 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+7:47:40 PM [vite] (client) page reload src/rubber-face-renderer.ts
+7:47:40 PM [vite] (client) page reload src/rubber-face.ts
+8:00:30 PM [vite] (client) page reload src/rubber-face-model.ts
+8:00:30 PM [vite] (client) page reload src/rubber-face-demo.ts
+8:00:30 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:01:08 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:01:08 PM [vite] (client) page reload src/rubber-face.ts
+8:02:23 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:04:38 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:04:38 PM [vite] (client) page reload src/rubber-face.ts
+8:05:44 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:08:28 PM [vite] (client) page reload src/rubber-face-model.ts
+8:08:28 PM [vite] (client) page reload src/rubber-face-vision.ts
+8:08:29 PM [vite] (client) [Unhandled error] SyntaxError: The requested module '/src/rubber-face-model.ts?t=1795086508773' does not provide an export named 'handCoversFace'
+
+8:09:05 PM [vite] (client) page reload src/rubber-face.ts
+8:09:05 PM [vite] (client) page reload src/rubber-face-model.ts
+8:09:48 PM [vite] (client) page reload src/rubber-face.ts
+8:09:48 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:10:30 PM [vite] (client) page reload src/experience-ui.ts
+8:11:12 PM [vite] (client) page reload src/rubber-face-renderer.ts
+8:11:12 PM [vite] (client) page reload src/rubber-face.ts
+8:21:09 PM [vite] (client) page reload src/snow-vision.ts
+8:24:26 PM [vite] (client) page reload src/main.ts
+8:24:26 PM [vite] (client) page reload src/experience-ui.ts
+8:25:22 PM [vite] (client) dependency optimized: three/addons/exporters/USDZExporter.js
+8:25:30 PM [vite] (client) [Unhandled error] TypeError: Cannot read properties of null (reading 'focus')
+ > die src/minecraft.ts:314:21
+    312 |      feedback('')
+    313 |      updatePhase()
+    314 |      $('death-title').focus({ preventScroll: true })
+        |                       ^
+    315 |    }
+    316 |  
+ > hit src/minecraft.ts:339:30
+ > render src/minecraft.ts:561:21
+
+8:26:22 PM [vite] (client) page reload src/minecraft.ts
+8:26:22 PM [vite] (client) page reload src/mine-scene.ts
+8:26:22 PM [vite] (client) hmr update /src/minecraft.css
+(node:68245) UnsupportedWarning: Status message is not supported by HTTP/2 (RFC7540 8.1.2.4)
+(Use `node --trace-warnings ...` to show where the warning was created)
+8:27:09 PM [vite] (client) page reload src/minecraft.ts
+8:27:16 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:27:19 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:27:23 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:27:26 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:27:56 PM [vite] vite.config.mjs changed, restarting server...
+8:27:56 PM [vite] (client) Forced re-optimization of dependencies
+8:27:56 PM [vite] server restarted.
+8:28:11 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "b747a321-77cf-4bde-ad6e-799816cd8efe", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "d57cb442-7aa4-479d-8550-2ac4e22ddc70", name: "", source: { isTextureSource: true, uuid: "42bdad0f-da35-44cd-81e9-b79a526743db", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "d57cb442-7aa4-479d-8550-2ac4e22ddc70", name: "", source: { isTextureSource: true, uuid: "42bdad0f-da35-44cd-81e9-b79a526743db", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:28:29 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "98435bce-4728-4144-a7cb-1422721d50f9", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "1e4597dc-40f1-484f-9dc3-1ce3463edb35", name: "", source: { isTextureSource: true, uuid: "d077d825-b7ec-4497-9aae-f279e11fc376", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "1e4597dc-40f1-484f-9dc3-1ce3463edb35", name: "", source: { isTextureSource: true, uuid: "d077d825-b7ec-4497-9aae-f279e11fc376", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:33:34 PM [vite] (client) page reload src/mine-capture.ts
+8:33:34 PM [vite] (client) page reload src/mine-world.ts
+8:33:34 PM [vite] (client) page reload src/mine-items.ts
+8:34:24 PM [vite] (client) page reload src/minecraft.ts
+8:34:24 PM [vite] (client) hmr update /src/minecraft.css
+8:35:04 PM [vite] (client) page reload src/mine-scene.ts
+8:35:04 PM [vite] (client) page reload src/minecraft.ts
+8:35:41 PM [vite] (client) page reload src/minecraft.ts
+8:36:01 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "6eea0980-6404-49c6-9502-b98e351fe57a", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "474cbc6a-3b91-4264-a9e2-fc1de81c2c77", name: "", source: { isTextureSource: true, uuid: "0217286e-bfc3-438b-9583-8e9d8d2153f2", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "474cbc6a-3b91-4264-a9e2-fc1de81c2c77", name: "", source: { isTextureSource: true, uuid: "0217286e-bfc3-438b-9583-8e9d8d2153f2", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:36:52 PM [vite] (client) hmr update /src/minecraft.css
+8:36:52 PM [vite] (client) page reload src/experience-ui.ts
+8:37:12 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "87715a8f-b074-488c-b785-a440b6b603dd", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "9794964a-49b7-4d4a-8e87-b2c3331f1bd6", name: "", source: { isTextureSource: true, uuid: "dd7b1cfb-c0cd-4784-9eb9-9f78e3c77c14", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "9794964a-49b7-4d4a-8e87-b2c3331f1bd6", name: "", source: { isTextureSource: true, uuid: "dd7b1cfb-c0cd-4784-9eb9-9f78e3c77c14", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:38:59 PM [vite] (client) page reload src/mine-capture.ts
+8:38:59 PM [vite] (client) page reload src/mine-items.ts
+8:39:52 PM [vite] (client) page reload src/minecraft.ts
+8:39:52 PM [vite] (client) page reload src/mine-items.ts
+8:39:52 PM [vite] (client) page reload src/mine-scene.ts
+8:39:52 PM [vite] (client) hmr update /src/minecraft.css
+8:40:12 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "81a8df3e-c4e1-4907-b143-168531527ea0", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "2ee4dc97-fd81-4fbb-977f-5e0c94c6bd4f", name: "", source: { isTextureSource: true, uuid: "e100fe56-73e4-4a50-93cb-7f69d5f899ca", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "2ee4dc97-fd81-4fbb-977f-5e0c94c6bd4f", name: "", source: { isTextureSource: true, uuid: "e100fe56-73e4-4a50-93cb-7f69d5f899ca", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:41:01 PM [vite] (client) page reload src/main.ts
+8:41:01 PM [vite] (client) page reload src/minecraft.ts
+8:41:01 PM [vite] (client) page reload src/mine-scene.ts
+8:41:01 PM [vite] (client) page reload src/mine-items.ts
+8:41:01 PM [vite] (client) hmr update /src/minecraft.css
+8:41:09 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:41:13 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:41:16 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:41:20 PM [vite] (client) [console.warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+8:41:22 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "20dbb091-bf77-4a0a-b0f6-3908dc8dcb1e", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "b873111c-593d-490f-a3a2-b917dfc9986a", name: "", source: { isTextureSource: true, uuid: "3e025444-22c6-4189-9116-3326793bddce", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "b873111c-593d-490f-a3a2-b917dfc9986a", name: "", source: { isTextureSource: true, uuid: "3e025444-22c6-4189-9116-3326793bddce", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+8:43:28 PM [vite] (client) page reload src/mine-items.ts
+8:43:28 PM [vite] (client) page reload src/mine-world.ts
+8:43:28 PM [vite] (client) page reload src/mine-scene.ts
+8:44:13 PM [vite] (client) page reload src/minecraft.ts
+8:44:13 PM [vite] (client) page reload src/snow-vision.ts
+8:44:37 PM [vite] (client) page reload src/minecraft.ts
+8:44:37 PM [vite] (client) hmr update /src/minecraft.css
+8:45:39 PM [vite] (client) page reload src/experience-ui.ts
+8:58:06 PM [vite] (client) page reload src/mine-scene.ts
+8:58:06 PM [vite] (client) page reload src/minecraft.ts
+8:58:45 PM [vite] (client) page reload src/minecraft.ts
+8:59:43 PM [vite] (client) page reload src/mine-cookie.ts
+8:59:43 PM [vite] (client) page reload src/minecraft.ts
+9:00:05 PM [vite] (client) page reload src/minecraft.ts
+9:00:28 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "eda5b8d1-08b6-4bce-b630-fc07f1aee134", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "51a11491-08f3-414b-94e0-6cf76f78a1f5", name: "", source: { isTextureSource: true, uuid: "68f38dc9-235e-428c-988f-e97545324ebc", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "51a11491-08f3-414b-94e0-6cf76f78a1f5", name: "", source: { isTextureSource: true, uuid: "68f38dc9-235e-428c-988f-e97545324ebc", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+9:12:19 PM [vite] (client) page reload src/main.ts
+9:12:19 PM [vite] (client) page reload src/experience-ui.ts
+9:12:30 PM [vite] (client) page reload src/snow-vision.ts
+9:18:08 PM [vite] (client) page reload src/snow-vision.ts
+9:18:50 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:22:18 PM [vite] (client) page reload src/snow-vision.ts
+9:22:18 PM [vite] (client) page reload src/paper-punch.ts
+9:22:18 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:22:19 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:22:20 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:09 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:33 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:23:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../@vite/client:374:59
+
+9:24:00 PM [vite] (client) page reload src/paper-punch.ts
+9:25:00 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:25:31 PM [vite] (client) [console.warn] THREE.USDZExporter: USDZ does not support double sided materials { isMaterial: true, uuid: "6a9a0f30-c23b-49f5-8dca-208f04bf3fbc", name: "", type: "MeshStandardMaterial", blending: 1, side: 2, vertexColors: false, opacity: 1, transparent: true, alphaHash: false, blendSrc: 204, blendDst: 205, blendEquation: 100, blendSrcAlpha: null, blendDstAlpha: null, blendEquationAlpha: null, blendColor: { isColor: true, r: 0, g: 0, b: 0 }, blendAlpha: 0, depthFunc: 3, depthTest: true, depthWrite: true, stencilWriteMask: 255, stencilFunc: 519, stencilRef: 0, stencilFuncMask: 255, stencilFail: 7680, stencilZFail: 7680, stencilZPass: 7680, stencilWrite: false, clippingPlanes: null, clipIntersection: false, clipShadows: false, shadowSide: null, colorWrite: true, precision: null, polygonOffset: false, polygonOffsetFactor: 0, polygonOffsetUnits: 0, dithering: false, alphaToCoverage: false, premultipliedAlpha: false, forceSinglePass: false, allowOverride: true, visible: true, toneMapped: true, userData: {}, version: 1, _alphaTest: 0.35, isMeshStandardMaterial: true, defines: { STANDARD: "" }, color: { isColor: true, r: 1, g: 1, b: 1 }, roughness: 0.95, metalness: 0, map: { isTexture: true, uuid: "0729eea8-d347-4344-a192-111fdefd58c5", name: "", source: { isTextureSource: true, uuid: "a05633f7-386b-4b28-a952-b3213af8d29c", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, lightMap: null, lightMapIntensity: 1, aoMap: null, aoMapIntensity: 1, emissive: { isColor: true, r: 0.13286832154414627, g: 0.13286832154414627, b: 0.13286832154414627 }, emissiveIntensity: 1, emissiveMap: { isTexture: true, uuid: "0729eea8-d347-4344-a192-111fdefd58c5", name: "", source: { isTextureSource: true, uuid: "a05633f7-386b-4b28-a952-b3213af8d29c", data: [Object], dataReady: true, version: 1 }, mipmaps: [], mapping: 300, channel: 0, wrapS: 1001, wrapT: 1001, magFilter: 1003, minFilter: 1008, anisotropy: 1, format: 1023, internalFormat: null, type: 1009, offset: { x: 0, y: 0 }, repeat: { x: 1, y: 1 }, center: { x: 0, y: 0 }, rotation: 0, matrixAutoUpdate: true, matrix: { elements: [Array] }, generateMipmaps: true, mipmapsAutoUpdate: true, premultiplyAlpha: false, flipY: true, unpackAlignment: 4, colorSpace: "srgb", userData: {}, updateRanges: [], version: 1, onUpdate: null, renderTarget: null, isRenderTargetTexture: false, isArrayTexture: false, pmremVersion: 0, isPMREMTexture: false, normalized: false, isCanvasTexture: true }, bumpMap: null, bumpScale: 1, normalMap: null, normalMapType: 0, normalScale: { x: 1, y: 1 }, displacementMap: null, displacementScale: 1, displacementBias: 0, roughnessMap: null, metalnessMap: null, alphaMap: null, envMap: null, envMapRotation: { isEuler: true, _x: 0, _y: 0, _z: 0, _order: "XYZ" }, envMapIntensity: 1, wireframe: false, wireframeLinewidth: 1, wireframeLinecap: "round", wireframeLinejoin: "round", flatShading: false, fog: true }
+9:25:52 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:30:32 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:31:02 PM [vite] (client) page reload src/paper-punch.ts
+9:31:02 PM [vite] (client) hmr update /src/paper-punch.css
+9:31:02 PM [vite] (client) page reload src/experience-ui.ts
+9:31:02 PM [vite] (client) [console.error] [vite] TypeError: Importing a module script failed.
+9:31:02 PM [vite] (client) [console.error] [vite] Failed to reload /src/paper-punch.css. This could be due to syntax errors or importing non-existent modules. (see errors above)
+9:33:31 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:37:16 PM [vite] (client) page reload src/paper-punch.ts
+9:37:16 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:40:06 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:40:23 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:44:51 PM [vite] (client) page reload src/paper-punch.ts
+9:45:07 PM [vite] (client) hmr update /src/paper-punch.css
+9:47:38 PM [vite] (client) page reload src/paper-punch-renderer.ts
+9:51:06 PM [vite] (client) page reload src/paper-punch.ts
+9:51:18 PM [vite] (client) page reload src/paper-punch.ts
+9:51:28 PM [vite] (client) hmr update /src/paper-punch.css
+9:56:36 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:00:07 PM [vite] (client) page reload src/paper-group-cut.ts
+10:00:40 PM [vite] (client) page reload src/paper-group-cut.ts
+10:01:36 PM [vite] (client) page reload src/paper-group-cut.ts
+10:03:08 PM [vite] (client) page reload src/paper-punch.ts
+10:03:33 PM [vite] (client) page reload src/experience-ui.ts
+10:03:51 PM [vite] (client) hmr update /src/paper-punch.css
+10:04:29 PM [vite] (client) page reload src/paper-punch.ts
+10:06:21 PM [vite] (client) page reload src/paper-punch.ts
+10:06:28 PM [vite] (client) hmr update /src/paper-punch.css
+10:06:46 PM [vite] (client) page reload src/paper-photo.ts
+10:06:54 PM [vite] (client) page reload src/experience-ui.ts
+10:11:01 PM [vite] (client) page reload src/snow-vision.ts
+10:11:52 PM [vite] (client) page reload src/paper-punch.ts
+10:12:09 PM [vite] (client) hmr update /src/paper-punch.css
+10:13:13 PM [vite] (client) page reload src/paper-punch.ts
+10:13:55 PM [vite] (client) page reload src/snow-vision.ts
+10:17:19 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:18:12 PM [vite] (client) page reload src/paper-punch.ts
+10:18:30 PM [vite] (client) hmr update /src/paper-punch.css
+10:18:58 PM [vite] (client) page reload src/experience-ui.ts
+10:19:55 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:20:19 PM [vite] (client) page reload src/paper-punch-tools.ts
+10:22:00 PM [vite] (client) hmr update /src/paper-punch.css
+10:26:16 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:26:23 PM [vite] (client) page reload src/paper-punch-placement.ts
+10:27:15 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:28:26 PM [vite] (client) page reload src/paper-punch-placement.ts
+10:28:36 PM [vite] (client) page reload src/paper-punch-renderer.ts
+10:29:42 PM [vite] (client) page reload src/paper-punch-renderer.ts

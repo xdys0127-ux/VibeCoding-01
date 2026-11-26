@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "name": "절",
+    "image": "/tarot/01.webp"
+  },
+  {
+    "id": 2,
+    "name": "태",
+    "image": "/tarot/02.webp"
+  },
+  {
+    "id": 3,
+    "name": "양",
+    "image": "/tarot/03.webp"
+  },
+  {
+    "id": 4,
+    "name": "장생",
+    "image": "/tarot/04.webp"
+  },
+  {
+    "id": 5,
+    "name": "목욕",
+    "image": "/tarot/05.webp"
+  },
+  {
+    "id": 6,
+    "name": "관대",
+    "image": "/tarot/06.webp"
+  },
+  {
+    "id": 7,
+    "name": "건록",
+    "image": "/tarot/07.webp"
+  },
+  {
+    "id": 8,
+    "name": "제왕",
+    "image": "/tarot/08.webp"
+  },
+  {
+    "id": 9,
+    "name": "쇠",
+    "image": "/tarot/09.webp"
+  },
+  {
+    "id": 10,
+    "name": "병",
+    "image": "/tarot/10.webp"
+  },
+  {
+    "id": 11,
+    "name": "사",
+    "image": "/tarot/11.webp"
+  },
+  {
+    "id": 12,
+    "name": "묘",
+    "image": "/tarot/12.webp"
+  },
+  {
+    "id": 13,
+    "name": "비견",
+    "image": "/tarot/13.webp"
+  },
+  {
+    "id": 14,
+    "name": "겁재",
+    "image": "/tarot/14.webp"
+  },
+  {
+    "id": 15,
+    "name": "식신",
+    "image": "/tarot/15.webp"
+  },
+  {
+    "id": 16,
+    "name": "상관",
+    "image": "/tarot/16.webp"
+  },
+  {
+    "id": 17,
+    "name": "편재",
+    "image": "/tarot/17.webp"
+  },
+  {
+    "id": 18,
+    "name": "정재",
+    "image": "/tarot/18.webp"
+  },
+  {
+    "id": 19,
+    "name": "편관",
+    "image": "/tarot/19.webp"
+  },
+  {
+    "id": 20,
+    "name": "정관",
+    "image": "/tarot/20.webp"
+  },
+  {
+    "id": 21,
+    "name": "편인",
+    "image": "/tarot/21.webp"
+  },
+  {
+    "id": 22,
+    "name": "정인",
+    "image": "/tarot/22.webp"
+  },
+  {
+    "id": 23,
+    "name": "천을귀인",
+    "image": "/tarot/23.webp"
+  },
+  {
+    "id": 24,
+    "name": "천희성",
+    "image": "/tarot/24.webp"
+  },
+  {
+    "id": 25,
+    "name": "문창귀인",
+    "image": "/tarot/25.webp"
+  },
+  {
+    "id": 26,
+    "name": "천의성",
+    "image": "/tarot/26.webp"
+  },
+  {
+    "id": 27,
+    "name": "금여성",
+    "image": "/tarot/27.webp"
+  },
+  {
+    "id": 28,
+    "name": "암록",
+    "image": "/tarot/28.webp"
+  },
+  {
+    "id": 29,
+    "name": "반안살",
+    "image": "/tarot/29.webp"
+  },
+  {
+    "id": 30,
+    "name": "장성살",
+    "image": "/tarot/30.webp"
+  },
+  {
+    "id": 31,
+    "name": "도화살",
+    "image": "/tarot/31.webp"
+  },
+  {
+    "id": 32,
+    "name": "홍염살",
+    "image": "/tarot/32.webp"
+  },
+  {
+    "id": 33,
+    "name": "역마살",
+    "image": "/tarot/33.webp"
+  },
+  {
+    "id": 34,
+    "name": "화개살",
+    "image": "/tarot/34.webp"
+  },
+  {
+    "id": 35,
+    "name": "괴강살",
+    "image": "/tarot/35.webp"
+  },
+  {
+    "id": 36,
+    "name": "귀문관살",
+    "image": "/tarot/36.webp"
+  },
+  {
+    "id": 37,
+    "name": "양인살",
+    "image": "/tarot/37.webp"
+  },
+  {
+    "id": 38,
+    "name": "원진살",
+    "image": "/tarot/38.webp"
+  },
+  {
+    "id": 39,
+    "name": "공망",
+    "image": "/tarot/39.webp"
+  },
+  {
+    "id": 40,
+    "name": "겁살",
+    "image": "/tarot/40.webp"
+  },
+  {
+    "id": 41,
+    "name": "망신살",
+    "image": "/tarot/41.webp"
+  },
+  {
+    "id": 42,
+    "name": "월살",
+    "image": "/tarot/42.webp"
+  },
+  {
+    "id": 43,
+    "name": "만남",
+    "image": "/tarot/43.webp"
+  },
+  {
+    "id": 44,
+    "name": "끌림",
+    "image": "/tarot/44.webp"
+  },
+  {
+    "id": 45,
+    "name": "직진",
+    "image": "/tarot/45.webp"
+  },
+  {
+    "id": 46,
+    "name": "재회",
+    "image": "/tarot/46.webp"
+  },
+  {
+    "id": 47,
+    "name": "그리움",
+    "image": "/tarot/47.webp"
+  },
+  {
+    "id": 48,
+    "name": "정리",
+    "image": "/tarot/48.webp"
+  },
+  {
+    "id": 49,
+    "name": "정체",
+    "image": "/tarot/49.webp"
+  },
+  {
+    "id": 50,
+    "name": "인연",
+    "image": "/tarot/50.webp"
+  },
+  {
+    "id": 51,
+    "name": "회복",
+    "image": "/tarot/51.webp"
+  },
+  {
+    "id": 52,
+    "name": "소식",
+    "image": "/tarot/52.webp"
+  },
+  {
+    "id": 53,
+    "name": "전환",
+    "image": "/tarot/53.webp"
+  },
+  {
+    "id": 54,
+    "name": "인정",
+    "image": "/tarot/54.webp"
+  },
+  {
+    "id": 55,
+    "name": "관문",
+    "image": "/tarot/55.webp"
+  },
+  {
+    "id": 56,
+    "name": "상승",
+    "image": "/tarot/56.webp"
+  },
+  {
+    "id": 57,
+    "name": "기회",
+    "image": "/tarot/57.webp"
+  },
+  {
+    "id": 58,
+    "name": "약속",
+    "image": "/tarot/58.webp"
+  },
+  {
+    "id": 59,
+    "name": "풍요",
+    "image": "/tarot/59.webp"
+  },
+  {
+    "id": 60,
+    "name": "때",
+    "image": "/tarot/60.webp"
+  },
+  {
+    "id": 61,
+    "name": "정착",
+    "image": "/tarot/61.webp"
+  },
+  {
+    "id": 62,
+    "name": "떠남",
+    "image": "/tarot/62.webp"
+  },
+  {
+    "id": 63,
+    "name": "선택",
+    "image": "/tarot/63.webp"
+  },
+  {
+    "id": 64,
+    "name": "기다림",
+    "image": "/tarot/64.webp"
+  }
+]

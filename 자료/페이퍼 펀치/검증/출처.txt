@@ -1,0 +1,2 @@
+pose.jpg — Google MediaPipe test asset; source https://storage.googleapis.com/mediapipe-assets/pose.jpg
+SHA-256 c8a830ed683c0276d713dd5aeda28f415f10cd6291972084a40d0d8b934ed62b

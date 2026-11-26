@@ -1,0 +1,119 @@
+
+> vibe-coding-class-test@0.0.0 test:water:browser
+> node scripts/qa-water-touch.mjs
+
+Checking real worker and two hands
+Checking worker failure fallback
+Checking unavailable model and retry
+Checking mobile and GPU water
+{
+  "origin": "https://localhost:5173",
+  "results": [
+    {
+      "test": "real MediaPipe worker detects both hands and ten tips, follows motion, and camera stays live",
+      "before": {
+        "state": "live",
+        "tips": 10,
+        "hands": 2,
+        "track": "live",
+        "time": 2.146365,
+        "requests": 1,
+        "note": ""
+      },
+      "after": {
+        "state": "live",
+        "tips": 10,
+        "hands": 2,
+        "track": "live",
+        "time": 5.646568,
+        "requests": 1,
+        "note": ""
+      }
+    },
+    {
+      "test": "manual stop and switching tabs during camera startup release camera tracks"
+    },
+    {
+      "test": "a failed worker falls back to real MediaPipe on the main thread without closing/reopening camera",
+      "before": {
+        "state": "live",
+        "tips": 10,
+        "hands": 2,
+        "track": "live",
+        "time": 0.355835,
+        "requests": 1,
+        "note": ""
+      },
+      "after": {
+        "state": "live",
+        "tips": 10,
+        "hands": 2,
+        "track": "live",
+        "time": 2.559121,
+        "requests": 1,
+        "note": ""
+      }
+    },
+    {
+      "test": "even a model load failure preserves video and retry recovers ten tips without a new camera permission",
+      "unavailable": {
+        "state": "untracked",
+        "tips": 0,
+        "hands": 0,
+        "track": "live",
+        "time": 0.215455,
+        "requests": 1,
+        "note": "카메라 영상은 유지 중이에요. 손 인식 재연결을 누르거나 마우스·터치로 물결을 만들어보세요."
+      },
+      "recovered": {
+        "state": "live",
+        "tips": 10,
+        "hands": 2,
+        "track": "live",
+        "time": 0.762731,
+        "requests": 1,
+        "note": ""
+      }
+    },
+    {
+      "test": "half-float GPU simulation propagates real waves",
+      "gpu": {
+        "touch": {
+          "sum": 2633,
+          "count": 187
+        },
+        "spread": {
+          "sum": 9579,
+          "count": 17
+        },
+        "error": 0
+      },
+      "layout": {
+        "x": 52.3046875,
+        "y": 770,
+        "width": 285.390625,
+        "height": 56
+      }
+    },
+    {
+      "test": "RGBA8 compatibility simulation propagates real waves",
+      "gpu": {
+        "touch": {
+          "sum": 2636,
+          "count": 187
+        },
+        "spread": {
+          "sum": 9452,
+          "count": 28
+        },
+        "error": 0
+      },
+      "layout": {
+        "x": 52.03125,
+        "y": 770,
+        "width": 285.9375,
+        "height": 56
+      }
+    }
+  ]
+}

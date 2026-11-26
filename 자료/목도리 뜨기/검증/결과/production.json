@@ -1,0 +1,19 @@
+{
+  "origin": "http://localhost:4180",
+  "results": [
+    {
+      "name": "landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "worker": "unchanged classic script",
+      "camera": "real local face inference",
+      "rows": 30,
+      "finished": true,
+      "resumed": true,
+      "cameraReleased": true,
+      "errors": []
+    }
+  ]
+}

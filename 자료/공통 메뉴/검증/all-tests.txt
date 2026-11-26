@@ -1,0 +1,197 @@
+
+> vibe-coding-class-test@0.0.0 test
+> npm run test:typing && npm run test:claw && npm run test:salon && npm run test:water && npm run test:snow && npm run test:scarf && npm run test:akashic && npm run test:clover
+
+
+> vibe-coding-class-test@0.0.0 test:typing
+> node --experimental-strip-types --test tests/typing-modes.test.mjs
+
+✔ language modes provide only their chosen language and mixed retains both (0.751667ms)
+✔ sentences include spaces and punctuation as required typing units (1.302125ms)
+✔ free edits identify inserted text without replaying the rest of the input (0.089208ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.733458
+
+> vibe-coding-class-test@0.0.0 test:claw
+> node --experimental-strip-types --test tests/claw-game.test.mjs
+
+✔ nine independent dolls, with all three characters represented (0.518875ms)
+✔ all four directions and bounds work; diagonals keep the same speed (0.348875ms)
+✔ stable catch lifts, travels, opens, physically exits, then unlocks controls (2.219916ms)
+✔ an unstable catch slips and returns to the bed without awarding a prize (0.518583ms)
+✔ empty grabs finish safely and never create a doll or prize (0.5675ms)
+✔ all nine dolls can be won once, then refill restores the full collection (3.018375ms)
+✔ a large elapsed frame cannot skip the grab sequence (0.119334ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.383333
+
+> vibe-coding-class-test@0.0.0 test:salon
+> node --experimental-strip-types --test tests/salon-room.test.mjs tests/salon-network.test.mjs tests/salon-world.test.mjs tests/salon-dev.test.mjs tests/salon-follow-motion.test.mjs tests/salon-camera-orbit.test.mjs
+
+✔ the middle of the room allows every orbit direction at full radius (3.964375ms)
+✔ all edges and corners project into a valid orbit without collapsing onto the target (25.830959ms)
+✔ near a wall the camera travels through the long inward arc instead of crossing the forbidden short route (1.074291ms)
+✔ turns at all four corners stay within the speed limit after initial projection (3.907041ms)
+✔ ±π and whole-turn equivalents preserve a continuous yaw at the centre and a wall (1.272417ms)
+✔ moving targets immediately project old yaw to the new valid arc and retain the minimum radius (0.281917ms)
+✔ idle and oversized time steps cannot rotate unexpectedly (0.086333ms)
+✔ 30fps planning prevents wall and corner snaps while walking at three metres per second (1.903875ms)
+✔ 60fps planning prevents wall and corner snaps while walking at three metres per second (2.340875ms)
+✔ Vite refreshes room code and shared world rules on the same port (578.2085ms)
+✔ 30fps: a quarter turn converges without overshoot, excessive speed or acceleration (2.153625ms)
+✔ 60fps: a quarter turn converges without overshoot, excessive speed or acceleration (1.629875ms)
+✔ 30 and 60fps follow the same angular trajectory at matched times (0.7495ms)
+✔ crossing ±π uses the short arc in both directions (0.525292ms)
+✔ equivalent 180-degree targets never reverse the turn, and retain the previous direction at a tie (0.842708ms)
+✔ 120fps antipodal heading noise retains the turn until safely outside the ambiguous corridor (1.362375ms)
+✔ holding ArrowRight keeps a fixed world direction throughout automatic camera following (1.801167ms)
+✔ a brief joystick centre retains its basis, while a settled centre and explicit release reset it (0.1215ms)
+✔ manual drag is smooth, repeated beginLook is harmless, and idle release retains the view (0.467875ms)
+✔ grabbing an ongoing auto turn brakes once without reversing, including direct orbit activation (2.509333ms)
+✔ moving after a drag respects the release grace, then returns behind the character (0.384083ms)
+✔ held dragging blocks auto-follow even during movement; moving later restores follow immediately after grace (0.696875ms)
+✔ invalid inputs are ignored, reset clears manual and movement state, and large dt is capped (0.162125ms)
+✔ a new gesture follows the visible wall-safe camera and keeps that basis while it turns (0.153458ms)
+✔ fourteen WebSocket guests share movement, eight meditation seats, tarot and independent constellation results (2141.423584ms)
+✔ one WebSocket guest can draw alone, resume, reject wrong points and leave without replaying a reward (1464.14175ms)
+✔ replacing a salon server removes its old sockets, room handlers and info route (93.992667ms)
+✔ nicknames are validated and all active outfits are unique, up to 32 guests (4.558792ms)
+✔ movement is speed-limited, bounded and collides with furniture; stale inputs stop (1.861375ms)
+✔ tarot requires a nearby free chair, then a separate action; draws use the existing deck (0.636583ms)
+✔ crystal chooses one of the nine original fireworks characters, only nearby (0.207916ms)
+✔ eight guests can meditate simultaneously; seats release on disconnect (0.444334ms)
+✔ one guest opens and resumes an individual constellation immediately on sitting (0.835834ms)
+✔ all twelve constellations require every ordered point and reward completion once (0.685583ms)
+✔ invalid selections, wrong order and replayed points cannot change drawing progress (0.129166ms)
+✔ two guests select and draw independently; leaving resets only that guest (0.702584ms)
+✔ the crystal is reachable from every direction in its annular interaction area (0.852ms)
+✔ server crystal actions work around the whole ring and reject the centre and outside (5.969166ms)
+✔ the teacher has a protected spot, eight seats face the teacher, and the cross-room path stays open (0.277667ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3890.587333
+
+> vibe-coding-class-test@0.0.0 test:water
+> node --experimental-strip-types --test tests/water-touch.test.mjs
+
+✔ cover mapping and camera mirroring agree for landscape and portrait (0.639167ms)
+✔ both hands produce exactly all ten fingertip contacts, without palm contacts (0.557208ms)
+✔ result reordering preserves hand identity and never draws a cross-screen wake (0.3875ms)
+✔ missing hands fade out, and returning contacts do not connect across the gap (0.187042ms)
+✔ cropped-out or invalid landmarks cannot create phantom touches on the edge (0.114834ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.288041
+
+> vibe-coding-class-test@0.0.0 test:snow
+> node --experimental-strip-types --test tests/snow.test.mjs
+
+✔ snow is emitted by a poked cloud, rests on a live human boundary, and falls when support leaves (42.421166ms)
+✔ snow sheds from a stationary body after a few seconds and cannot settle on it again (80.61475ms)
+✔ a moving body never lifts compact ground snow, and the floor remains a level continuous layer (21.910917ms)
+✔ cloud banks cover the viewport width on mobile, desktop and ultrawide screens (153.100083ms)
+✔ an expired human mask cannot suspend snow on a person who disappeared (0.915083ms)
+✔ snow on a steep body edge keeps falling instead of sticking to a vertical wall (1.907708ms)
+✔ flakes trapped inside a body silhouette also expire and fall all the way to the ground (28.923333ms)
+✔ rolling consumes existing snow, two rolling balls merge, and the third separate poke always breaks the snowman (11.0855ms)
+✔ the first poke may also break a snowman, with the snow returning as particles (0.269042ms)
+✔ continued fist strokes grow and reverse the same ball; only a fresh session creates another (0.498083ms)
+✔ breath fog diffuses, a continuous finger stroke clears its path, and remaining fog evaporates (30.762583ms)
+✔ only a stable index pokes, a fist rolls horizontally, and a spread palm starts the next ball (0.777709ms)
+✔ gesture jitter and lost tracking do not produce a roll; mirrored motion follows the screen (0.661208ms)
+✔ hand identity and new-ball signals survive the detector swapping left/right array order (0.083083ms)
+✔ mouth opening uses pixel-correct lip proportions and hysteresis (0.096666ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.353167
+
+> vibe-coding-class-test@0.0.0 test:scarf
+> node --experimental-strip-types --test tests/scarf.test.mjs
+
+✔ recognizes fists, index selection and a knitting pinch, rejects open and malformed hands (0.980875ms)
+✔ a small one-hand movement in any direction knits; idle, jitter and reacquisition do not (0.1685ms)
+✔ wearing conserves knitted length, short work has no invented tails, widening adds no length (0.244542ms)
+✔ color history is immutable, length has no preset cap, finishing freezes growth and resume preserves the piece (0.382917ms)
+✔ neck projection follows mirrored face movement, scale, roll and portrait cover cropping (0.176667ms)
+✔ index selection requires dwell and leaving before another toggle, so multicolor never chatters (0.17475ms)
+✔ camera contain-fit zoom preserves the whole source and scales face/hand anchors together (0.174708ms)
+✔ wear options respect 100cm neck-only and 170cm plus enough width for hood (0.219875ms)
+✔ six stitch structures are retained in their original rows (0.07525ms)
+✔ mixed yarn keeps each length band and widening never redistributes the fabric (0.229541ms)
+✔ thin and thick yarn add matching columns to both edges without changing length or loft (0.161958ms)
+✔ camera and scarf shrink around the neck, then translate together without double scaling (0.282584ms)
+✔ fine yarn and wider fabric allow more motif detail without changing recorded rows or length (0.332ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.608042
+
+> vibe-coding-class-test@0.0.0 test:akashic
+> node --experimental-strip-types --test tests/akashic.test.mjs
+
+✔ code snow stays in unique grid cells and every column advances on the same clock (1.819875ms)
+✔ a snow character remains in place while fading, then disappears after its trail passes (0.100375ms)
+✔ both hands typing accumulate time: reveal after three active seconds and complete at ten (2.816542ms)
+✔ stationary hands, one hand, sensor jitter and rigid waving do not type (4.134292ms)
+✔ typing pauses on stillness and lost hands, preserves progress, and ignores reordered results (0.689ms)
+✔ invalid landmarks and a resumed stale frame cannot grant elapsed time (0.103875ms)
+✔ growth travels from roots to crown and completes every level (0.099958ms)
+✔ assembly finishes foliage, ribbon, ornaments and star in order before gifts appear separately (0.677334ms)
+✔ gift pop overshoots, lifts and settles; reduced motion fades without bouncing (0.147875ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.062375
+
+> vibe-coding-class-test@0.0.0 test:clover
+> node --experimental-strip-types --test tests/clover.test.mjs
+
+✔ every seeded field hides exactly four clovers and keeps their appearance unbiased (40.523209ms)
+✔ all lucky clovers remain visible and selectable at responsive sizes; removal never selects the same plant twice (71.0995ms)
+✔ win needs four distinct lucky picks; clock pauses and freezes after the final pick (0.261708ms)
+✔ only wrong plants consume hearts; three mistakes end the game and cannot go negative (0.151875ms)
+✔ index aims without picking, pinch locks the aim and fires once until released (1.099ms)
+✔ closed hand on entry, tracking loss, invalid landmarks and stale input cannot pluck (0.933875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.730792

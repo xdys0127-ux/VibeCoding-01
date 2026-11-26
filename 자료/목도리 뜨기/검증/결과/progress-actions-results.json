@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "height": 1000,
+    "buttonsBelowFinish": true,
+    "autoWorks": true,
+    "resetFromWear": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "buttonsBelowFinish": true,
+    "autoWorks": true,
+    "resetFromWear": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "buttonsBelowFinish": true,
+    "autoWorks": true,
+    "resetFromWear": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "buttonsBelowFinish": true,
+    "autoWorks": true,
+    "resetFromWear": true,
+    "errors": []
+  }
+]

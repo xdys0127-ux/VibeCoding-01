@@ -1,0 +1,87 @@
+
+> vibe-coding-class-test@0.0.0 test:scarf:browser
+> node scripts/qa-scarf.mjs
+
+Checking real local hand and face inference
+Checking index yarn selection, bilateral motion, finish and face-following fit
+Checking camera retention and recovery when model or worker fails
+Checking mobile layout, custom colors and camera-denied manual workflow
+{
+  "origin": "http://localhost:5173",
+  "results": [
+    {
+      "test": "real matching local MediaPipe models detect face and both hands",
+      "messages": [
+        {
+          "type": "progress",
+          "task": "hands"
+        },
+        {
+          "type": "progress",
+          "task": "face"
+        },
+        {
+          "type": "ready",
+          "available": {
+            "hands": true,
+            "face": true
+          }
+        }
+      ],
+      "frames": [
+        {
+          "hands": 1,
+          "face": true,
+          "duration": 158.39999999850988
+        },
+        {
+          "hands": 1,
+          "face": false,
+          "duration": 67.29999999701977
+        },
+        {
+          "hands": 2,
+          "face": false,
+          "duration": 59
+        }
+      ]
+    },
+    {
+      "test": "index dwell and multicolor, two-fist alternating strokes, frozen completion, real face motion, manual fitting, PNG save, tab cleanup and pending-camera cancellation",
+      "rows": 41,
+      "faceBefore": {
+        "x": 724.5039095197321,
+        "y": 358.7126025266408,
+        "width": 262.40750721446705,
+        "angle": 0.00035450839033056693
+      },
+      "faceAfter": {
+        "x": 601.125935253591,
+        "y": 358.6211428550517,
+        "width": 262.64028640409776,
+        "angle": 0.002860569932720585
+      }
+    },
+    {
+      "test": "missing hand model retains face and camera, recovers in place"
+    },
+    {
+      "test": "worker crash retry keeps camera live"
+    },
+    {
+      "test": "mobile controls fit viewport, denied camera is recoverable, custom yarn/wood work, manual knit-finish-resume and tutorial",
+      "tray": {
+        "x": 12,
+        "y": 597,
+        "width": 366,
+        "height": 233
+      },
+      "fit": {
+        "x": 14,
+        "y": 554.203125,
+        "width": 362,
+        "height": 190.796875
+      }
+    }
+  ]
+}

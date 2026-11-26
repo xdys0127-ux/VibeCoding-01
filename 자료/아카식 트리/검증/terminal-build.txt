@@ -1,0 +1,23 @@
+
+> vibe-coding-class-test@0.0.0 build
+> tsc && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 80 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                               0.76 kB │ gzip:   0.52 kB
+dist/assets/index-CUz8PPEf.css              141.15 kB │ gzip:  29.46 kB
+dist/assets/claw-scene-Df4bq7Ro.js            9.34 kB │ gzip:   4.05 kB
+dist/assets/salon-scene-BZmUUUYk.js          27.70 kB │ gzip:  11.37 kB
+dist/assets/vision_bundle-DN57AiE0.js       154.05 kB │ gzip:  45.50 kB
+dist/assets/index-KheCgf0a.js               514.93 kB │ gzip: 169.11 kB
+dist/assets/RoundedBoxGeometry-DJ4mA7Ci.js  578.75 kB │ gzip: 145.30 kB
+
+✓ built in 275ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

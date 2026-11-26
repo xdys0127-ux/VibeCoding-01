@@ -1,0 +1,122 @@
+#app[data-example=akashic] {
+  --ui-text: #c3d4c9;
+  --ui-muted: #7d9486;
+  --ui-accent: #d4c38d;
+  --ui-glass: #080d0bf2;
+  --ui-line: #9bbd9e24;
+  --ui-hover: #b6edc710;
+  --ui-selected: #659d6b26;
+  --ui-modal: #0c1410fa;
+  --ui-shadow: none;
+  overflow: hidden;
+}
+
+.akashic-page { position: relative; height: 100%; overflow: hidden; isolation: isolate; background: #030709; color: #d4e8d9; font-family: ui-monospace, monospace; }
+.akashic-page [hidden] { display: none !important; }
+.akashic-stage { position: absolute; inset: 0 0 0 10%; overflow: hidden; }
+.akashic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.akashic-canvas:focus { outline: none; }
+.akashic-canvas:focus-visible { outline: 1px solid #c9dca866; outline-offset: -3px; }
+
+.akashic-code-panel { position: absolute; inset: 0 auto 0 0; width: 10%; display: flex; flex-direction: column; overflow: hidden; background: #070c0b; border-right: 1px solid #678e762b; color: #b3cabe; font: 400 clamp(3px, .67vw, 11px)/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.akashic-code-title { display: flex; align-items: center; gap: .7em; flex: 0 0 auto; margin: 0; padding: 1.35em .8em; border-bottom: 1px solid #678e7620; background: #0b1310; color: #7d9f8a; letter-spacing: .04em; }
+.akashic-code-title i { width: .5em; height: .5em; border-radius: 50%; background: #79bb87; }
+.akashic-code-scroll { flex: 1; min-height: 0; overflow: auto; padding: 1em .8em; scrollbar-width: thin; scrollbar-color: #345141 transparent; }
+.akashic-code-scroll:focus-visible { outline: 1px solid #749e84; outline-offset: -2px; }
+.akashic-code-scroll pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.akashic-code-scroll code { font: inherit; }
+.akashic-code-panel .code-comment { color: #4f7762; }
+.akashic-code-panel .code-shell { color: #97d7ab; }
+.akashic-code-panel .code-keyword { color: #bca2d4; }
+.akashic-code-panel .code-string { color: #d5c48d; }
+.akashic-code-panel .code-number { color: #8fbfc8; }
+.akashic-code-cursor { color: #b4e7bb; animation: akashic-caret 1s steps(1) infinite; }
+.akashic-code-state { display: flex; justify-content: space-between; gap: .3em; padding: .9em .7em max(.9em, env(safe-area-inset-bottom)); border-top: 1px solid #678e7620; color: #6e9b7e; font-size: .85em; letter-spacing: .03em; }
+.akashic-code-panel[data-stage=complete] .akashic-code-state { color: #9bcfa5; }
+@keyframes akashic-caret { 50% { opacity: 0; } }
+@media(prefers-reduced-motion:reduce) { .akashic-code-cursor { animation: none; } }
+
+/* Preserve live announcements without putting prose around the artwork. */
+.akashic-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; pointer-events: none; }
+.akashic-viewfinder { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); left: max(16px, env(safe-area-inset-left)); width: clamp(64px, 12vw, 136px); border: 1px solid #96bb9638; border-radius: 2px; overflow: hidden; pointer-events: none; background: #09170f; }
+.akashic-video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; transform: scaleX(-1); opacity: .8; }
+
+#app .akashic-controls.experience-dock {
+  position: absolute;
+  z-index: 4;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+  transform: none;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  border-radius: 3px;
+  padding: 3px;
+  gap: 2px;
+  background: #080d0bd9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app .akashic-controls.experience-dock button { width: 40px; height: 40px; padding: 10px; border-radius: 2px; color: #7d9486; }
+#app .akashic-controls.experience-dock button:hover { color: #d4e8d9; }
+#app .akashic-controls.experience-dock .akashic-demo { color: #d4c38d; }
+#app .akashic-controls.experience-dock .akashic-retry { color: #e5b17e; }
+#app .akashic-controls.experience-dock .tutorial-launch { background: transparent; }
+#app .akashic-controls .tutorial-launch-label { display: none; }
+#app .akashic-controls .tutorial-launch > span:first-child { border: 0; font: 15px ui-monospace, monospace; }
+@media(max-width:650px) {
+  #app .akashic-controls.experience-dock { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .akashic-viewfinder { left: max(10px, env(safe-area-inset-left)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + 58px); }
+}
+
+/* Keep the camera in a quiet corner while the tree fills the workspace. */
+.forest-operator { position: absolute; z-index: 2; left: 16px; bottom: max(80px, calc(env(safe-area-inset-bottom) + 68px)); width: clamp(112px, 14vw, 192px); aspect-ratio: 5 / 6; overflow: hidden; border: 1px solid #678e762b; border-radius: 4px; background: #030709ed; pointer-events: none; }
+.forest-operator-canvas { width: 100%; height: 100%; display: block; filter: brightness(.75) saturate(.65); }
+.forest-world { position: absolute; inset: 0 0 64px; }
+.forest-greeting { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; width: max-content; max-width: calc(100% - 24px); gap: .035em; margin: 0; pointer-events: none; white-space: pre; font: 400 clamp(24px, 6.4vw, 96px)/1.25 'Mona12', monospace; font-synthesis: none; letter-spacing: 0; }
+.forest-greeting-letter { display: inline-block; animation: forest-christmas-wave 3.2s ease-in-out calc(var(--letter) * -160ms) infinite; will-change: transform; }
+.forest-greeting-ink { display: block; color: var(--letter-color); animation: forest-christmas-color 7s linear calc(var(--letter) * -650ms) infinite; text-shadow: -1px -1px 0 #020806, 1px -1px 0 #020806, -1px 1px 0 #020806, 1px 1px 0 #020806, 0 .07em .03em #020806, 0 0 .2em #020806, 0 0 .12em currentColor; }
+.forest-greeting[data-paused=true] .forest-greeting-letter,
+.forest-greeting[data-paused=true] .forest-greeting-ink { animation-play-state: paused; }
+@keyframes forest-christmas-wave {
+  0%, 100% { transform: translateY(.06em) rotate(-3deg); }
+  50% { transform: translateY(-.13em) rotate(3deg); }
+}
+@keyframes forest-christmas-color {
+  0%, 100% { color: #ff8290; }
+  25% { color: #a0edb4; }
+  50% { color: #f6d786; }
+  75% { color: #a8e4ed; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .forest-greeting-letter, .forest-greeting-ink { animation: none; transform: none; will-change: auto; }
+}
+.akashic-canvas { cursor: default; }
+.akashic-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.forest-input-status { position: absolute; left: 8px; right: 8px; bottom: 8px; text-align: center; pointer-events: none; font: 9px/1.8 ui-monospace,monospace; color: #8fab99; }
+.forest-input-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.forest-time { display: block; margin: 0; color: #91ac99; letter-spacing: .5px; }
+.forest-time-track { height: 2px; width: 72px; max-width: 100%; margin: 4px auto 0; background: #52745c36; }
+.forest-time-track i { display: block; height: 100%; width: 0; background: #b4dfb7; }
+.akashic-page[data-typing=true] .akashic-code-title i { background: #b6ffca; box-shadow: 0 0 8px #8fdb9a80; }
+.akashic-code-panel[data-typing=false] .akashic-code-cursor { animation: none; opacity: .45; }
+.forest-manual { position: absolute; z-index: 5; left: 16px; bottom: 20px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; width: min(360px, calc(100% - 32px)); }
+.forest-manual button { min-width: 0; height: 36px; padding: 0; font: 11px ui-monospace,monospace; color: #a9cbb5; background: #10251c; border: 1px solid #40634d; border-radius: 3px; touch-action: manipulation; }
+.forest-manual button:active { background: #487d5c; color: #f0fff4; }
+@media(max-width:650px) {
+  .forest-operator { left: 8px; width: 96px; }
+  .forest-world { bottom: 66px; }
+  .forest-input-status { bottom: 6px; font-size: 8px; }
+  .forest-time-track { width: 60px; margin-top: 3px; }
+  .forest-manual { left: 8px; bottom: 70px; width: calc(100% - 16px); gap: 3px; }
+  .forest-manual button { height: 32px; }
+  .akashic-stage:has(.forest-manual:not([hidden])) .forest-operator { bottom: 112px; }
+}
+@media(max-height:450px) {
+  .forest-operator { width: 96px; bottom: 66px; }
+  .forest-world { bottom: 48px; }
+  .forest-input-status { bottom: 6px; font-size: 8px; }
+  .forest-time-track { margin-top: 2px; }
+  .forest-manual { bottom: 8px; }
+  .forest-manual button { height: 30px; }
+}

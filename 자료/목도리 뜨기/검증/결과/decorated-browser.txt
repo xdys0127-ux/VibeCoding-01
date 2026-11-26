@@ -1,0 +1,89 @@
+
+> vibe-coding-class-test@0.0.0 test:scarf:browser
+> node scripts/qa-scarf.mjs
+
+Checking real local hand and face inference
+Checking index yarn selection, bilateral motion, finish and face-following fit
+Checking camera retention and recovery when model or worker fails
+Checking mobile layout, custom colors and camera-denied manual workflow
+{
+  "origin": "http://localhost:5173",
+  "results": [
+    {
+      "test": "real matching local MediaPipe models detect face and both hands",
+      "messages": [
+        {
+          "type": "progress",
+          "task": "hands"
+        },
+        {
+          "type": "progress",
+          "task": "face"
+        },
+        {
+          "type": "ready",
+          "available": {
+            "hands": true,
+            "face": true
+          }
+        }
+      ],
+      "frames": [
+        {
+          "hands": 1,
+          "face": true,
+          "duration": 128.89999999850988
+        },
+        {
+          "hands": 1,
+          "face": false,
+          "duration": 61.70000000298023
+        },
+        {
+          "hands": 2,
+          "face": false,
+          "duration": 54.70000000298023
+        }
+      ]
+    },
+    {
+      "test": "index dwell and multicolor, two-fist alternating strokes, frozen completion, real face motion, manual fitting, PNG save, tab cleanup and pending-camera cancellation",
+      "rows": 41,
+      "faceBefore": {
+        "x": 723.5450576075502,
+        "y": 388.80064992548745,
+        "width": 206.52247910114346,
+        "headHeight": 247.66290414493272,
+        "angle": 0.00034989135258698973
+      },
+      "faceAfter": {
+        "x": 626.4416545051538,
+        "y": 388.72961116424005,
+        "width": 206.7074356275795,
+        "headHeight": 247.37080546356873,
+        "angle": 0.002860360196126067
+      }
+    },
+    {
+      "test": "missing hand model retains face and camera, recovers in place"
+    },
+    {
+      "test": "worker crash retry keeps camera live"
+    },
+    {
+      "test": "mobile controls fit viewport, denied camera is recoverable, custom yarn/wood work, manual knit-finish-resume and tutorial",
+      "tray": {
+        "x": 203,
+        "y": 144,
+        "width": 177,
+        "height": 260
+      },
+      "fit": {
+        "x": 10,
+        "y": 580,
+        "width": 177,
+        "height": 389.390625
+      }
+    }
+  ]
+}

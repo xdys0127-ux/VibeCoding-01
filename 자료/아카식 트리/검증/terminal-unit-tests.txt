@@ -1,0 +1,26 @@
+
+> vibe-coding-class-test@0.0.0 test:akashic
+> node --experimental-strip-types --test tests/akashic.test.mjs
+
+✔ code snow stays in unique grid cells and every column advances on the same clock (2.024917ms)
+✔ a snow character remains in place while fading, then disappears after its trail passes (0.097625ms)
+✔ triangles work on portrait, desktop and short landscape, either direction and any starting corner (1.988083ms)
+✔ natural imperfect contours and a small closing gap are accepted (0.1315ms)
+✔ circles, squares, open strokes, tiny movements and scribbles are not triangles (0.262833ms)
+✔ a continuous fingertip trace completes once; loss and teleport cannot bridge a contour (0.341125ms)
+✔ camera ignores the central approach and starts only at the actual fingertip near a corner (0.23125ms)
+✔ camera connects three corners in either direction, from any corner, without an exact closing stroke (2.881459ms)
+✔ camera tolerates a brief lost hand, but long absence and teleports cannot join unrelated hands (0.225709ms)
+✔ comfortable camera coordinates reach the entire canvas without moving the wrist off-screen (0.140042ms)
+✔ index pose tolerates a neighbouring finger, rejects open palms/fists, and mirrors the actual tip (0.201542ms)
+✔ growth travels from roots to crown and completes every level (0.091167ms)
+✔ assembly finishes foliage, ribbon, ornaments and star in order before gifts appear separately (0.556167ms)
+✔ gift pop overshoots, lifts and settles; reduced motion fades without bouncing (0.090959ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.064708

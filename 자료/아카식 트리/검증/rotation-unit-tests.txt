@@ -1,0 +1,24 @@
+
+> vibe-coding-class-test@0.0.0 test:akashic
+> node --experimental-strip-types --test tests/akashic.test.mjs
+
+✔ triangles work on portrait, desktop and short landscape, either direction and any starting corner (21.987917ms)
+✔ natural imperfect contours and a small closing gap are accepted (1.512834ms)
+✔ circles, squares, open strokes, tiny movements and scribbles are not triangles (11.434583ms)
+✔ a continuous fingertip trace completes once; loss and teleport cannot bridge a contour (4.113417ms)
+✔ camera ignores the central approach and starts only at the actual fingertip near a corner (2.179667ms)
+✔ camera connects three corners in either direction, from any corner, without an exact closing stroke (13.136333ms)
+✔ camera tolerates a brief lost hand, but long absence and teleports cannot join unrelated hands (1.490709ms)
+✔ comfortable camera coordinates reach the entire canvas without moving the wrist off-screen (1.022958ms)
+✔ index pose tolerates a neighbouring finger, rejects open palms/fists, and mirrors the actual tip (1.592417ms)
+✔ growth travels from roots to crown and completes every level (1.179834ms)
+✔ assembly finishes foliage, ribbon, ornaments and star in order before gifts appear separately (1.624584ms)
+✔ gift pop overshoots, lifts and settles; reduced motion fades without bouncing (0.241542ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 262.507958

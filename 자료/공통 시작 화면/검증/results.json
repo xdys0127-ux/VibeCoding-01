@@ -1,0 +1,614 @@
+[
+  {
+    "id": "snow",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 569,
+        "y": 482.546875,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 569,
+        "y": 538.546875,
+        "width": 302,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "water-touch",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 569,
+        "y": 482.546875,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 569,
+        "y": 538.546875,
+        "width": 302,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "scarf",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 569,
+        "y": 482.546875,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 시작",
+        "x": 569,
+        "y": 538.546875,
+        "width": 302,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "clover",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 569,
+        "y": 469.203125,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 569,
+        "y": 525.203125,
+        "width": 302,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "rubber-face",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 569,
+        "y": 493.34375,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 체험",
+        "x": 569,
+        "y": 549.34375,
+        "width": 302,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "minecraft",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 571,
+        "y": 530.03125,
+        "width": 298,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 연습",
+        "x": 571,
+        "y": 587.03125,
+        "width": 298,
+        "height": 46.890625,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "tarot-room",
+    "width": 1440,
+    "height": 1000,
+    "buttons": [
+      {
+        "text": "공간을 준비하고 있어요…",
+        "x": 569,
+        "y": 549.296875,
+        "width": 302,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 401.140625,
+        "width": 300,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 45,
+        "y": 457.140625,
+        "width": 300,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "water-touch",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 401.140625,
+        "width": 300,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 45,
+        "y": 457.140625,
+        "width": 300,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "scarf",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 401.140625,
+        "width": 300,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 시작",
+        "x": 45,
+        "y": 457.140625,
+        "width": 300,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "clover",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 46,
+        "y": 399.796875,
+        "width": 298,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 46,
+        "y": 455.796875,
+        "width": 298,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "rubber-face",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 411.9375,
+        "width": 300,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 체험",
+        "x": 45,
+        "y": 467.9375,
+        "width": 300,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "minecraft",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 46,
+        "y": 416.734375,
+        "width": 298,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 연습",
+        "x": 46,
+        "y": 473.734375,
+        "width": 298,
+        "height": 46.890625,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "tarot-room",
+    "width": 390,
+    "height": 844,
+    "buttons": [
+      {
+        "text": "상담소 들어가기",
+        "x": 45,
+        "y": 469.890625,
+        "width": 300,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 263.140625,
+        "width": 230,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 45,
+        "y": 319.140625,
+        "width": 230,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "water-touch",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 263.140625,
+        "width": 230,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 45,
+        "y": 319.140625,
+        "width": 230,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "scarf",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 263.140625,
+        "width": 230,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 시작",
+        "x": 45,
+        "y": 319.140625,
+        "width": 230,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "clover",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 46,
+        "y": 272.59375,
+        "width": 228,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 46,
+        "y": 328.59375,
+        "width": 228,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "rubber-face",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 45,
+        "y": 273.9375,
+        "width": 230,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 체험",
+        "x": 45,
+        "y": 329.9375,
+        "width": 230,
+        "height": 45.5,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "minecraft",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 20,
+        "y": 278.734375,
+        "width": 280,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 연습",
+        "x": 20,
+        "y": 335.734375,
+        "width": 280,
+        "height": 46.890625,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "tarot-room",
+    "width": 320,
+    "height": 568,
+    "buttons": [
+      {
+        "text": "공간을 준비하고 있어요…",
+        "x": 45,
+        "y": 331.890625,
+        "width": 230,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 217,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 426,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "water-touch",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 217,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 426,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "scarf",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 217,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 시작",
+        "x": 426,
+        "y": 200.6875,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "clover",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 213,
+        "y": 192.1875,
+        "width": 205,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "마우스·터치로 시작",
+        "x": 426,
+        "y": 192.1875,
+        "width": 205,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "rubber-face",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 217,
+        "y": 211.484375,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 체험",
+        "x": 426,
+        "y": 211.484375,
+        "width": 201,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "minecraft",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "카메라로 시작",
+        "x": 273,
+        "y": 183.59375,
+        "width": 298,
+        "height": 48,
+        "reachable": true
+      },
+      {
+        "text": "카메라 없이 연습",
+        "x": 273,
+        "y": 237.59375,
+        "width": 298,
+        "height": 46.890625,
+        "reachable": true
+      }
+    ]
+  },
+  {
+    "id": "tarot-room",
+    "width": 844,
+    "height": 390,
+    "buttons": [
+      {
+        "text": "공간을 준비하고 있어요…",
+        "x": 217,
+        "y": 224.890625,
+        "width": 410,
+        "height": 48,
+        "reachable": true
+      }
+    ]
+  }
+]

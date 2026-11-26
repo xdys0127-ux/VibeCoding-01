@@ -1,0 +1,108 @@
+{
+  "origin": "https://localhost:5173",
+  "results": [
+    {
+      "test": "real MediaPipe HumanSeg, mouth landmarks and both hands",
+      "messages": [
+        {
+          "type": "progress",
+          "task": "body"
+        },
+        {
+          "type": "progress",
+          "task": "hands"
+        },
+        {
+          "type": "progress",
+          "task": "face"
+        },
+        {
+          "type": "ready",
+          "available": {
+            "hands": true,
+            "body": true,
+            "face": true
+          }
+        }
+      ],
+      "frames": [
+        {
+          "hands": 1,
+          "mouth": true,
+          "mask": {
+            "mean": 0.5077457145205643,
+            "width": 410,
+            "height": 512
+          },
+          "duration": 135.2999999821186
+        },
+        {
+          "hands": 1,
+          "mouth": false,
+          "mask": {
+            "mean": 0.0408902037377451,
+            "width": 512,
+            "height": 272
+          },
+          "duration": 70.19999998807907
+        },
+        {
+          "hands": 2,
+          "mouth": false,
+          "mask": {
+            "mean": 0.0408902037377451,
+            "width": 512,
+            "height": 272
+          },
+          "duration": 55.900000005960464
+        },
+        {
+          "hands": 2,
+          "mouth": false,
+          "mask": {
+            "mean": 0.0408902037377451,
+            "width": 512,
+            "height": 272
+          },
+          "duration": 37.900000005960464
+        }
+      ]
+    },
+    {
+      "test": "recognized index pokes cloud, real HumanSeg supports snow and floor accumulates snow",
+      "mass": 575,
+      "settled": 78,
+      "bodySnow": 42,
+      "collisions": 56168
+    },
+    {
+      "test": "snow leaves a stationary real human mask and becomes a level ground layer without losing mass",
+      "groundSnow": 575,
+      "bodySnow": 0,
+      "flakes": 0,
+      "mass": 575
+    },
+    {
+      "test": "open mouth creates fog only during snow, index wipes a continuous line, fog fades",
+      "before": 0.9792189002037048,
+      "after": 0.03938499838113785
+    },
+    {
+      "test": "horizontal fist strokes grow the same ball, spread palm starts a second, balls merge, at most three index pokes break the snowman",
+      "pokes": 3,
+      "mass": 2431
+    },
+    {
+      "test": "a missing segmentation model preserves camera, retry restores all tasks without requesting camera again"
+    },
+    {
+      "test": "mobile touch cloud, fog and dock layout",
+      "layout": {
+        "x": 45.03125,
+        "y": 770,
+        "width": 299.9375,
+        "height": 56
+      }
+    }
+  ]
+}

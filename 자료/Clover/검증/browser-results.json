@@ -1,0 +1,31 @@
+[
+  {
+    "test": "four-clover win, three-heart loss, timer freeze, responsive layout and tab navigation",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "test": "four-clover win, three-heart loss, timer freeze, responsive layout and tab navigation",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "test": "four-clover win, three-heart loss, timer freeze, responsive layout and tab navigation",
+    "width": 320,
+    "height": 568
+  },
+  {
+    "test": "four-clover win, three-heart loss, timer freeze, responsive layout and tab navigation",
+    "width": 844,
+    "height": 390
+  },
+  {
+    "test": "index aiming, single pinch, loss of tracking, pause/help timer, small preview, stream/worker cleanup and pending permission"
+  },
+  {
+    "test": "camera denied, keyboard fallback and paused navigation"
+  },
+  {
+    "test": "recognition failure preserves camera, same-stream retry and camera off"
+  }
+]

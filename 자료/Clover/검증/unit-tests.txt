@@ -1,0 +1,18 @@
+
+> vibe-coding-class-test@0.0.0 test:clover
+> node --experimental-strip-types --test tests/clover.test.mjs
+
+✔ every seeded field hides exactly four clovers and keeps their appearance unbiased (39.08625ms)
+✔ all lucky clovers remain visible and selectable at responsive sizes; removal never selects the same plant twice (72.342125ms)
+✔ win needs four distinct lucky picks; clock pauses and freezes after the final pick (0.30525ms)
+✔ only wrong plants consume hearts; three mistakes end the game and cannot go negative (0.370917ms)
+✔ index aims without picking, pinch locks the aim and fires once until released (1.258792ms)
+✔ closed hand on entry, tracking loss, invalid landmarks and stale input cannot pluck (0.329709ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.007458

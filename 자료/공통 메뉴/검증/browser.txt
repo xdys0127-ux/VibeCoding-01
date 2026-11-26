@@ -1,0 +1,90 @@
+[
+  {
+    "width": 1440,
+    "height": 1000,
+    "tabs": [
+      "fireworks",
+      "bubble-wrap",
+      "character-orb",
+      "tarot",
+      "typing-dog",
+      "claw-machine",
+      "tarot-room",
+      "snow",
+      "water-touch",
+      "scarf",
+      "akashic",
+      "clover"
+    ],
+    "closedByDefault": true,
+    "toggleAndOutsideAndEscape": true,
+    "keyboardAndHash": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tabs": [
+      "fireworks",
+      "bubble-wrap",
+      "character-orb",
+      "tarot",
+      "typing-dog",
+      "claw-machine",
+      "tarot-room",
+      "snow",
+      "water-touch",
+      "scarf",
+      "akashic",
+      "clover"
+    ],
+    "closedByDefault": true,
+    "toggleAndOutsideAndEscape": true,
+    "keyboardAndHash": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "tabs": [
+      "fireworks",
+      "bubble-wrap",
+      "character-orb",
+      "tarot",
+      "typing-dog",
+      "claw-machine",
+      "tarot-room",
+      "snow",
+      "water-touch",
+      "scarf",
+      "akashic",
+      "clover"
+    ],
+    "closedByDefault": true,
+    "toggleAndOutsideAndEscape": true,
+    "keyboardAndHash": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "tabs": [
+      "fireworks",
+      "bubble-wrap",
+      "character-orb",
+      "tarot",
+      "typing-dog",
+      "claw-machine",
+      "tarot-room",
+      "snow",
+      "water-touch",
+      "scarf",
+      "akashic",
+      "clover"
+    ],
+    "closedByDefault": true,
+    "toggleAndOutsideAndEscape": true,
+    "keyboardAndHash": true,
+    "errors": []
+  }
+]

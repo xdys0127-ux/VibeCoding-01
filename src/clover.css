@@ -1,0 +1,94 @@
+#app[data-example=clover] { --ui-text: #e9efda; --ui-muted: #a9b899; --ui-accent: #d4dfa6; --ui-glass: #152b20ed; --ui-line: #b7c99738; --ui-hover: #c8dca314; --ui-selected: #b6cd9c20; --ui-modal: #14291ff5; --ui-shadow: none; overflow: hidden; }
+.clover-page { position: relative; height: 100%; overflow: hidden; background: #10291e; color: #e8edda; font-family: 'Noto Sans KR',sans-serif; }
+.clover-page [hidden] { display: none !important; }
+.clover-page::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 0, #55734930, transparent 65%); }
+.clover-heading { position: absolute; top: 24px; left: 28px; display: flex; align-items: center; gap: 13px; }
+.clover-heading > svg { width: 36px; height: 36px; color: #b4ca89; }
+.clover-heading span { font: 9px ui-monospace,monospace; letter-spacing: 3px; color: #a2b28d; }
+.clover-heading h1 { margin: 4px 0 0; font: 500 17px 'Noto Sans KR',sans-serif; letter-spacing: -.4px; line-height: 1.5; }
+.clover-hud { position: absolute; top: 24px; right: 96px; display: flex; align-items: center; gap: 24px; height: 45px; }
+.clover-hearts { display: flex; gap: 5px; color: #dfab98; }
+.clover-hearts svg { width: 19px; height: 19px; }
+.clover-hearts .is-empty { color: #b2bba326; }
+.clover-collection { display: flex; align-items: center; gap: 12px; padding-inline: 24px; border-inline: 1px solid #afc78e29; }
+.clover-collected { display: flex; gap: 5px; }
+.clover-collected i { display: block; width: 20px; height: 20px; color: #91a88330; }
+.clover-collected i.is-found { color: #d4dfa0; }
+.clover-collected svg { width: 100%; height: 100%; }
+.clover-count { font: 12px ui-monospace,monospace; color: #dce4c7; white-space: nowrap; }
+.clover-clock { display: grid; gap: 3px; }
+.clover-clock > span { color: #9fb18d; font-size: 8px; letter-spacing: 1px; }
+.clover-time { font: 23px ui-monospace,monospace; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.clover-field { position: absolute; inset: 92px 24px 108px; overflow: hidden; border: 1px solid #a8c08729; border-radius: 12px; background: #173321; box-shadow: 0 20px 70px #03150940; }
+.clover-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.clover-canvas:focus { outline: none; }
+.clover-canvas:focus-visible { outline: 2px solid #d3deb1; outline-offset: -3px; }
+.clover-overlay { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; overflow: auto; padding: 20px; background: #0b211988; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.clover-card { width: min(100%, 410px); padding: 35px 28px 28px; text-align: center; border: 1px solid #b7ce983b; border-radius: 14px; background: #152f23ed; box-shadow: 0 18px 70px #06190c55; }
+.clover-card-mark { margin: 0 auto 22px; width: 48px; height: 48px; color: #cadb9a; }
+.clover-card-eyebrow { margin: 0 0 14px; color: #a2b58a; font: 8px/1.6 ui-monospace,monospace; letter-spacing: 2px; }
+.clover-card h2 { margin: 0 0 14px; color: #eef1dc; font: 500 25px/1.45 'Noto Sans KR',sans-serif; letter-spacing: -1px; word-break: keep-all; }
+.clover-card-description { margin: 0; font-size: 12px; line-height: 1.9; word-break: keep-all; color: #b7c5a6; }
+.clover-card-rules { display: flex; justify-content: center; gap: 22px; margin-top: 24px; color: #9caf91; font-size: 10px; }
+.clover-card-rules b { display: block; margin-top: 7px; color: #d9d8af; font-size: 12px; font-weight: 500; }
+.clover-card-actions { display: grid; gap: 8px; margin-top: 27px; }
+.clover-card-actions button { min-height: 43px; padding: 10px 15px; border: 1px solid #d0dfaa; border-radius: 5px; color: #223b28; background: #d0dfaa; font: 500 12px 'Noto Sans KR',sans-serif; }
+.clover-card-actions button + button { background: transparent; border-color: #b4c6973d; color: #c5d3b3; }
+.clover-card-actions button:disabled { opacity: .6; cursor: wait; }
+.clover-card-note { margin: 18px 0 0; font-size: 10px; line-height: 1.8; color: #94a789; word-break: keep-all; }
+.clover-preview { position: absolute; left: 24px; bottom: 16px; width: 96px; height: 72px; border: 1px solid #b2c49138; border-radius: 4px; overflow: hidden; background: #081810; }
+.clover-video { display: block; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); filter: brightness(.65) saturate(.55); }
+.clover-camera-state { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-size: 7px; color: #d0dabf; text-shadow: 0 1px 4px #000; }
+.clover-feedback { position: absolute; left: 135px; right: 210px; bottom: 34px; margin: 0; color: #ccd7b8; text-align: center; font-size: 11px; line-height: 1.7; pointer-events: none; word-break: keep-all; }
+#app .clover-controls.experience-dock { position: absolute; z-index: 5; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); border-radius: 6px; padding: 4px; gap: 2px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#app .clover-controls.experience-dock button { width: 38px; height: 38px; padding: 10px; border-radius: 3px; }
+#app .clover-controls .tutorial-launch-label { display: none; }
+#app .clover-controls .tutorial-launch { background: transparent; }
+#app .clover-controls .tutorial-launch > span:first-child { border: 0; font: 15px ui-monospace,monospace; }
+#app .clover-controls button:disabled { opacity: .3; cursor: default; }
+.clover-page[data-phase=won] .clover-card-mark { color: #ecdfa0; filter: drop-shadow(0 0 18px #dcc47266); }
+@media(max-width:700px) {
+  .clover-heading { left: 18px; top: 17px; gap: 9px; }
+  .clover-heading > svg { width: 28px; height: 28px; }
+  .clover-heading h1 { font-size: 15px; }
+  .clover-heading span { font-size: 7px; letter-spacing: 2px; }
+  .clover-hud { top: 76px; left: 20px; right: 20px; height: 35px; justify-content: space-between; gap: 10px; }
+  .clover-collection { padding-inline: 12px; gap: 9px; }
+  .clover-collected { gap: 2px; }
+  .clover-collected i { width: 15px; height: 15px; }
+  .clover-hearts { gap: 2px; }
+  .clover-hearts svg { width: 16px; height: 16px; }
+  .clover-count { font-size: 10px; }
+  .clover-time { font-size: 19px; }
+  .clover-clock > span { font-size: 7px; }
+  .clover-field { inset: 126px 12px 118px; border-radius: 8px; }
+  .clover-overlay { padding: 12px; }
+  .clover-card { padding: 24px 16px 20px; }
+  .clover-card h2 { font-size: 22px; }
+  .clover-card-mark { width: 36px; height: 36px; margin-bottom: 15px; }
+  .clover-card-eyebrow { font-size: 7px; letter-spacing: 1.4px; }
+  .clover-preview { left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 80px; height: 60px; }
+  .clover-feedback { left: 16px; right: 16px; bottom: 80px; font-size: 10px; }
+  #app .clover-controls.experience-dock { right: max(12px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+  #app .clover-controls.experience-dock button { width: 34px; height: 34px; padding: 8px; }
+}
+@media(max-height:650px) {
+  .clover-card { padding: 18px 16px; }
+  .clover-card-mark { display: none; }
+  .clover-card-eyebrow { margin-bottom: 8px; }
+  .clover-card h2 { font-size: 21px; margin-bottom: 7px; }
+  .clover-card-actions { margin-top: 15px; }
+  .clover-card-rules { margin-top: 12px; }
+  .clover-card-note { margin-top: 12px; font-size: 9px; }
+}
+@media(max-height:450px) and (min-width:701px) {
+  .clover-heading { top: 12px; }
+  .clover-hud { top: 12px; }
+  .clover-field { top: 70px; bottom: 77px; }
+  .clover-preview { width: 72px; height: 54px; bottom: 10px; }
+  #app .clover-controls.experience-dock { bottom: 12px; }
+  .clover-feedback { bottom: 25px; }
+  .clover-card { width: min(100%, 520px); padding: 12px 20px; }
+  .clover-card-eyebrow, .clover-card-rules, .clover-card-note { display: none; }
+  .clover-card-actions { display: flex; justify-content: center; margin-top: 12px; }
+}
