@@ -80,7 +80,7 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
   <a class="examples-home-link" href="#home" aria-label="예제 홈으로" title="예제 홈으로" hidden>${homeIcon}</a>
   <main class="workshop-home" aria-labelledby="workshop-home-title" hidden>
-    <a class="workshop-guestbook-link" href="#guestbook"><span aria-hidden="true">✿</span> 방명록</a>
+    <a class="workshop-guestbook-link" href="#guestbook">${workshopIcon('guestbook')}<span>방명록</span></a>
     <div class="workshop-desktop">
       <div class="workshop-home-content">
         <h1 id="workshop-home-title" class="workshop-home-title" tabindex="-1">바이브코딩 워크숍</h1>

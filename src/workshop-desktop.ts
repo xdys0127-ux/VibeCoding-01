@@ -6,6 +6,10 @@ const sparkle = (x: number, y: number, c: string) =>
   box(x + 2, y, 1, 5, c) + box(x, y + 2, 5, 1, c)
 
 const pictures: Record<string, string> = {
+  guestbook: shape('5,2 20,2 20,19 18,22 3,22 3,5', ink) +
+    shape('5,3 19,3 19,17 17,19 4,19 4,5', '#78b5a0') + box(5, 4, 2, 14, '#448174') +
+    box(4, 20, 13, 1, '#fff0ca') + shape('13,18 16,18 16,23 14,21 13,22', '#cc716d') +
+    box(11, 6, 3, 7, '#fff2cf') + box(9, 8, 7, 3, '#fff2cf') + box(11, 8, 3, 3, '#ecae65'),
   'forest-planet': shape('7,2 16,2 21,7 21,16 16,21 7,21 2,16 2,7', ink) + shape('7,3 16,3 20,7 20,15 15,20 7,20 3,16 3,8', '#8ac5bc') + shape('6,4 15,4 14,8 10,8 9,13 6,13 4,9', '#7b9d62') + box(13,10,5,5,'#fff0cb') + box(13,8,2,3,'#fff0cb') + box(16,8,2,3,'#fff0cb') + box(14,12,1,1,ink) + box(17,12,1,1,ink),
   fireworks: shape('3,19 5,21 14,12 12,10', ink) + shape('4,19 6,19 13,12 12,11', '#eab279') +
     sparkle(2, 4, '#ffdc79') + sparkle(13, 2, '#f6aadb') + sparkle(15, 12, '#9de8eb') + box(9, 6, 2, 2, '#f5f1b5'),
