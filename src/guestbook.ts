@@ -7,10 +7,6 @@ export function createGuestbook(panel: HTMLElement) {
   panel.innerHTML = `
     <main class="guestbook">
       <section class="garden-scene" aria-label="방명록 꽃밭">
-        <header class="garden-heading">
-          <h1>꽃 방명록</h1>
-          <p>꽃을 눌러 이곳에 남긴 이야기를 읽어보세요.</p>
-        </header>
         <div class="garden-plants"></div>
         <svg class="garden-leaders" aria-hidden="true"></svg>
         <div class="garden-stories"></div>
@@ -20,18 +16,20 @@ export function createGuestbook(panel: HTMLElement) {
           <button type="button" data-next aria-label="다음 언덕">›</button>
         </nav>
       </section>
-      <div class="garden-paper">
-        <form class="garden-form">
+      <div class="garden-compose">
+        <button type="button" class="garden-write-tab" aria-expanded="false" aria-controls="garden-paper"><span aria-hidden="true">✿</span>방명록 쓰기</button>
+        <form class="garden-form" id="garden-paper" aria-label="방명록 쓰기" hidden>
           <label>이름<input name="name" placeholder="이름 또는 별명" maxlength="24" required autocomplete="nickname"></label>
-          <label>하고 싶은 말<textarea name="message" placeholder="꽃에 담아둘 한마디를 적어주세요" maxlength="200" rows="1" required></textarea></label>
+          <label>하고 싶은 말<textarea name="message" placeholder="꽃에 담아둘 한마디를 적어주세요" maxlength="200" rows="3" required></textarea></label>
           <button type="submit"><span aria-hidden="true">✿</span> 작성하기</button>
         </form>
-        <div class="garden-feedback"><span role="status" aria-live="polite"></span><button type="button" hidden>다시 불러오기</button></div>
       </div>
+      <div class="garden-feedback"><span role="status" aria-live="polite"></span><button type="button" hidden>다시 불러오기</button></div>
     </main>`
   const scene = panel.querySelector<HTMLElement>('.garden-scene')!
   const garden = createGarden(scene)
   const form = panel.querySelector('form')!
+  const tab = panel.querySelector<HTMLButtonElement>('.garden-write-tab')!
   const name = form.querySelector('input')!, message = form.querySelector('textarea')!
   const submit = form.querySelector('button')!
   const status = panel.querySelector<HTMLElement>('[role=status]')!
@@ -42,6 +40,21 @@ export function createGuestbook(panel: HTMLElement) {
   let page = 0, revision = 0
   let rows: Flower[] = [], hasMore = false, loading = false, saving = false, active = false
   let attempt: { id: string; name: string; message: string } | undefined
+
+  function showForm(open: boolean) {
+    const restoreFocus = !open && form.contains(document.activeElement)
+    form.hidden = !open
+    tab.setAttribute('aria-expanded', String(open))
+    if (open) {
+      garden.clear()
+      name.focus({ preventScroll: true })
+    } else if (restoreFocus && active) tab.focus({ preventScroll: true })
+  }
+  tab.addEventListener('click', () => showForm(form.hasAttribute('hidden')))
+  scene.addEventListener('pointerdown', () => { if (!form.hidden) showForm(false) })
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !form.hidden) showForm(false)
+  })
 
   function controls() {
     submit.disabled = !guestbookReady || saving || loading
@@ -105,6 +118,7 @@ export function createGuestbook(panel: HTMLElement) {
       attempt = undefined
       form.reset()
       if (active) {
+        showForm(false)
         hasMore = page > 0 || hasMore || rows.length >= meadowSize
         rows = [planted, ...(page === 0 ? rows.filter(row => row.id !== planted.id) : [])].slice(0, meadowSize)
         page = 0
@@ -126,7 +140,7 @@ export function createGuestbook(panel: HTMLElement) {
       ++revision
       loading = false
       garden.clear()
-      if (!active) return
+      if (!active) { showForm(false); return }
       controls()
       if (guestbookReady) void load(0, [null])
       else status.textContent = '방명록 연결을 준비하고 있어요.'

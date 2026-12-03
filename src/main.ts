@@ -110,7 +110,7 @@ app.innerHTML = `
   <div class="example-panels" hidden>
     <header class="workshop-window-titlebar" hidden><span class="workshop-window-icon"></span><span class="workshop-window-title"></span></header>
     <div class="workshop-window-body">
-      <section id="panel-guestbook" class="example-panel" aria-label="꽃 방명록" tabindex="-1" hidden></section>
+      <section id="panel-guestbook" class="example-panel" aria-label="방명록" tabindex="-1" hidden></section>
       ${examples.map(({ id, name }) => `<section id="panel-${id}" class="example-panel" aria-label="${name}" tabindex="-1" hidden></section>`).join('')}
     </div>
   </div>
@@ -141,7 +141,7 @@ const views = new Map<string, ExampleView>(examples.map(example => [example.id, 
   instance: null,
 }]))
 views.set('guestbook', {
-  example: { id: 'guestbook', name: '꽃 방명록', theme: '#e9f0c9', create: createGuestbook },
+  example: { id: 'guestbook', name: '방명록', theme: '#e9f0c9', create: createGuestbook },
   panel: document.getElementById('panel-guestbook')!,
   instance: null,
 })

@@ -20,8 +20,6 @@ export function createGarden(scene: HTMLElement) {
     })
     stems.replaceChildren()
     const nearestSky = [...opened].sort(([a], [b]) => a.offsetTop - b.offsetTop)
-    const heading = scene.querySelector('header')!.getBoundingClientRect()
-    const minTop = Math.max(8, heading.bottom - sceneBox.top + 8)
     for (const [button, card] of nearestSky) {
       const plant = button.getBoundingClientRect()
       const x = plant.left - sceneBox.left + plant.width / 2
@@ -33,7 +31,6 @@ export function createGarden(scene: HTMLElement) {
         for (const left of [preferred, 8, sceneBox.width - w - 8, ...occupied.flatMap(r => [r.left - w - 8, r.right + 8])]) {
           if (left < 4 || left + w > sceneBox.width - 4) continue
           let cost = Math.abs(left - preferred) + 1.4 * Math.abs(y - h - 12 - top)
-          cost += Math.max(0, minTop - top) * 120
           if (top < 68 && left + w > sceneBox.width - 72) cost += 50000
           for (const rect of [...occupied, ...flowerHeads]) {
             const overlapW = Math.max(0, Math.min(left + w + 5, rect.right) - Math.max(left - 5, rect.left))
@@ -58,7 +55,6 @@ export function createGarden(scene: HTMLElement) {
   function close(button: HTMLButtonElement) {
     opened.get(button)?.remove()
     opened.delete(button)
-    scene.classList.toggle('is-reading', opened.size > 0)
     button.setAttribute('aria-expanded', 'false')
     button.removeAttribute('aria-controls')
   }
@@ -78,7 +74,6 @@ export function createGarden(scene: HTMLElement) {
     card.append(name, message)
     stories.append(card)
     opened.set(button, card)
-    scene.classList.add('is-reading')
     button.setAttribute('aria-expanded', 'true')
     button.setAttribute('aria-controls', card.id)
     positionStories()
@@ -97,7 +92,6 @@ export function createGarden(scene: HTMLElement) {
       plants.replaceChildren()
       // Allocate nearest free patch first to older flowers, with stable jitter from the database.
       const patches = [0, 1, 2, 3, 4, 5]
-      let fresh: HTMLButtonElement | undefined
       for (const row of [...rows].reverse()) {
         const distance = (p: number) => (row.x - (p % 3 + .5) / 3) ** 2 + (row.y - (Math.floor(p / 3) + .5) / 2) ** 2
         patches.sort((a, b) => distance(a) - distance(b))
@@ -132,12 +126,8 @@ export function createGarden(scene: HTMLElement) {
           else open(button, row)
         })
         plants.append(button)
-        if (row.id === freshlyPlanted) {
-          button.classList.add('is-planted')
-          fresh = button
-        }
+        if (row.id === freshlyPlanted) button.classList.add('is-planted')
       }
-      if (fresh) open(fresh, rows.find(row => row.id === freshlyPlanted)!)
     },
   }
 }
