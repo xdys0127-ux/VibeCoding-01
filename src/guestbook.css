@@ -13,7 +13,7 @@
   inset: 0;
   isolation: isolate;
   overflow: hidden;
-  background: #96c8c0 url('/guestbook/meadow.webp') center / cover no-repeat;
+  background: #96c8c0 url('/guestbook/meadow-grass.webp') center / cover no-repeat;
 }
 #app[data-example=guestbook] .examples-home-link {
   top: max(18px, env(safe-area-inset-top));
