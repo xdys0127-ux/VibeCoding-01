@@ -159,22 +159,39 @@
 }
 .fortune-page-copy h2 { margin: 0; font-size: clamp(1.48rem,3vw,2.7rem); letter-spacing: -.053em; }
 .fortune-page-copy p { margin: .85rem 0 0; font-size: clamp(1rem,1.65vw,1.22rem); line-height: 1.85; word-break: keep-all; overflow-wrap: break-word; }
-.fortune-turn-layer { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: .5rem; pointer-events: none; }
-.fortune-underneath { position: absolute; inset: 0; min-height: 0; }
-.fortune-leaf, .fortune-paper-back, .fortune-stationary, .fortune-paper-ink {
-  position: absolute; top: 0; bottom: 0; display: grid; background: var(--paper);
+.fortune-book-stage[data-turning=page] { display: grid; }
+.fortune-book-stage[data-turning=page] > .fortune-spread { grid-area: 1 / 1; visibility: hidden; }
+.fortune-turn-layer {
+  grid-area: 1 / 1; position: relative; z-index: 2; display: grid; min-width: 0;
+  perspective: 2400px; pointer-events: none;
 }
-.fortune-paper-back { transform-origin: 0 0; }
-.fortune-paper-ink { inset: 0; transform: scaleX(-1); }
-.fortune-paper-back::after, .fortune-leaf::after {
-  content: ''; position: absolute; inset: 0; opacity: var(--fold-shade); pointer-events: none;
+.fortune-underneath { grid-area: 1 / 1; }
+.fortune-leaf, .fortune-stationary {
+  position: absolute; inset-block: 1px; width: calc(50% - 1px);
 }
-.fortune-paper-back::after {
-  background: linear-gradient(var(--fold-angle), transparent var(--fold-line), #67462d75 var(--fold-line),
-    #fff7dfbd calc(var(--fold-line) + 12px), transparent calc(var(--fold-line) + 52px));
+.fortune-leaf { z-index: 2; transform-style: preserve-3d; }
+.fortune-turn-layer [data-side=right] { left: 50%; transform-origin: left center; }
+.fortune-turn-layer [data-side=left] { right: 50%; transform-origin: right center; }
+.fortune-turn-layer [data-side=single] { left: 1px; width: calc(100% - 2px); transform-origin: left center; }
+.fortune-paper-face {
+  display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0;
+  background-color: var(--paper);
 }
-.fortune-leaf::after {
-  background: linear-gradient(var(--fold-angle), transparent calc(var(--fold-line) - 32px), #5c462e59 var(--fold-line));
+.fortune-front, .fortune-reverse {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.fortune-reverse { transform: rotateY(180deg); }
+.fortune-front, .fortune-reverse { box-shadow: 0 1px 2px #825e3566, 2px 3px 9px #44332547; }
+.fortune-front::after, .fortune-reverse::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--turn-shadow);
+  background: linear-gradient(90deg, #69482d, transparent 70%);
+}
+.fortune-leaf[data-side=left] .fortune-front::after,
+.fortune-leaf[data-side=right] .fortune-reverse::after { transform: scaleX(-1); }
+.fortune-cover-lining {
+  position: absolute; top: 0; inset-inline: 0; margin-inline: auto; z-index: 4; pointer-events: none;
+  border: 2px solid #36455b; border-radius: 5px 13px 13px 5px; transform-origin: left center;
+  background: linear-gradient(90deg, #bca783, #f1e4c8 9%, #fff8e8);
 }
 .fortune-book-stage[data-turning] { cursor: grabbing; }
 .fortune-book-nav { margin: 1.4rem 0 .8rem; }
@@ -190,10 +207,12 @@
   .fortune-spread { grid-template-columns: 1fr; min-height: 0; }
   .fortune-spread::after { display: none; }
   .fortune-illustration { height: clamp(195px, 44svh, 430px); border-radius: .45rem .65rem 0 0; }
-  .fortune-spread .fortune-frame, .fortune-leaf .fortune-frame { max-width: clamp(156px, 35.2svh, 344px); }
+  .fortune-spread .fortune-frame, .fortune-paper-face .fortune-frame { max-width: clamp(156px, 35.2svh, 344px); }
   .fortune-page-copy { align-content: start; min-height: clamp(16rem, calc(36rem - 70vw), 23rem); padding: 1rem 1.1rem; border-radius: 0 0 .6rem .4rem; }
   .fortune-page-copy p { line-height: 1.65; }
-  .fortune-leaf { align-content: start; }
+  .fortune-turn-layer, .fortune-book-stage[data-turning=cover] { perspective-origin: left center; }
+  .fortune-leaf .fortune-front, .fortune-stationary[data-side=single],
+  .fortune-spread { grid-template-rows: auto 1fr; }
 }
 
 .fortune-picker h2 { margin: 0 0 1.4rem; font-size: clamp(1.65rem, 3vw, 2.6rem); }

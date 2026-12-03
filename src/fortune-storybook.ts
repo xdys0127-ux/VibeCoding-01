@@ -171,7 +171,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (following) new Image().src = following.image
   }
 
-  function lift(direction: number, fromTop: boolean) {
+  function lift(direction: number) {
     const dest = page + direction
     if (turn || dest < 0 || dest > book.pages.length) return false
     const content = makePage(dest)
@@ -182,15 +182,28 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       spread.hidden = false
       const scaleX = width / spread.offsetWidth, scaleY = height / spread.offsetHeight
       spread.style.transformOrigin = 'center top'
+      const lining = document.createElement('div')
+      lining.className = 'fortune-cover-lining'
+      lining.setAttribute('aria-hidden', 'true')
+      lining.style.width = width + 'px'
+      lining.style.height = height + 'px'
+      stage.append(lining)
+      const portrait = singlePage.matches
       const paper: PaperTurn = {
         draw(p) {
           const eased = p * p * (3 - 2 * p)
           spread.style.transform = `scale(${scaleX + (1 - scaleX) * eased},${scaleY + (1 - scaleY) * eased})`
-          cover.style.transform = `translateX(${width * .5 * eased}px) rotateY(${-175 * p}deg)`
+          const angle = (portrait ? -90 : -180) * p
+          const pose = `translateX(${portrait ? 0 : width * .5 * eased}px) rotateY(${angle}deg)`
+          cover.style.transform = lining.style.transform = pose
+          cover.style.visibility = angle > -90 ? 'visible' : 'hidden'
+          lining.style.visibility = angle < -90 ? 'visible' : 'hidden'
         },
         finish(commit) {
           spread.style.removeProperty('transform')
           spread.style.removeProperty('transform-origin')
+          lining.remove()
+          cover.style.removeProperty('visibility')
           cover.style.removeProperty('transform')
           cover.hidden = commit
           spread.hidden = !commit
@@ -202,7 +215,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       paper.draw(0)
     } else {
       stage.dataset.turning = 'page'
-      const paper = foldPaper(stage, spread, content, direction, singlePage.matches, fromTop)
+      const paper = foldPaper(stage, spread, content, direction, singlePage.matches)
       turn = { paper, progress: 0 }
     }
     return true
@@ -220,6 +233,11 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (focused === next && next.disabled || focused === previous && previous.disabled)
       stage.focus({ preventScroll: true })
   }
+
+  singlePage.addEventListener('change', () => {
+    gesture = undefined
+    finish(false, 0)
+  })
 
   function settle(commit: boolean, direction: number) {
     if (!turn || turn.frame !== undefined) return
@@ -242,7 +260,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   }
 
   function turnPage(direction: number) {
-    if (lift(direction, false)) settle(true, direction)
+    if (lift(direction)) settle(true, direction)
   }
 
   cover.addEventListener('click', event => {
@@ -288,7 +306,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (!gesture.direction) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return
       const dir = dx < 0 ? 1 : -1
-      if (Math.abs(dy) > Math.abs(dx) || !lift(dir, gesture.y < stage.getBoundingClientRect().top + stage.clientHeight / 2)) {
+      if (Math.abs(dy) > Math.abs(dx) || !lift(dir)) {
         gesture = undefined
         return
       }
@@ -297,9 +315,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       stage.setPointerCapture(event.pointerId)
     }
     if (turn) {
-      const travel = gesture.span * (singlePage.matches && page >= 0 ? 2 : 1)
-      turn.progress = Math.min(1, Math.max(0, -gesture.direction * dx / travel))
-      if (!reducedMotion.matches) turn.paper.draw(turn.progress, dy)
+      turn.progress = Math.min(1, Math.max(0, -gesture.direction * dx / gesture.span))
+      if (!reducedMotion.matches) turn.paper.draw(turn.progress)
     }
   })
   stage.addEventListener('pointerup', event => {
