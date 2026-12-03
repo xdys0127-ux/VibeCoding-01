@@ -203,3 +203,33 @@
 @media (max-height: 355px) and (orientation: landscape) {
   .workshop-examples { --shortcut-rows: 4; }
 }
+
+@font-face {
+  font-family: Hippie;
+  src: url('/fonts/hippie/hippie.woff2') format('woff2');
+  font-display: swap;
+}
+.workshop-guestbook-link {
+  position: absolute;
+  z-index: 4;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 1px solid #345641;
+  border-radius: 30px;
+  color: #264633;
+  background: #fff8da;
+  box-shadow: 0 3px 0 #406749;
+  font: 21px Hippie, sans-serif;
+  text-decoration: none;
+}
+.workshop-guestbook-link span { color: #b95235; }
+.workshop-guestbook-link:hover { background: #fff2ac; }
+@media (max-width: 640px) {
+  .workshop-home-content { padding-top: 58px; }
+  .workshop-guestbook-link { top: 8px; right: 8px; }
+}

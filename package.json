@@ -34,7 +34,8 @@
     "test:voyage:browser": "node scripts/qa-voyage.mjs",
     "test:pixel-studio": "node --experimental-strip-types --test tests/pixel-studio.test.mjs",
     "test:pixel-studio:browser": "node scripts/qa-pixel-studio.mjs",
-    "test:forest-planet": "node --experimental-strip-types --test tests/forest-planet.test.mjs"
+    "test:forest-planet": "node --experimental-strip-types --test tests/forest-planet.test.mjs",
+    "test:guestbook:browser": "npm run build:pages && node tests/guestbook-browser.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

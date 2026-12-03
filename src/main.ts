@@ -42,6 +42,7 @@ import { createPixelStudioExample } from './pixel-studio'
 import { createForestPlanet } from './forest-planet'
 import { workshopIcon } from './workshop-desktop'
 import { mountWorkshopShortcuts } from './workshop-shortcuts'
+import { createGuestbook } from './guestbook'
 
 type Example = {
   id: string
@@ -79,6 +80,7 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
   <a class="examples-home-link" href="#home" aria-label="예제 홈으로" title="예제 홈으로" hidden>${homeIcon}</a>
   <main class="workshop-home" aria-labelledby="workshop-home-title" hidden>
+    <a class="workshop-guestbook-link" href="#guestbook"><span aria-hidden="true">✿</span> 방명록</a>
     <div class="workshop-desktop">
       <div class="workshop-home-content">
         <h1 id="workshop-home-title" class="workshop-home-title" tabindex="-1">바이브코딩 워크숍</h1>
@@ -108,6 +110,7 @@ app.innerHTML = `
   <div class="example-panels" hidden>
     <header class="workshop-window-titlebar" hidden><span class="workshop-window-icon"></span><span class="workshop-window-title"></span></header>
     <div class="workshop-window-body">
+      <section id="panel-guestbook" class="example-panel" aria-label="꽃 방명록" tabindex="-1" hidden></section>
       ${examples.map(({ id, name }) => `<section id="panel-${id}" class="example-panel" aria-label="${name}" tabindex="-1" hidden></section>`).join('')}
     </div>
   </div>
@@ -137,6 +140,11 @@ const views = new Map<string, ExampleView>(examples.map(example => [example.id, 
   panel: document.getElementById(`panel-${example.id}`)!,
   instance: null,
 }]))
+views.set('guestbook', {
+  example: { id: 'guestbook', name: '꽃 방명록', theme: '#e9f0c9', create: createGuestbook },
+  panel: document.getElementById('panel-guestbook')!,
+  instance: null,
+})
 let activeView: ExampleView | undefined
 
 const formatClock = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -204,7 +212,7 @@ function showRoute(moveFocus: boolean) {
   activeView = next
   home.hidden = !!next
   homeLink.hidden = panels.hidden = !next
-  const framed = !!next && next.example.id !== 'pixel-studio'
+  const framed = !!next && !['pixel-studio', 'guestbook'].includes(next.example.id)
   app.toggleAttribute('data-workshop-window', framed)
   windowTitlebar.hidden = !framed
   closePrograms()
@@ -231,7 +239,7 @@ function showRoute(moveFocus: boolean) {
   panel.hidden = false
   next.instance ??= example.create(panel)
   next.instance.setActive(true)
-  experienceUI.select(example.id, panel)
+  if (example.id !== 'guestbook') experienceUI.select(example.id, panel)
   if (moveFocus && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true })
 }
 
