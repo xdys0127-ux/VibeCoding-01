@@ -8,56 +8,105 @@ const url = deployedUrl ?? `http://127.0.0.1:${server.httpServer.address().port}
 let browser
 try {
   browser = await chromium.launch({ channel: process.env.WORKSHOP_QA_BROWSER || 'chrome' })
-  for (const [width, height, mobile] of [[1440, 900, false], [390, 844, true], [320, 568, true], [844, 390, true]]) {
-    const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile })
+  const visitors = [
+    { width: 1440, height: 900, birthday: '1991-08-11', sign: 'leo', label: '사자자리' },
+    { width: 390, height: 844, birthday: '1996-02-29', sign: 'pisces', label: '물고기자리', mobile: true },
+    { width: 320, height: 568, birthday: '1993-11-05', sign: 'scorpio', label: '전갈자리', mobile: true },
+    { width: 844, height: 390, birthday: '1992-01-06', sign: 'capricorn', label: '염소자리', mobile: true, reduced: true },
+  ]
+  for (const { width, height, birthday, sign, label, mobile = false, reduced = false } of visitors) {
+    const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: reduced ? 'reduce' : 'no-preference' })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(url)
-    const icon = page.getByRole('link', { name: '운세 동화책', exact: true })
-    const bounds = await icon.boundingBox()
-    assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width)
-    if (mobile) await icon.tap()
-    else await icon.dblclick()
+    const shortcut = page.getByRole('link', { name: '운세 동화책', exact: true })
+    await shortcut.waitFor()
+    if (mobile) await shortcut.tap()
+    else await shortcut.dblclick()
     const panel = page.locator('#panel-fortune-storybook')
-    await panel.waitFor()
-    assert.equal(new URL(page.url()).hash, '#fortune-storybook')
-    await panel.locator('.art img').evaluate(img => img.decode())
-
-    await panel.getByRole('button', { name: '겨울 동화 읽기' }).click()
-    const pages = []
+    const form = panel.locator('form')
+    const cover = panel.getByRole('button', { name: '동화책 펼치기' })
+    const stage = panel.locator('.fortune-book-stage')
+    const next = panel.getByRole('button', { name: '다음 장' })
+    const previous = panel.getByRole('button', { name: '이전 장' })
+    const progress = panel.locator('#fortune-progress')
+    await form.waitFor()
+    assert.equal(await cover.isVisible(), false)
+    const reading = /freehoroscopeapi\.com\/api\/v1\/get-horoscope\/daily/
+    let releaseResponse
+    const allowResponse = new Promise(resolve => { releaseResponse = resolve })
+    await page.route(reading, async route => {
+      const response = await route.fetch()
+      await allowResponse
+      await route.fulfill({ response })
+    })
+    await form.getByLabel('생년월일').fill(birthday)
+    await form.getByLabel('태어난 시간').fill('08:42')
+    await form.getByLabel('성별').selectOption({ label: '여성' })
+    const result = page.waitForResponse(response => reading.test(response.url()))
+    await form.getByRole('button', { name: '내 동화책 만들기' }).click()
+    await form.getByRole('progressbar').waitFor()
+    assert.match(await form.getByRole('status').textContent(), new RegExp(label))
+    releaseResponse()
+    const response = await result
+    assert.equal(response.status(), 200)
+    assert.deepEqual([...new URL(response.url()).searchParams.entries()], [['sign', sign]])
+    assert.equal((await response.json()).data.sign.toLowerCase(), sign)
+    await cover.waitFor()
+    assert.equal(await form.isVisible(), false)
+    assert.match(await panel.locator('#fortune-reading-date').textContent(), new RegExp(label))
+    await cover.click()
+    await next.waitFor()
+    assert.equal(await progress.textContent(), '1 / 10장')
+    if (!reduced) {
+      const bounds = await panel.locator('.fortune-spread').boundingBox()
+      await panel.locator('.fortune-spread').scrollIntoViewIfNeeded()
+      const box = await panel.locator('.fortune-spread').boundingBox()
+      const x = box.x + bounds.width * .78
+      const y = Math.max(5, box.y + Math.min(80, box.height / 2))
+      if (mobile) {
+        const cdp = await page.context().newCDPSession(page)
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 76, y }] })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      } else {
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x - 76, y, { steps: 5 })
+        await page.mouse.up()
+      }
+      await panel.locator('.fortune-leaf').waitFor()
+      await panel.locator('.fortune-leaf').waitFor({ state: 'detached' })
+      assert.equal(await stage.getAttribute('data-turning'), null)
+      assert.match(await panel.locator('.fortune-page-copy').textContent(), /풀빛 끈/)
+      await previous.click()
+      await page.waitForFunction(() => document.querySelector('#fortune-progress')?.textContent === '1 / 10장' &&
+        !document.querySelector('.fortune-book-stage[data-turning]'))
+    }
+    const images = []
     for (let number = 1; number <= 10; number++) {
-      assert.equal(await panel.locator('#fortune-progress').textContent(), `${number} / 10쪽`)
-      pages.push(await panel.locator('#fortune-chapter-image').evaluate(async img => {
+      assert.equal(await progress.textContent(), `${number} / 10장`)
+      images.push(await panel.locator('.fortune-spread > img').evaluate(async img => {
         await img.decode()
         return img.currentSrc
       }))
-      if (number < 10) await panel.getByRole('button', { name: '다음 쪽' }).click()
+      if (number < 10) {
+        await next.click()
+        await page.waitForFunction(expected => document.querySelector('#fortune-progress')?.textContent === expected &&
+          !document.querySelector('.fortune-book-stage[data-turning]'), `${number + 1} / 10장`)
+      }
     }
-    assert.equal(new Set(pages).size, 10)
-    assert.equal(await panel.getByRole('button', { name: '다음 쪽' }).isDisabled(), true)
-
-    await panel.getByRole('button', { name: '표지로 돌아가기' }).click()
-    await panel.getByText('오늘의 운세로 이야기 열기', { exact: true }).click()
-    const leo = panel.locator('label').filter({ hasText: '사자자리' })
-    if (mobile) await leo.tap()
-    else await leo.click()
-    assert.ok(await panel.getByRole('radio', { name: '사자자리' }).isChecked())
-    const request = page.waitForResponse(response => response.url().includes('freehoroscopeapi.com/api/v1/get-horoscope/daily'))
-    await panel.getByRole('button', { name: '운세와 동화 열기', exact: true }).click()
-    assert.equal((await request).status(), 200)
-    await panel.getByText('오늘의 운세 보기', { exact: true }).click()
-    assert.ok(await panel.locator('#fortune-original').isVisible())
-    assert.equal(await panel.locator('#fortune-progress').textContent(), '1 / 10쪽')
-
+    assert.equal(new Set(images).size, 10)
+    assert.ok(await next.isDisabled())
+    await panel.getByText('오늘의 운세 원문', { exact: true }).click()
+    assert.ok(await panel.locator('.fortune-original').isVisible())
+    await panel.getByRole('button', { name: '입력 수정' }).click()
+    assert.equal(await form.getByLabel('생년월일').inputValue(), birthday)
     await page.getByRole('link', { name: '예제 홈으로' }).click()
-    await icon.waitFor()
-    await page.getByRole('button', { name: '시작', exact: true }).click()
-    await page.getByRole('searchbox', { name: '예제 이름 검색' }).fill('운세 동화책')
-    await page.locator('.workshop-program-list').getByRole('link', { name: '운세 동화책', exact: true }).click()
-    await panel.waitFor()
+    await shortcut.waitFor()
     assert.deepEqual(errors, [])
     await page.close()
-    console.log(`${width} × ${height} 운세 동화책 통과`)
+    console.log(`${width} × ${height} ${label} · 공개 API, 표지, 그림책 10장 통과`)
   }
 } finally {
   await browser?.close()

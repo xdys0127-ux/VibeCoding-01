@@ -7,6 +7,23 @@ export const signs = [
 
 export type StorySign = typeof signs[number]
 
+// Conventional month/day boundaries for the site's Western sun-sign readings.
+const signStarts = [321, 420, 521, 621, 723, 823, 923, 1023, 1122, 1222, 120, 219]
+
+export function signFromBirthday(birthday: string): StorySign {
+  const [, month, day] = birthday.split('-').map(Number)
+  const date = month * 100 + day
+  let selected = 9
+  let latest = 0
+  signStarts.forEach((start, index) => {
+    if (start <= date && start > latest) {
+      selected = index
+      latest = start
+    }
+  })
+  return signs[selected]
+}
+
 export type FortuneReading = {
   date: string
   period: 'daily'
@@ -70,15 +87,17 @@ const picture = [
   '방에 돌아온 친구들이 따뜻한 차를 앞에 두고 쉰다.',
 ]
 
-export function buildBook(reading?: FortuneReading, sign?: StorySign) {
-  const ranked = reading
-    ? themes.map(theme => [theme, [...reading.horoscope.matchAll(theme.words)].length] as const).sort((a, b) => b[1] - a[1])
-    : []
-  const [theme, matches] = ranked[0] ?? []
+export function buildBook(reading: FortuneReading, sign: StorySign, birthTime: string) {
+  const ranked = themes.map(theme => [theme, [...reading.horoscope.matchAll(theme.words)].length] as const)
+    .sort((a, b) => b[1] - a[1])
+  const [theme, matches] = ranked[0]
   const chosen = matches ? theme : winterTheme
+  const time = Number(birthTime.split(':')[0])
+  const ribbon = !birthTime ? '' : time < 6 ? '새벽빛을 닮은 옅은 보랏빛'
+    : time < 12 ? '아침 햇살을 닮은 풀빛' : time < 18 ? '낮의 온기를 닮은 호박빛' : '저녁 하늘을 닮은 짙은 남빛'
   const chapters = [
     ['겨울 한옥의 첫 장', '감나무 끝에 눈이 앉은 저녁이었어요. 보랏빛 단발에 동그란 안경을 쓴 친구가 한옥 책방의 마지막 책장을 넘겼어요. 소울이는 마루에 앉아 차가 식는 소리를 듣고 있었어요.'],
-    ['눈 위에 놓인 편지', `마루 끝에 한지 봉투가 놓여 있었어요. ${sign ? `봉투에는 ${sign[1]}의 표시가 찍혀 있었어요. ` : ''}봉투를 열어 보니 ‘${chosen.label}’이라는 말이 적혀 있었어요. 보랏빛 친구가 창호를 열며 말했어요. “이 편지를 누가 두고 갔을까?”`],
+    ['눈 위에 놓인 편지', `마루 끝에 한지 봉투가 놓여 있었어요. 봉투에는 ${sign[1]}의 표시가 찍혀 있었어요. ${ribbon ? `${ribbon} 끈을 푸니` : '봉투를 열어 보니'} ‘${chosen.label}’이라고 적혀 있었어요. 보랏빛 친구가 창호를 열며 물었어요. “이 편지를 누가 두고 갔을까?”`],
     ['발자국을 따라', '눈 위에 동그란 발자국이 줄을 이루고 있었어요. 발자국 옆에는 어린 양의 털 한 올이 붙어 있었어요. 소울이는 장갑을 끼고 조심조심 문턱을 넘었어요.'],
     ['달 아래 어린 양', '소나무 사이에서 양 한 마리가 고개를 내밀었어요. 돌돌 말린 뿔에 눈가루가 살짝 앉아 있었어요. “편지를 두고 갔니?” 소울이가 부르자 양은 우물 옆으로 쏙 사라졌어요.'],
     ['감나무 아래에서', '두 사람은 감나무 아래에서 바람이 잦아들기를 기다렸어요. 그제야 옆집 쪽에서 여린 울음이 들렸어요. 보랏빛 친구가 발자국의 방향을 짚었어요. “저 처마 아래를 봐.”'],
@@ -89,9 +108,7 @@ export function buildBook(reading?: FortuneReading, sign?: StorySign) {
     ['차가 식기 전에', '방 안으로 돌아오자 차에서 아직 김이 났어요. 양은 마루에 몸을 동그랗게 말고 잠이 들었어요. 소울이는 새 봉투를 한 장 꺼내 빈 채로 창가에 두었어요. 내일 마음에 남을 말이 들어올 자리였어요.'],
   ]
   return {
-    title: '눈 내리는 밤, 한지등 하나',
     label: chosen.label,
-    method: matches ? '오늘의 운세에서 찾은 주제에 따라 소울이가 양을 돕는 장면이 달라져요.' : '오늘의 운세와 함께 읽는 겨울 이야기예요.',
     pages: chapters.map(([title, body], index) => ({
       title, body, image: `${import.meta.env.BASE_URL}fortune-storybook/page-${String(index + 1).padStart(2, '0')}.webp`,
       alt: picture[index],
