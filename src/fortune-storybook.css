@@ -195,3 +195,19 @@
   .fortune-page-copy p { line-height: 1.65; }
   .fortune-leaf { align-content: start; }
 }
+
+.fortune-picker h2 { margin: 0 0 1.4rem; font-size: clamp(1.65rem, 3vw, 2.6rem); }
+.fortune-preview { margin: 1rem 0; padding: 1rem; border-block: 1px solid var(--line); }
+.fortune-preview h3 { margin: 0; color: var(--blue); }
+.fortune-preview-theme { margin: .45rem 0 .8rem; }
+.fortune-picker summary, .fortune-verdict summary { cursor: pointer; color: var(--blue); }
+.fortune-preview blockquote { margin: .8rem 0 0; line-height: 1.6; white-space: pre-line; }
+.fortune-pick-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.fortune-import { font-size: .91rem; line-height: 1.65; }
+.fortune-import a { color: var(--blue); }
+.fortune-import label { margin: .75rem 0; }
+.fortune-import textarea { width: 100%; display: block; padding: .5rem; font: inherit; }
+.fortune-verdict .fortune-score { font-size: clamp(1.5rem, 3.5vw, 2.6rem); color: var(--blue); font-weight: 750; margin: .6rem 0 1rem; }
+.fortune-verdict details { margin-top: 1rem; font-size: .85rem; }
+.fortune-verdict details p { font-size: .88rem; }
+.fortune-evidence blockquote { margin: .6rem 0 0; font-size: .94rem; line-height: 1.55; }

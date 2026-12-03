@@ -1,3 +1,4 @@
+import { scoreMonthly } from './fortune-verdict'
 import { guests } from './fortune-guests'
 
 export const signs = [
@@ -39,6 +40,7 @@ const themes = [
     words: /\b(relationship\w*|listen\w*|communicat\w*|conversation\w*|compromis\w*|conflict\w*|friend\w*|family)\b/gi,
     label: '상대의 말을 끝까지 듣기',
     action: 'listen' as const,
+    advice: '가까운 사람의 말에 평소보다 한 번 더 귀를 기울여 보세요. 의견이 엇갈릴 때는 상대가 가장 바라는 게 무엇인지 먼저 물어보면 대화의 실마리가 생겨요.',
     attempt: '“길을 잃었구나! 내가 데려다줄게.” 손님이 입을 달싹였지만 소울이는 벌써 앞서 걷고 있었어요.',
     choice: '이번엔 먼저 묻고 장갑 낀 손을 가만히 내밀었어요. 잠시 뒤 조그만 목소리가 나왔어요.',
     crossing: '“불빛이 어디까지 닿아야 할까?” 소울이는 난간에 기대어 귀를 기울였어요. 이번만큼은 자기 짐작대로 등을 걸지 않기로 했어요.',
@@ -48,6 +50,7 @@ const themes = [
     words: /\b(rest|resting|recharg\w*|well-being|health\w*|patien\w*|breaks|balance|slow|overwhelm\w*|stress\w*|tired|relax\w*)\b/gi,
     label: '멈추고 숨을 고를 때 알아차리는 것',
     action: 'rest' as const,
+    advice: '이번 달에는 일정을 채우는 일만큼 비워 두는 시간도 중요해요. 유난히 바쁜 날에는 다음 약속 앞에 잠깐 숨을 고를 여유를 남겨 보세요.',
     attempt: '“눈이 더 오기 전에, 얼른!” 소울이가 달리자 무리해서 따라오던 손님이 우물가에서 멈춰 섰어요. 하얀 입김만 자꾸 피어올랐어요.',
     choice: '소울이는 장갑에 앉은 눈을 털고 그 자리에 앉았어요. 나란히 입김을 하나, 둘, 셋 내뿜고 나니 손님에게도 말할 숨이 생겼어요.',
     crossing: '다리 한복판에서 바람이 거세졌어요. 소울이는 등을 들고 난간 곁에 앉았어요. 친구들이 한숨 돌리는 동안 얇아진 불씨도 숨을 고를 참이었어요.',
@@ -57,6 +60,7 @@ const themes = [
     words: /\b(reflect\w*|nostalgi\w*|introspect\w*|look(?:ing)? back|look back|past year|memories|reminisc\w*)\b/gi,
     label: '지나온 길에서 다음 걸음의 단서 찾기',
     action: 'remember' as const,
+    advice: '지금 마음에 걸리는 일이 있다면 비슷한 고비를 넘겼던 때를 떠올려 보세요. 그때 도움이 된 작은 습관 하나가 이번 달의 선택에도 단서가 될 수 있어요.',
     attempt: '소울이는 우물 옆에 새 화살표를 그렸어요. 눈 한 줌이 떨어지자 금세 하얘졌어요. 어제 그린 것도 바로 거기 있었는데 말이에요.',
     choice: '“아까 우릴 만나러 올 때 무엇을 남겼니?” 손님이 장갑 위에 편지 속 그림을 다시 그리기 시작했어요.',
     crossing: '다리 위에서 눈보라가 휘몰아쳤어요. 어느 갈림길에 표식을 두기로 했더라? 소울이는 봉투에 들어 있던 단서를 떠올렸어요.',
@@ -66,6 +70,7 @@ const themes = [
     words: /\b(prioriti\w*|organiz\w*|organis\w*|tasks?|practical|plans?|planning|goals?|responsibilit\w*|one by one|step by step|busy|juggling|routines?)\b/gi,
     label: '가장 필요한 한 가지부터 해 보기',
     action: 'choose' as const,
+    advice: '여러 일이 한꺼번에 손을 잡아끄는 달이에요. 아침마다 꼭 마치고 싶은 일 하나를 먼저 고르면 뜻밖의 제안이 와도 내 속도를 지키기 쉬워요.',
     attempt: '소울이는 눈 위에 우물도, 감나무도, 돌다리도 그렸어요. 지도를 다 그리기도 전에 처음 그린 우물이 눈 속으로 쑥 들어가 버렸어요.',
     choice: '지도를 그리던 손을 폈어요. “딱 하나만 알려 줘. 제일 찾기 힘든 게 뭐야?” 기다리던 대답이 돌아왔어요.',
     crossing: '다리에 올라서니 우물도 지붕도 죄다 하얬어요. 소울이는 지도를 내려놓았어요. 눈이 다시 오기 전에 제일 필요한 한 곳부터 밝히기로 했지요.',
@@ -75,6 +80,7 @@ const themes = [
     words: /\b(creativ\w*|imagin\w*|ideas?|invent\w*|curios\w*|inspir\w*|experiment\w*|express\w*)\b/gi,
     label: '익숙한 물건에 새 쓰임 찾아주기',
     action: 'fold' as const,
+    advice: '익숙한 재료나 방법을 조금 다르게 써 보세요. 떠오른 생각을 작게라도 시험해 보면 오래 미뤄 둔 일에 의외의 입구가 열릴 수 있어요.',
     attempt: '소울이는 봉투를 활짝 펴서 깃발처럼 흔들었어요. “이게 길표시야!” 흰 종이가 흰 눈 속에서 감쪽같이 사라졌어요.',
     choice: '빈 봉투에 바람이 쏙 들어가자 작은 집처럼 불룩해졌어요. 소울이는 종이 모서리를 만지작거리며 손님의 말을 들었어요.',
     crossing: '바람이 종이 등을 푹 눌렀어요. 불씨가 종이에 닿을 듯했지요. 두 귀퉁이를 접어 둥근 등 안에 바람이 머물 자리를 만들어 주기로 했어요.',
@@ -84,6 +90,7 @@ const themes = [
     words: /\b(courag\w*|chang\w*|challeng\w*|opportunit\w*|confiden\w*|risk\w*|explor\w*|uncertain\w*|new|bold)\b/gi,
     label: '낯선 길에 작은 첫발 내딛기',
     action: 'cross' as const,
+    advice: '낯선 제안 앞에서는 끝까지 내다보려 애쓰기보다 지금 해볼 수 있는 한 걸음을 정해 보세요. 작게 시작하면 다음 결정을 내릴 단서가 생겨요.',
     attempt: '“저 다리는 깜깜하니까 내일 가자.” 소울이가 돌아섰어요. 눈이 더 쌓이면 내일은 첫 돌조차 찾기 어려울 텐데요.',
     choice: '“사실 나도 저 다리가 좀 무서워.” 소울이가 먼저 털어놓자 손님도 제 걱정을 살며시 꺼냈어요.',
     crossing: '첫 돌에 올라서니 다리 끝은 아직 어두웠어요. 소울이는 손님 곁에 등을 낮추었어요. 불빛을 한 뼘씩 옮기면 다음 돌이 나타날 거예요.',
@@ -93,6 +100,7 @@ const themes = [
 const together = {
   label: '서로의 손을 빌려 길 밝히기',
   action: 'share' as const,
+  advice: '혼자 정리하기 어려운 일은 도움을 주고받을 사람과 나눠 보세요. 서로 맡을 일을 하나씩 정하면 이번 달의 계획이 한결 가벼워질 수 있어요.',
   attempt: '소울이는 혼자 눈을 헤치며 길을 냈어요. 우물에 닿기도 전에 뒤쪽 길이 다시 하얗게 메워졌어요.',
   choice: '“우리 같이 생각해 볼까?” 소울이가 장갑 낀 손을 내밀자 손님도 한 걸음 다가왔어요.',
   crossing: '다리 위에서 불씨가 흔들렸어요. 한 사람은 바람을 막고 다른 친구는 손잡이를 잡아야 했어요.',
@@ -111,6 +119,10 @@ export function buildBook(reading: FortuneReading, sign: StorySign, birthTime: s
       total + [...sentence.matchAll(theme.words)].length * (i < 2 ? 3 : 1), 0),
   })).sort((a, b) => b.score - a.score)
   const chosen = ranked[0].score ? ranked[0].theme : together
+  const verdict = scoreMonthly(reading.horoscope)
+  const evidence = ranked[0].score ? sentences.reduce((best, line) =>
+    [...line.matchAll(ranked[0].theme.words)].length > [...best.matchAll(ranked[0].theme.words)].length ? line : best,
+    sentences[0]).trim() : sentences[0].trim()
   const month = Number(reading.date.slice(5, 7))
   const time = Number(birthTime.split(':')[0])
   const ribbon = !birthTime ? '' : time < 6 ? '새벽빛을 닮은 옅은 보랏빛'
@@ -136,6 +148,7 @@ export function buildBook(reading: FortuneReading, sign: StorySign, birthTime: s
   ]
   return {
     label: chosen.label, action: chosen.action, guest, sign: sign[0],
+    verdict: { ...verdict, evidence, advice: chosen.advice, heading: month + '월 ' + sign[1] + ' 총평' },
     puppet: base + 'guests/' + sign[0] + '.webp',
     cover: base + 'stages/' + coverPlate + '.webp',
     pages: chapters.map(([title, body], index) => ({
