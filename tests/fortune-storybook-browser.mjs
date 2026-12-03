@@ -5,6 +5,14 @@ import { preview } from 'vite'
 const deployedUrl = process.env.WORKSHOP_QA_URL
 const server = deployedUrl ? null : await preview({ mode: 'pages', preview: { host: '127.0.0.1', port: 0, open: false } })
 const url = deployedUrl ?? `http://127.0.0.1:${server.httpServer.address().port}${server.config.base}`
+async function checkPortrait(img) {
+  await img.decode()
+  return {
+    url: img.currentSrc,
+    ratio: img.naturalWidth / img.naturalHeight,
+    fit: getComputedStyle(img).objectFit,
+  }
+}
 let browser
 try {
   browser = await chromium.launch({ channel: process.env.WORKSHOP_QA_BROWSER || 'chrome' })
@@ -53,6 +61,9 @@ try {
     assert.deepEqual([...new URL(response.url()).searchParams.entries()], [['sign', sign]])
     assert.equal((await response.json()).data.sign.toLowerCase(), sign)
     await cover.waitFor()
+    const coverArt = await cover.locator('img').evaluate(checkPortrait)
+    assert.equal(coverArt.ratio, .8)
+    assert.equal(coverArt.fit, 'contain')
     assert.equal(await form.isVisible(), false)
     assert.match(await panel.locator('#fortune-reading-date').textContent(), new RegExp(label))
     await cover.click()
@@ -86,10 +97,10 @@ try {
     const images = []
     for (let number = 1; number <= 10; number++) {
       assert.equal(await progress.textContent(), `${number} / 10장`)
-      images.push(await panel.locator('.fortune-spread > img').evaluate(async img => {
-        await img.decode()
-        return img.currentSrc
-      }))
+      const art = await panel.locator('.fortune-spread > img').evaluate(checkPortrait)
+      assert.equal(art.ratio, .8)
+      assert.equal(art.fit, 'contain')
+      images.push(art.url)
       if (number < 10) {
         await next.click()
         await page.waitForFunction(expected => document.querySelector('#fortune-progress')?.textContent === expected &&

@@ -48,7 +48,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
             <span class="fortune-cover-brand">별빛 우체국</span>
             <span class="fortune-cover-title">눈 내리는 밤,<br>한지등 하나</span>
           </span>
-          <img src="${import.meta.env.BASE_URL}fortune-storybook/cover.webp" alt="" width="676" height="674" draggable="false">
+          <img src="${import.meta.env.BASE_URL}fortune-storybook/cover.webp?edition=paper-theatre" alt="" width="896" height="1120" draggable="false">
           <span class="fortune-cover-action">책 펼치기</span>
         </button>
         <div class="fortune-spread" hidden></div>

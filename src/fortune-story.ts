@@ -110,7 +110,7 @@ export function buildBook(reading: FortuneReading, sign: StorySign, birthTime: s
   return {
     label: chosen.label,
     pages: chapters.map(([title, body], index) => ({
-      title, body, image: `${import.meta.env.BASE_URL}fortune-storybook/page-${String(index + 1).padStart(2, '0')}.webp`,
+      title, body, image: `${import.meta.env.BASE_URL}fortune-storybook/page-${String(index + 1).padStart(2, '0')}.webp?edition=paper-theatre`,
       alt: picture[index],
     })),
   }
