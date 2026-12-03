@@ -43,6 +43,7 @@ import { createForestPlanet } from './forest-planet'
 import { workshopIcon } from './workshop-desktop'
 import { mountWorkshopShortcuts } from './workshop-shortcuts'
 import { createGuestbook } from './guestbook'
+import { createFortuneStorybookExample } from './fortune-storybook'
 
 type Example = {
   id: string
@@ -72,6 +73,7 @@ const examples: Example[] = [
   { id: 'voyage', name: '픽셀 항해', theme: '#173743', create: createVoyageExample },
   { id: 'pixel-studio', name: '픽셀 스튜디오', theme: '#f5eee5', create: createPixelStudioExample },
   { id: 'forest-planet', name: '동물의 숲', theme: '#aecfca', create: createForestPlanet },
+  { id: 'fortune-storybook', name: '운세 동화책', title: '별빛 우체국', theme: '#f5eddd', create: createFortuneStorybookExample },
 ]
 
 const icon = (path: string) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`
@@ -239,7 +241,7 @@ function showRoute(moveFocus: boolean) {
   panel.hidden = false
   next.instance ??= example.create(panel)
   next.instance.setActive(true)
-  if (example.id !== 'guestbook') experienceUI.select(example.id, panel)
+  if (!['guestbook', 'fortune-storybook'].includes(example.id)) experienceUI.select(example.id, panel)
   if (moveFocus && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true })
 }
 

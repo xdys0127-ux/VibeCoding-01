@@ -1,0 +1,71 @@
+#panel-fortune-storybook {
+  overflow-y: auto;
+  --ui-accent: #744375;
+}
+.fortune-storybook h1::before, .fortune-storybook h1::after { content: none; }
+.fortune-storybook {
+  color-scheme: light;
+  --ink: #33261f;
+  --muted: #60534d;
+  --paper: #fff8eb;
+  --line: #bdab93;
+  --blue: #304762;
+  font-family: "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color: var(--ink);
+  min-height: 100%;
+  background: linear-gradient(180deg,#e0e5ed,transparent 35rem), #f5eddd;
+}
+.fortune-storybook [hidden] { display: none !important; }
+.fortune-storybook button, .fortune-storybook input { font: inherit; }
+.fortune-storybook a { color: inherit; text-underline-offset: .25em; }
+.fortune-storybook :focus-visible { outline: 3px solid #744375; outline-offset: 4px; }
+.fortune-storybook .masthead, .fortune-storybook main, .fortune-storybook footer { width: min(1140px, 100% - 9vw); margin-inline: auto; }
+.fortune-storybook .masthead { display: flex; align-items: center; gap: .6rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); font-weight: 730; letter-spacing: .04em; color: var(--blue); }
+.fortune-storybook .masthead span { color: #9c5a40; font-size: 1.35rem; }
+.fortune-storybook .spread { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding: clamp(1.6rem,5vw,4.5rem) 0; }
+.fortune-storybook .art { border-radius: .3rem 1rem 1rem .3rem; overflow: hidden; background: #c7d4e8; box-shadow: -2px 2px 0 #a78a66,0 5px 0 #b59670,0 19px 38px #664f3a48; }
+.fortune-storybook .art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.fortune-storybook h1, .fortune-storybook h2, .fortune-storybook h3 { font-family: "Nanum Myeongjo","KoPub Batang","AppleMyungjo","Batang",Georgia,serif; margin: 0; word-break: keep-all; }
+.fortune-storybook h1 { color: inherit; filter: none; opacity: 1; text-shadow: none; font-size: clamp(2.6rem,5.2vw,5.1rem); line-height: 1.19; letter-spacing: -.06em; }
+.fortune-storybook .intro-copy { color: var(--muted); line-height: 1.78; max-width: 27rem; margin: 1.15rem 0 1.45rem; word-break: keep-all; }
+.fortune-storybook button { min-height: 2.8rem; padding: .58rem 1.1rem; border: 1px solid var(--line); border-radius: .45rem; background: #fdf5e6; }
+.fortune-storybook button:hover:enabled { filter: brightness(.96); }
+.fortune-storybook button.primary { background: var(--blue); color: #fff8eb; border-color: var(--blue); font-weight: 720; }
+.fortune-storybook details { margin: 1.15rem 0; line-height: 1.63; }
+.fortune-storybook .fortune-options { max-width: 29rem; border-top: 1px solid var(--line); padding-top: .85rem; margin-bottom: 0; }
+.fortune-storybook summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+.fortune-storybook #fortune-form { margin-top: .9rem; }
+.fortune-storybook fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.fortune-storybook legend { font-weight: 680; font-size: .95rem; margin-bottom: .5rem; }
+.fortune-storybook #fortune-signs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; }
+.fortune-storybook #fortune-signs label { position: relative; cursor: pointer; }
+.fortune-storybook #fortune-signs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fortune-storybook #fortune-signs label > span { display: grid; place-content: center; text-align: center; min-height: 3.55rem; padding: .25rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff8ebad; font-size: .875rem; line-height: 1.22; }
+.fortune-storybook #fortune-signs input:focus-visible + span { outline: 3px solid #744375; outline-offset: 2px; }
+.fortune-storybook #fortune-signs input:checked + span { background: #dce4f0; border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.fortune-storybook .symbol { font-size: 1.15rem; margin-bottom: .15rem; color: var(--blue); font-variant-emoji: text; }
+.fortune-storybook #fortune-form button { margin-top: .75rem; }
+.fortune-storybook #fortune-status { color: var(--muted); margin: .55rem 0 0; }
+.fortune-storybook #fortune-status:empty { display: none; }
+.fortune-storybook #fortune-reading { max-width: 980px; margin: 0 auto 4rem; scroll-margin-top: 1rem; }
+.fortune-storybook .reading-header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+.fortune-storybook #fortune-reading-date { color: var(--blue); margin: 0 0 .4rem; }
+.fortune-storybook h2 { font-size: clamp(1.5rem,3.5vw,2.7rem); letter-spacing: -.05em; }
+.fortune-storybook #fortune-details { padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff8eb80; }
+.fortune-storybook blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid #a77458; color: var(--muted); }
+.fortune-storybook #method { font-size: .9rem; color: var(--muted); }
+.fortune-storybook .sheet { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: var(--paper); border: 1px solid #bba689; border-radius: .35rem 1rem 1rem .35rem; overflow: hidden; box-shadow: 0 4px 0 #d3bb9c,0 14px 28px #56443830; }
+.fortune-storybook #fortune-chapter-image { display: block; align-self: stretch; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #d9dfe9; }
+.fortune-storybook .page-copy { align-content: center; padding: clamp(1.4rem,4vw,3.5rem); background: linear-gradient(90deg,#d6bd913b,transparent 1.5rem); }
+.fortune-storybook .page-ornament { color: #955741; }
+.fortune-storybook h3 { font-size: clamp(1.5rem,3.1vw,2.3rem); margin-top: .6rem; letter-spacing: -.055em; }
+.fortune-storybook #fortune-chapter-text { font-size: clamp(1.02rem,2vw,1.16rem); line-height: 1.85; margin: 1.15rem 0 0; word-break: keep-all; overflow-wrap: break-word; }
+.fortune-storybook nav { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 1.15rem; }
+.fortune-storybook footer { display: flex; flex-wrap: wrap; gap: .7rem 2rem; justify-content: space-between; padding: 1.25rem 0 1.7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+@media (max-width: 720px) {
+  .fortune-storybook .spread, .fortune-storybook .sheet { grid-template-columns: 1fr; }
+  .fortune-storybook .spread { gap: 1.55rem; }
+  .fortune-storybook .art img { max-height: 48vh; }
+  .fortune-storybook .page-copy { min-height: 14.1rem; }
+  .fortune-storybook #fortune-chapter-image { aspect-ratio: 5 / 4; }
+}

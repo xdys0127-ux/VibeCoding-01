@@ -184,7 +184,7 @@
   .workshop-home { padding: 2px; border-width: 3px; padding-top: max(2px, env(safe-area-inset-top)); }
   .workshop-desktop { background-position: center, 52% bottom; }
   .workshop-home-content { padding: 11px 7px 10px; }
-  .workshop-examples { grid-auto-columns: clamp(75px, 24vw, 78px); }
+  .workshop-examples { grid-auto-columns: clamp(58px, calc((100vw - 37px) / 4), 78px); }
   .workshop-taskbar { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
   .workshop-program-menu { bottom: calc(var(--desktop-taskbar) + max(2px, env(safe-area-inset-bottom))); }
   .workshop-program-list a { min-height: 42px; }

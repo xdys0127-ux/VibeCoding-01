@@ -15,14 +15,14 @@ const types = {
 }
 const ids = [
   'fireworks', 'bubble-wrap', 'character-orb', 'tarot', 'typing-dog', 'claw-machine', 'tarot-room', 'snow',
-  'water-touch', 'scarf', 'akashic', 'clover', 'rubber-face', 'minecraft', 'paper-punch', 'voyage', 'pixel-studio', 'forest-planet',
+  'water-touch', 'scarf', 'akashic', 'clover', 'rubber-face', 'minecraft', 'paper-punch', 'voyage', 'pixel-studio', 'forest-planet', 'fortune-storybook',
 ]
 const options = { headless: true, args: ['--enable-unsafe-swiftshader'] }
 const browser = await chromium.launch({ ...options, channel: 'chrome' }).catch(() => chromium.launch(options))
 await mkdir(output, { recursive: true })
 const results = []
 try {
-  for (const [width, height, columns, rows] of [[1440, 1000, 2, 9], [390, 844, 2, 9], [320, 568, 3, 6], [844, 390, 4, 5]]) {
+  for (const [width, height, columns, rows] of [[1440, 1000, 3, 9], [390, 844, 3, 9], [320, 568, 4, 6], [844, 390, 4, 5]]) {
     const hasTouch = width < 1000
     const context = await browser.newContext({ viewport: { width, height }, hasTouch, serviceWorkers: 'block' })
     await context.route(origin + '/**', async route => {
@@ -118,14 +118,15 @@ try {
     await page.keyboard.press('ArrowRight')
     assert.equal(await page.evaluate(() => document.activeElement.dataset.example), ids[rows])
     await page.keyboard.press('End')
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.example), 'forest-planet')
+    const last = ids.at(-1)
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.example), last)
     await page.keyboard.press('Enter')
-    await page.locator('#panel-forest-planet').waitFor()
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'panel-forest-planet')
+    await page.locator('#panel-' + last).waitFor()
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'panel-' + last)
     await page.goBack()
     await home.waitFor()
     await page.goForward()
-    await page.locator('#panel-forest-planet').waitFor()
+    await page.locator('#panel-' + last).waitFor()
     await select(homeLink)
     await home.waitFor()
     assert.equal(await page.evaluate(() => document.activeElement.id), 'workshop-home-title')

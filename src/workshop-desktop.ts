@@ -6,6 +6,12 @@ const sparkle = (x: number, y: number, c: string) =>
   box(x + 2, y, 1, 5, c) + box(x, y + 2, 5, 1, c)
 
 const pictures: Record<string, string> = {
+  'fortune-storybook': shape('1,5 9,5 12,7 15,5 23,5 23,20 15,20 12,22 9,20 1,20', ink) +
+    shape('2,6 9,6 12,8 15,6 22,6 22,18 15,18 12,20 9,18 2,18', '#e9c587') +
+    shape('3,7 9,7 11,9 11,18 9,17 3,17', '#fff1ce') +
+    shape('13,9 15,7 21,7 21,17 15,17 13,18', '#f4ddb0') +
+    box(4, 12, 5, 1, '#ad8767') + box(4, 14, 4, 1, '#ad8767') +
+    sparkle(15, 9, '#af665b') + box(19, 4, 2, 2, '#ffe9a3'),
   guestbook: shape('5,2 20,2 20,19 18,22 3,22 3,5', ink) +
     shape('5,3 19,3 19,17 17,19 4,19 4,5', '#78b5a0') + box(5, 4, 2, 14, '#448174') +
     box(4, 20, 13, 1, '#fff0ca') + shape('13,18 16,18 16,23 14,21 13,22', '#cc716d') +
