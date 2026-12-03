@@ -40,7 +40,7 @@ try {
     const progress = panel.locator('#fortune-progress')
     await form.waitFor()
     assert.equal(await cover.isVisible(), false)
-    const reading = /freehoroscopeapi\.com\/api\/v1\/get-horoscope\/daily/
+    const reading = /freehoroscopeapi\.com\/api\/v1\/get-horoscope\/monthly/
     let releaseResponse
     const allowResponse = new Promise(resolve => { releaseResponse = resolve })
     await page.route(reading, async route => {
@@ -59,7 +59,10 @@ try {
     const response = await result
     assert.equal(response.status(), 200)
     assert.deepEqual([...new URL(response.url()).searchParams.entries()], [['sign', sign]])
-    assert.equal((await response.json()).data.sign.toLowerCase(), sign)
+    const { data } = await response.json()
+    assert.equal(data.sign.toLowerCase(), sign)
+    assert.equal(data.period, 'monthly')
+    assert.match(data.date, /^\d{4}-\d{2}$/)
     await cover.waitFor()
     const coverArt = await cover.locator('img').evaluate(checkPortrait)
     assert.equal(coverArt.ratio, .8)
@@ -75,22 +78,43 @@ try {
       const box = await panel.locator('.fortune-spread').boundingBox()
       const x = box.x + bounds.width * .78
       const y = Math.max(5, box.y + Math.min(80, box.height / 2))
+      const drag = bounds.width * .37
       if (mobile) {
         const cdp = await page.context().newCDPSession(page)
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 76, y }] })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - drag, y }] })
+        assert.equal(await stage.getAttribute('data-turning'), 'page')
+        assert.equal(await progress.textContent(), '1 / 10장')
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
       } else {
         await page.mouse.move(x, y)
         await page.mouse.down()
-        await page.mouse.move(x - 76, y, { steps: 5 })
+        await page.mouse.move(x - 26, y, { steps: 3 })
+        const fold = panel.locator('.fortune-leaf')
+        const firstClip = await fold.evaluate(el => el.style.clipPath)
+        await page.mouse.move(x - 10, y)
+        assert.notEqual(await fold.evaluate(el => el.style.clipPath), firstClip)
+        await page.mouse.up()
+        await fold.waitFor({ state: 'detached' })
+        assert.equal(await progress.textContent(), '1 / 10장')
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x - drag, y, { steps: 5 })
+        assert.equal(await stage.getAttribute('data-turning'), 'page')
         await page.mouse.up()
       }
       await panel.locator('.fortune-leaf').waitFor()
       await panel.locator('.fortune-leaf').waitFor({ state: 'detached' })
       assert.equal(await stage.getAttribute('data-turning'), null)
       assert.match(await panel.locator('.fortune-page-copy').textContent(), /풀빛 끈/)
-      await previous.click()
+      if (mobile) await previous.click()
+      else {
+        await page.mouse.move(box.x + box.width * .2, y)
+        await page.mouse.down()
+        await page.mouse.move(box.x + box.width * .65, y + 15, { steps: 6 })
+        assert.equal(await progress.textContent(), '2 / 10장')
+        await page.mouse.up()
+      }
       await page.waitForFunction(() => document.querySelector('#fortune-progress')?.textContent === '1 / 10장' &&
         !document.querySelector('.fortune-book-stage[data-turning]'))
     }
@@ -109,10 +133,20 @@ try {
     }
     assert.equal(new Set(images).size, 10)
     assert.ok(await next.isDisabled())
-    await panel.getByText('오늘의 운세 원문', { exact: true }).click()
+    await panel.getByText('이번 달 운세 원문', { exact: true }).click()
     assert.ok(await panel.locator('.fortune-original').isVisible())
     await panel.getByRole('button', { name: '입력 수정' }).click()
     assert.equal(await form.getByLabel('생년월일').inputValue(), birthday)
+    if (reduced) {
+      await page.unroute(reading)
+      await page.route(reading, route => route.fulfill({ json: { data: {
+        ...data, sign: 'aries', date: '2000-01',
+      } } }))
+      await form.getByLabel('생년월일').fill('1995-03-30')
+      await form.getByRole('button', { name: '내 동화책 만들기' }).click()
+      await form.getByText(/이번 달 운세를 불러오지 못했어요/).waitFor()
+      assert.equal(await cover.isVisible(), false)
+    }
     await page.getByRole('link', { name: '예제 홈으로' }).click()
     await shortcut.waitFor()
     assert.deepEqual(errors, [])

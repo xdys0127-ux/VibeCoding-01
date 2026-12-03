@@ -1,8 +1,10 @@
 import './fortune-storybook.css'
+import { foldPaper } from './fortune-page-turn'
+import type { PaperTurn } from './fortune-page-turn'
 import { buildBook, signFromBirthday } from './fortune-story'
 import type { FortuneReading, StorySign } from './fortune-story'
 
-const endpoint = 'https://freehoroscopeapi.com/api/v1/get-horoscope/daily'
+const endpoint = 'https://freehoroscopeapi.com/api/v1/get-horoscope/monthly'
 const seoulDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' })
 type Book = ReturnType<typeof buildBook>
 
@@ -11,8 +13,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     <div class="fortune-intake">
       <section class="fortune-invitation">
         <p class="fortune-brand">별빛 우체국</p>
-        <h1>오늘의 운세,<br>나만의 그림책</h1>
-        <p class="fortune-intro">태어난 날의 별자리에 오늘의 이야기를 담아, 열 장의 겨울 그림책을 만들어요.</p>
+        <h1>이번 달 운세,<br>나만의 그림책</h1>
+        <p class="fortune-intro">내 별자리의 월간 운세를 따라 소울이와 어린 양의 이야기가 펼쳐져요.</p>
         <form id="fortune-form">
           <fieldset>
             <label>생년월일<input type="date" name="birthday" autocomplete="bday" required></label>
@@ -59,7 +61,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
         <button type="button" class="fortune-next">다음 장</button>
       </nav>
       <details class="fortune-details">
-        <summary>오늘의 운세 원문</summary>
+        <summary>이번 달 운세 원문</summary>
         <p class="fortune-theme"></p>
         <blockquote class="fortune-original" lang="en"></blockquote>
         <a href="https://freehoroscopeapi.com">Powered by FreeHoroscopeAPI</a>
@@ -89,8 +91,9 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   let request: AbortController | undefined
   let book: Book
   let page = -1
-  let turning = false
-  let gesture: { id: number; x: number; y: number } | undefined
+  let turn: { paper: PaperTurn; progress: number; frame?: number } | undefined
+  let gesture: { id: number; x: number; y: number; direction: number; span: number; started: number } | undefined
+  let draggedCover = false
 
   function makePage(index: number) {
     const { image, alt, title: heading, body } = book.pages[index]
@@ -113,9 +116,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     await image.decode().catch(() => {})
   }
 
-  function renderPage(index: number, content: ReturnType<typeof makePage>) {
+  function showNumber(index: number) {
     page = index
-    spread.replaceChildren(...content)
     get('#fortune-progress').textContent = `${index + 1} / ${book.pages.length}장`
     previous.disabled = index === 0
     next.disabled = index === book.pages.length - 1
@@ -123,86 +125,87 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (following) new Image().src = following.image
   }
 
-  function animateLeaf(element: HTMLElement, direction: number, isCover = false) {
-    if (reducedMotion.matches) return Promise.resolve()
-    const start = isCover && !singlePage.matches ? 'translateX(-50%)' : ''
-    return element.animate([
-      { transform: `${start} rotateY(0deg)` },
-      { transform: `translateX(0) rotateY(${-180 * direction}deg)` },
-    ], { duration: isCover ? 620 : 510, easing: 'cubic-bezier(.42, .06, .24, 1)', fill: 'forwards' }).finished.catch(() => {})
-  }
-
-  async function openCover() {
-    if (turning || page !== -1) return
-    turning = true
-    stage.dataset.turning = 'cover'
-    const first = makePage(0)
-    await prepareImage(first[0])
-    renderPage(0, first)
-    spread.hidden = false
-    const animation = animateLeaf(cover, 1, true)
-    await animation
-    cover.hidden = true
-    cover.getAnimations().forEach(effect => effect.cancel())
-    navigation.hidden = false
-    stage.focus({ preventScroll: true })
-    delete stage.dataset.turning
-    turning = false
-  }
-
-  async function turnPage(direction: number) {
+  function lift(direction: number, fromTop: boolean) {
+    const dest = page + direction
+    if (turn || dest < 0 || dest >= book.pages.length) return false
+    const content = makePage(dest)
     if (page < 0) {
-      if (direction > 0) await openCover()
-      return
-    }
-    const destination = page + direction
-    if (turning || destination < 0 || destination >= book.pages.length) return
-    turning = true
-    const content = makePage(destination)
-    await prepareImage(content[0])
-    if (!reducedMotion.matches) {
-      const flip = document.createElement('div')
-      flip.className = `fortune-leaf ${direction < 0 ? 'fortune-leaf-backward' : ''}`
-      flip.setAttribute('aria-hidden', 'true')
-      const oldPage = Array.from(spread.children)
-      const clone = (node: Element) => node.cloneNode(true)
-      const front = document.createElement('div')
-      front.className = 'fortune-leaf-front'
-      const back = document.createElement('div')
-      back.className = 'fortune-leaf-back'
-      const mobile = singlePage.matches
-      if (mobile) {
-        front.append(...oldPage.map(clone))
-        back.append(...content.map(clone))
-      } else {
-        const turnSide = direction > 0 ? 1 : 0
-        front.append(clone(oldPage[turnSide]))
-        back.append(clone(content[1 - turnSide]))
+      const width = cover.offsetWidth, height = cover.offsetHeight
+      stage.dataset.turning = 'cover'
+      spread.replaceChildren(...content)
+      spread.hidden = false
+      const scaleX = width / spread.offsetWidth, scaleY = height / spread.offsetHeight
+      spread.style.transformOrigin = 'center top'
+      const paper: PaperTurn = {
+        draw(p) {
+          const eased = p * p * (3 - 2 * p)
+          spread.style.transform = `scale(${scaleX + (1 - scaleX) * eased},${scaleY + (1 - scaleY) * eased})`
+          cover.style.transform = `translateX(${width * .5 * eased}px) rotateY(${-175 * p}deg)`
+        },
+        finish(commit) {
+          spread.style.removeProperty('transform')
+          spread.style.removeProperty('transform-origin')
+          cover.style.removeProperty('transform')
+          cover.hidden = commit
+          spread.hidden = !commit
+          navigation.hidden = !commit
+          if (commit) stage.focus({ preventScroll: true })
+        },
       }
-      flip.append(front, back)
-      const hold = document.createElement('div')
-      hold.className = direction > 0 ? 'fortune-leaf-hold' : 'fortune-leaf-hold fortune-leaf-hold-right'
-      hold.setAttribute('aria-hidden', 'true')
-      if (!mobile) hold.append(clone(oldPage[direction > 0 ? 0 : 1]))
+      turn = { paper, progress: 0 }
+      paper.draw(0)
+    } else {
       stage.dataset.turning = 'page'
-      renderPage(destination, content)
-      if (!mobile) stage.append(hold)
-      stage.append(flip)
-      await animateLeaf(flip, direction)
-      flip.remove()
-      hold.remove()
-      delete stage.dataset.turning
-    } else renderPage(destination, content)
-    turning = false
-    if (document.activeElement === document.body || document.activeElement === next && next.disabled ||
-        document.activeElement === previous && previous.disabled) stage.focus({ preventScroll: true })
+      const paper = foldPaper(stage, spread, content, direction, singlePage.matches, fromTop)
+      turn = { paper, progress: 0 }
+    }
+    return true
   }
 
-  cover.addEventListener('click', () => void openCover())
+  function finish(commit: boolean, direction: number) {
+    if (!turn) return
+    cancelAnimationFrame(turn.frame ?? 0)
+    turn.paper.finish(commit)
+    turn = undefined
+    delete stage.dataset.turning
+    if (!commit) return
+    showNumber(page + direction)
+    if (document.activeElement === next && next.disabled || document.activeElement === previous && previous.disabled)
+      stage.focus({ preventScroll: true })
+  }
+
+  function settle(commit: boolean, direction: number) {
+    if (!turn || turn.frame !== undefined) return
+    const moving = turn
+    const start = moving.progress
+    const end = commit ? 1 : 0
+    if (reducedMotion.matches || Math.abs(end - start) < .003) return finish(commit, direction)
+    const duration = 120 + (page < 0 ? 510 : 430) * Math.abs(end - start)
+    const since = performance.now()
+    function step(now: number) {
+      if (turn !== moving) return
+      const t = Math.min(1, (now - since) / duration)
+      const ease = start === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3
+      moving.progress = start + (end - start) * ease
+      moving.paper.draw(moving.progress)
+      if (t < 1) moving.frame = requestAnimationFrame(step)
+      else finish(commit, direction)
+    }
+    moving.frame = requestAnimationFrame(step)
+  }
+
+  function turnPage(direction: number) {
+    if (lift(direction, false)) settle(true, direction)
+  }
+
+  cover.addEventListener('click', event => {
+    if (!draggedCover || event.detail === 0) turnPage(1)
+    draggedCover = false
+  })
   previous.addEventListener('click', () => void turnPage(-1))
   next.addEventListener('click', () => void turnPage(1))
   get('.fortune-edit').addEventListener('click', () => {
-    if (turning) return
+    if (turn) return
     readingSection.hidden = true
     intake.hidden = false
     panel.scrollTop = 0
@@ -216,21 +219,55 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     }
   })
   stage.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || turning) return
-    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    if (!event.isPrimary || event.button !== 0 || turn || (page < 0 && !cover.contains(event.target as Node))) return
+    draggedCover = false
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0,
+      span: page < 0 ? cover.offsetWidth : stage.clientWidth, started: performance.now() }
+  })
+  stage.addEventListener('pointermove', event => {
+    if (!gesture || gesture.id !== event.pointerId) return
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y
+    if (!gesture.direction) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return
+      const dir = dx < 0 ? 1 : -1
+      if (Math.abs(dy) > Math.abs(dx) || !lift(dir, gesture.y < stage.getBoundingClientRect().top + stage.clientHeight / 2)) {
+        gesture = undefined
+        return
+      }
+      gesture.direction = dir
+      draggedCover = page < 0
+      stage.setPointerCapture(event.pointerId)
+    }
+    if (turn) {
+      const travel = gesture.span * (singlePage.matches && page >= 0 ? 2 : 1)
+      turn.progress = Math.min(1, Math.max(0, -gesture.direction * dx / travel))
+      if (!reducedMotion.matches) turn.paper.draw(turn.progress, dy)
+    }
   })
   stage.addEventListener('pointerup', event => {
-    if (gesture?.id !== event.pointerId) return
-    const dx = event.clientX - gesture.x
-    const dy = event.clientY - gesture.y
+    if (!gesture || gesture.id !== event.pointerId) return
+    const { direction, x, started, span } = gesture
     gesture = undefined
-    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.25) void turnPage(dx < 0 ? 1 : -1)
+    if (!direction) return
+    const distance = (x - event.clientX) * direction
+    const flick = distance >= 38 && distance / Math.max(1, performance.now() - started) > .38
+    settle(distance >= span * .22 || flick, direction)
   })
-  stage.addEventListener('pointercancel', () => { gesture = undefined })
-  stage.addEventListener('pointerleave', () => { gesture = undefined })
+  function cancelDrag() {
+    if (gesture?.direction) settle(false, gesture.direction)
+    gesture = undefined
+  }
+  stage.addEventListener('pointercancel', cancelDrag)
+  stage.addEventListener('lostpointercapture', event => {
+    if (event.target === stage) cancelDrag()
+  })
+  stage.addEventListener('pointerleave', () => {
+    if (!gesture?.direction) gesture = undefined
+  })
 
   async function fetchReading(sign: StorySign, signal: AbortSignal) {
-    const key = `${seoulDate.format(new Date())}:${sign[0]}`
+    const month = seoulDate.format(new Date()).slice(0, 7)
+    const key = `${month}:${sign[0]}`
     const cached = readings.get(key)
     if (cached) return cached
     const url = new URL(endpoint)
@@ -239,7 +276,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (!response.ok) throw new Error('Reading unavailable')
     const { data } = await response.json()
     if (typeof data?.sign !== 'string' || data.sign.toLowerCase() !== sign[0] ||
-        data.period !== 'daily' || !/^\d{4}-\d{2}-\d{2}$/.test(data.date) ||
+        data.period !== 'monthly' || data.date !== month ||
         typeof data.horoscope !== 'string' || !data.horoscope.trim()) {
       throw new Error('Unexpected reading')
     }
@@ -258,18 +295,19 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     request = controller
     fields.disabled = true
     loading.hidden = false
-    status.textContent = `${sign[1]} 운세를 가져와 동화책을 만드는 중이에요.`
+    status.textContent = `${sign[1]}의 이번 달 운세를 가져와 동화책을 만드는 중이에요.`
     try {
       const reading = await fetchReading(sign, controller.signal)
       await prepareImage(cover.querySelector('img')!)
       if (controller.signal.aborted) return
       book = buildBook(reading, sign, time)
+      new Image().src = book.pages[0].image
       page = -1
       spread.hidden = true
       navigation.hidden = true
       cover.hidden = false
       details.open = false
-      get('#fortune-reading-date').textContent = `${reading.date} · ${sign[2]} ${sign[1]}`
+      get('#fortune-reading-date').textContent = `${reading.date.slice(0, 4)}년 ${Number(reading.date.slice(5))}월 · ${sign[2]} ${sign[1]}`
       get('.fortune-theme').textContent = `이야기에 담은 주제 · ${book.label}`
       get('.fortune-original').textContent = reading.horoscope
       intake.hidden = true
@@ -278,7 +316,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       cover.focus({ preventScroll: true })
       status.textContent = ''
     } catch {
-      status.textContent = controller.signal.aborted ? '' : '오늘의 운세를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+      status.textContent = controller.signal.aborted ? '' : '이번 달 운세를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'
     } finally {
       request = undefined
       fields.disabled = false
@@ -291,6 +329,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       if (!active) {
         request?.abort()
         gesture = undefined
+        finish(false, 0)
       }
     },
   }
