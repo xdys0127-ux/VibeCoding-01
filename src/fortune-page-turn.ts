@@ -7,6 +7,7 @@ export function foldPaper(stage: HTMLElement, spread: HTMLElement, nextPage: rea
   direction: number, mobile: boolean, fromTop: boolean): PaperTurn {
   const layer = document.createElement('div')
   layer.className = 'fortune-turn-layer'
+  layer.inert = true
   layer.setAttribute('aria-hidden', 'true')
   const underneath = spread.cloneNode(false) as HTMLElement
   underneath.classList.add('fortune-underneath')

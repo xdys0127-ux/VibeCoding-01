@@ -64,7 +64,7 @@ try {
     assert.equal(data.period, 'monthly')
     assert.match(data.date, /^\d{4}-\d{2}$/)
     await cover.waitFor()
-    const coverArt = await cover.locator('img').evaluate(checkPortrait)
+    const coverArt = await cover.locator('.fortune-plate').evaluate(checkPortrait)
     assert.equal(coverArt.ratio, .8)
     assert.equal(coverArt.fit, 'contain')
     assert.equal(await form.isVisible(), false)
@@ -121,10 +121,13 @@ try {
     const images = []
     for (let number = 1; number <= 10; number++) {
       assert.equal(await progress.textContent(), `${number} / 10장`)
-      const art = await panel.locator('.fortune-spread > img').evaluate(checkPortrait)
+      const art = await panel.locator('.fortune-spread .fortune-plate').evaluate(checkPortrait)
       assert.equal(art.ratio, .8)
       assert.equal(art.fit, 'contain')
       images.push(art.url)
+      const puppet = await panel.locator('.fortune-spread .fortune-puppet').evaluate(checkPortrait)
+      assert.ok(puppet.url.endsWith('/guests/' + sign + '.webp'))
+      if (number === 4 || number === 8) assert.ok(await panel.locator('.fortune-activity').isVisible())
       if (number < 10) {
         await next.click()
         await page.waitForFunction(expected => document.querySelector('#fortune-progress')?.textContent === expected &&

@@ -1,4 +1,5 @@
 import './fortune-storybook.css'
+import { illustrate, greet, sceneActivity } from './fortune-scene'
 import { foldPaper } from './fortune-page-turn'
 import type { PaperTurn } from './fortune-page-turn'
 import { buildBook, signFromBirthday } from './fortune-story'
@@ -14,7 +15,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       <section class="fortune-invitation">
         <p class="fortune-brand">별빛 우체국</p>
         <h1>이번 달 운세,<br>나만의 그림책</h1>
-        <p class="fortune-intro">내 별자리의 월간 운세를 따라 소울이와 어린 양의 이야기가 펼쳐져요.</p>
+        <p class="fortune-intro">이번 달, 어떤 손님이 소울이를 찾아올까요? 생일을 입력하면 내 별자리의 그림책이 열려요.</p>
         <form id="fortune-form">
           <fieldset>
             <label>생년월일<input type="date" name="birthday" autocomplete="bday" required></label>
@@ -48,9 +49,9 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
         <button type="button" class="fortune-cover" aria-label="동화책 펼치기">
           <span class="fortune-cover-copy">
             <span class="fortune-cover-brand">별빛 우체국</span>
-            <span class="fortune-cover-title">눈 내리는 밤,<br>한지등 하나</span>
+            <span class="fortune-cover-title"></span>
           </span>
-          <img src="${import.meta.env.BASE_URL}fortune-storybook/cover.webp?edition=paper-theatre" alt="" width="896" height="1120" draggable="false">
+          <span class="fortune-cover-art"></span>
           <span class="fortune-cover-action">책 펼치기</span>
         </button>
         <div class="fortune-spread" hidden></div>
@@ -89,6 +90,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   const singlePage = matchMedia('(max-width: 600px)')
   const readings = new Map<string, FortuneReading>()
   let request: AbortController | undefined
+  let completed = new Set<number>()
   let book: Book
   let page = -1
   let turn: { paper: PaperTurn; progress: number; frame?: number } | undefined
@@ -96,12 +98,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   let draggedCover = false
 
   function makePage(index: number) {
-    const { image, alt, title: heading, body } = book.pages[index]
-    const picture = new Image()
-    picture.className = 'fortune-picture'
-    picture.alt = alt
-    picture.draggable = false
-    picture.src = image
+    const { title: heading, body } = book.pages[index]
+    const scene = illustrate(book, index)
     const copy = document.createElement('article')
     copy.className = 'fortune-page-copy'
     const chapter = document.createElement('h2')
@@ -109,7 +107,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     const paragraph = document.createElement('p')
     paragraph.textContent = body
     copy.append(chapter, paragraph)
-    return [picture, copy] as const
+    if (index === 3 || index === 7) copy.append(sceneActivity(book, index, scene, completed))
+    return [scene.host, copy] as const
   }
 
   async function prepareImage(image: HTMLImageElement) {
@@ -118,6 +117,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
 
   function showNumber(index: number) {
     page = index
+    const actor = spread.querySelector<HTMLImageElement>('.fortune-puppet')
+    if (actor && index === 3) greet(actor, book)
     get('#fortune-progress').textContent = `${index + 1} / ${book.pages.length}장`
     previous.disabled = index === 0
     next.disabled = index === book.pages.length - 1
@@ -212,13 +213,14 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     birthday.focus({ preventScroll: true })
   })
   readingSection.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.target instanceof HTMLInputElement || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       void turnPage(event.key === 'ArrowRight' ? 1 : -1)
     }
   })
   stage.addEventListener('pointerdown', event => {
+    if (event.target instanceof Element && event.target.closest('.fortune-activity')) return
     if (!event.isPrimary || event.button !== 0 || turn || (page < 0 && !cover.contains(event.target as Node))) return
     draggedCover = false
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0,
@@ -298,9 +300,15 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     status.textContent = `${sign[1]}의 이번 달 운세를 가져와 동화책을 만드는 중이에요.`
     try {
       const reading = await fetchReading(sign, controller.signal)
-      await prepareImage(cover.querySelector('img')!)
       if (controller.signal.aborted) return
       book = buildBook(reading, sign, time)
+      completed = new Set<number>()
+      const art = illustrate(book, -1)
+      get('.fortune-cover-art').replaceChildren(art.host)
+      get('.fortune-cover-title').textContent = book.guest.title
+      get('.fortune-cover-brand').textContent = sign[1] + ' · 별빛 우체국'
+      await Promise.all([prepareImage(art.plate), prepareImage(art.actor)])
+      if (controller.signal.aborted) return
       new Image().src = book.pages[0].image
       page = -1
       spread.hidden = true

@@ -100,7 +100,7 @@
 .fortune-cover-copy { display: grid; gap: .42rem; padding: 1.2rem .9rem .8rem 1.1rem; }
 .fortune-cover-brand { color: #edc991; font-size: .75rem; letter-spacing: .18em; }
 .fortune-cover-title { font-weight: 700; font-size: clamp(1.55rem,5vw,2.4rem); line-height: 1.12; }
-.fortune-cover img {
+.fortune-cover-art {
   display: block; width: calc(100% - 29px); height: auto; aspect-ratio: 4 / 5;
   object-fit: contain; margin: 0 10px 0 19px;
   border: 1px solid #f6d39b9e; border-radius: 2px;
@@ -119,11 +119,36 @@
   background: linear-gradient(90deg,transparent,#583e3742 49%,#3e2a2b57 51%,#fff9e56e 57%,transparent);
   pointer-events: none;
 }
-.fortune-picture {
-  display: block; width: 100%; height: 100%; min-height: 0;
-  aspect-ratio: 4 / 5; object-fit: contain; border-radius: .45rem 0 0 .35rem;
+.fortune-illustration {
+  display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden;
+  aspect-ratio: 4 / 5; border-radius: .45rem 0 0 .35rem;
   background: var(--paper);
 }
+.fortune-frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+.fortune-plate { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fortune-puppet { position: absolute; height: auto; max-height: 68%; object-fit: contain; object-position: bottom; transform-origin: center 90%; filter: drop-shadow(1px 3px 2px #553b2738); }
+.fortune-cover-art .fortune-illustration { height: auto; border-radius: 0; }
+.fortune-frame[data-challenge=rest]:not([data-finished]) .fortune-lantern { opacity: .55; }
+.fortune-frame[data-challenge=fold]:not([data-finished]) .fortune-lantern { border-radius: 8% 50% 8% 50%; }
+.fortune-frame[data-challenge=listen]:not([data-finished]) .fortune-lantern { bottom: 37%; }
+.fortune-lantern { position: absolute; left: var(--lamp-left, 27%); bottom: 50%; width: 4.5%; aspect-ratio: .86; border: 1px solid #a7692b; border-radius: 42%; background: radial-gradient(#fff8ce, #f7bf53 80%); box-shadow: 0 0 9px 4px #ffcf7e99; }
+.fortune-frame[data-step=one] .fortune-cover-art .fortune-illustration { height: auto; border-radius: 0; }
+.fortune-frame[data-challenge=rest]:not([data-finished]) .fortune-lantern { opacity: .55; }
+.fortune-frame[data-challenge=fold]:not([data-finished]) .fortune-lantern { border-radius: 8% 50% 8% 50%; }
+.fortune-frame[data-challenge=listen]:not([data-finished]) .fortune-lantern { bottom: 37%; }
+.fortune-lantern { transform: rotate(-14deg); box-shadow: 0 0 16px 7px #ffcf7eaa; }
+.fortune-frame[data-finished=true] .fortune-cover-art .fortune-illustration { height: auto; border-radius: 0; }
+.fortune-frame[data-challenge=rest]:not([data-finished]) .fortune-lantern { opacity: .55; }
+.fortune-frame[data-challenge=fold]:not([data-finished]) .fortune-lantern { border-radius: 8% 50% 8% 50%; }
+.fortune-frame[data-challenge=listen]:not([data-finished]) .fortune-lantern { bottom: 37%; }
+.fortune-lantern { left: 75%; bottom: 57%; box-shadow: 0 0 25px 11px #ffd27aab; }
+.fortune-frame[data-challenge][data-finished=true] .fortune-puppet { translate: 24% -3%; }
+.fortune-activity { min-width: 0; margin-top: 1rem; }
+.fortune-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fortune-choices input[type=range] { width: 100%; accent-color: #92602d; }
+.fortune-activity p[role=status] { margin-top: .5rem; font-size: .95rem; color: #644733; }
+.fortune-activity p:empty { display: none; }
+.fortune-choices button { cursor: pointer; }
 .fortune-page-copy {
   display: grid; align-content: center; min-width: 0; min-height: 100%; padding: clamp(1.1rem, 3.6vw, 3.5rem);
   background:
@@ -164,7 +189,8 @@
   .fortune-intake-art { display: none; }
   .fortune-spread { grid-template-columns: 1fr; min-height: 0; }
   .fortune-spread::after { display: none; }
-  .fortune-picture { height: clamp(195px, 44svh, 430px); border-radius: .45rem .65rem 0 0; }
+  .fortune-illustration { height: clamp(195px, 44svh, 430px); border-radius: .45rem .65rem 0 0; }
+  .fortune-spread .fortune-frame, .fortune-leaf .fortune-frame { max-width: clamp(156px, 35.2svh, 344px); }
   .fortune-page-copy { align-content: start; min-height: clamp(16rem, calc(36rem - 70vw), 23rem); padding: 1rem 1.1rem; border-radius: 0 0 .6rem .4rem; }
   .fortune-page-copy p { line-height: 1.65; }
   .fortune-leaf { align-content: start; }
