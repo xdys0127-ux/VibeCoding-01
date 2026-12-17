@@ -1,7 +1,20 @@
 import * as T from 'three'
-import { makeWorld, pick, isMarine, habitatAllows, planetRadius as radius } from './forest-planet-world'
+import {
+  makeWorld,
+  pick,
+  isMarine,
+  habitatAllows,
+  planetRadius as radius,
+} from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
-import { buildTerrain, buildBridge, position, walkingRadiusOffset } from './forest-planet-terrain'
+import {
+  buildTerrain,
+  buildBridge,
+  buildRiver,
+  buildStair,
+  position,
+  walkingRadiusOffset,
+} from './forest-planet-terrain'
 import { createPlanetSky } from './forest-planet-sky'
 import { makeResidentModel } from './forest-planet-model'
 import { makeSceneryFootprints, residentRadius } from './forest-planet-path'
@@ -56,7 +69,8 @@ export function forestScene(
   const plazaUnit = position(world.plaza, 1)
 
   const { land, sea } = buildTerrain(world)
-  scene.add(land, sea)
+  const river = buildRiver(world)
+  scene.add(land, sea, river)
   const geometries = {
     cube: new T.BoxGeometry(1, 1, 1),
     leaf: new T.IcosahedronGeometry(1, 0),
@@ -97,6 +111,31 @@ export function forestScene(
   }
   const footprints = makeSceneryFootprints()
   const reserved = starting.map((p) => position(p, 1))
+  for (const [lat, across, scale] of [
+    [0.34, -0.18, 1.05],
+    [0.44, -0.35, 1.25],
+    [0.53, -0.14, 0.9],
+    [0.43, 0.35, 1.18],
+  ]) {
+    const p = world.riverPoint(lat, across)
+    const ground = world.sample(p.lon, p.lat)
+    const unit = position(p, 1)
+    const propRadius = 0.12 * scale
+    if (
+      ground.water ||
+      ground.cliff ||
+      world.trailDistance(p.lon, p.lat) < (propRadius + residentRadius) / radius ||
+      reserved.some((v) => v.distanceTo(unit) * radius < propRadius + residentRadius)
+    )
+      continue
+    decorScale = scale
+    decorElevation = ground.elevation
+    decor(p, 'cube', '#887359', 0, 0.085, 0, 0.065, 0.17, 0.065)
+    decor(p, 'cone', '#467a61', 0, 0.174, 0, 0.15, 0.19, 0.15)
+    decor(p, 'cone', '#52896a', 0, 0.263, 0, 0.116, 0.17, 0.116)
+    decor(p, 'cone', '#6d9e78', 0, 0.34, 0, 0.083, 0.155, 0.083)
+    footprints.add(p, propRadius)
+  }
   let villageHouse = false
   for (let i = 0; i < 325; i++) {
     const nearby = i < 40
@@ -109,7 +148,7 @@ export function forestScene(
           lat: origin.lat + Math.sin(angle) * dist,
         }
       : { lon: Math.random() * 6.283, lat: Math.asin(Math.random() * 2 - 1) }
-    const { water, ocean, elevation, theme } = world.sample(p.lon, p.lat)
+    const { water, ocean, elevation, theme, cliff } = world.sample(p.lon, p.lat)
     decorElevation = elevation
     if (water) {
       if (ocean && elevation < -0.075) {
@@ -120,6 +159,7 @@ export function forestScene(
       continue
     }
     if (
+      cliff ||
       position(p, 1).distanceTo(plazaUnit) < 0.35 ||
       world.bridges.some((b) => position(p, 1).distanceTo(position(b.place, 1)) < 0.23)
     )
@@ -134,6 +174,9 @@ export function forestScene(
       reserved.some((v) => v.distanceTo(position(p, 1)) * radius < propRadius + residentRadius + 0.035)
     )
       continue
+    // Keep the trails and the approaches to the crossings clear of scenery.
+    if (world.trailDistance(p.lon, p.lat) < (propRadius + residentRadius) / radius + 0.022)
+      continue
     if (
       world.bridges.some(
         (b) =>
@@ -143,7 +186,7 @@ export function forestScene(
     )
       continue
     if (footprints.blocked(p)) continue
-    // Wide foundations need a dry, gently sloping footprint. Use outcrops on steep ridges.
+    // Wide foundations need a dry, gently sloping footprint.
     if (house || theme === '도시' || tree) {
       const offset = (propRadius * 0.68) / radius
       const edges = [
@@ -152,14 +195,8 @@ export function forestScene(
         world.sample(p.lon, p.lat - offset),
         world.sample(p.lon, p.lat + offset),
       ]
-      if (edges.some((edge) => edge.water || Math.abs(edge.elevation - elevation) > 0.13)) {
-        if (elevation > 0.32) {
-          decorScale = 1
-          decor(p, 'leaf', '#a19d90', 0, 0.01, 0, 0.086, 0.095, 0.071)
-          footprints.add(p, 0.086)
-        }
+      if (edges.some((edge) => edge.water || edge.cliff || Math.abs(edge.elevation - elevation) > 0.13))
         continue
-      }
     }
     footprints.add(p, propRadius)
     if (house) {
@@ -276,10 +313,13 @@ export function forestScene(
     props.push({ mesh, matrices: items.map((item) => item.matrix) })
     scenery.push(mesh)
   }
-  const decks = world.bridges.map((b) => buildBridge(b, world))
-  scene.add(...decks)
-  scenery.push(...decks)
-  const view = { ...origin, zoom: 1 }
+  const crossings = [
+    ...world.bridges.map((b) => buildBridge(b, world)),
+    ...world.stairs.map((stair) => buildStair(stair, world)),
+  ]
+  scene.add(...crossings)
+  scenery.push(...crossings)
+  const view = { ...world.overlook, zoom: 1 }
   const actors = new Map<
     Resident,
     {
@@ -291,11 +331,13 @@ export function forestScene(
     }
   >()
   function canStand(p: Place) {
-    return (!world.sample(p.lon, p.lat).water || !!world.bridgeAt(p)) && !footprints.blocked(p)
+    return world.canStand(p) && !footprints.blocked(p)
   }
   function canTravel(person: Resident, p: Place) {
+    const ground = world.sample(p.lon, p.lat)
     return (
-      habitatAllows(person.animal, person.bubble, world.sample(p.lon, p.lat), !!world.bridgeAt(p)) &&
+      (!ground.cliff || !!world.stairAt(p)) &&
+      habitatAllows(person.animal, person.bubble, ground, !!world.bridgeAt(p)) &&
       !footprints.blocked(p)
     )
   }
@@ -352,7 +394,7 @@ export function forestScene(
   }
   function ground(x: number, y: number): Place | null {
     pointAt(x, y)
-    const hit = ray.intersectObjects([land, sea, ...decks], true)[0]?.point
+    const hit = ray.intersectObjects([land, sea, river, ...crossings], true)[0]?.point
     return hit ? { lon: Math.atan2(hit.x, hit.z), lat: Math.asin(hit.y / hit.length()) } : null
   }
   function at(x: number, y: number) {
@@ -414,12 +456,17 @@ export function forestScene(
     ctx.putImageData(image, 0, 0)
   }
   let extraRadius = 0
+  let walkGround: number | undefined
+  let walkSlope = 0
   function setWalkingProjection(walking: boolean) {
     const next = walking ? walkingRadiusOffset : 0
     if (extraRadius === next) return
     extraRadius = next
+    walkGround = undefined
+    walkSlope = 0
     land.morphTargetInfluences![0] = Number(walking)
-    for (const deck of decks) deck.morphTargetInfluences![0] = Number(walking)
+    river.morphTargetInfluences![0] = Number(walking)
+    for (const crossing of crossings) crossing.morphTargetInfluences![0] = Number(walking)
     sea.scale.setScalar(1 + next / (radius - 0.001))
     const center = new T.Vector3(),
       matrix = new T.Matrix4()
@@ -438,7 +485,7 @@ export function forestScene(
     camera.near = walking ? 0.018 : 0.1
     camera.updateProjectionMatrix()
   }
-  function frameWalk(walker: Walker) {
+  function frameWalk(walker: Walker, dt: number) {
     const normal = position(walker, 1)
     const east = new T.Vector3(Math.cos(walker.lon), 0, -Math.sin(walker.lon))
     const front = new T.Vector3()
@@ -451,11 +498,13 @@ export function forestScene(
       lat: walker.lat + Math.sin(walker.heading) * 0.035,
     }
     const slope = (world.walkingHeight(ahead) - ground) / ((radius + extraRadius) * 0.035)
-    camera.position.copy(normal).multiplyScalar(radius + extraRadius + ground + 0.22)
+    walkGround = T.MathUtils.damp(walkGround ?? ground, ground, 22, dt)
+    walkSlope = T.MathUtils.damp(walkSlope, T.MathUtils.clamp(slope * 0.62, -0.55, 0.55), 14, dt)
+    camera.position.copy(normal).multiplyScalar(radius + extraRadius + walkGround + 0.22)
     camera.up.copy(normal)
     camera.lookAt(
       front
-        .addScaledVector(normal, Math.tan(walker.pitch) + T.MathUtils.clamp(slope * 0.62, -0.55, 0.55))
+        .addScaledVector(normal, Math.tan(walker.pitch) + walkSlope)
         .add(camera.position),
     )
   }
@@ -480,7 +529,7 @@ export function forestScene(
       sight.far = distance + 0.09
       const hit = sight.intersectObjects(scenery, true)[0]
       let clearDistance = hit ? Math.max(0.13, hit.distance - 0.09) : distance
-      // A mountain can stand between the camera and the resident just like a tree.
+      // A terrace can stand between the camera and the resident just like a tree.
       const probe = new T.Vector3()
       for (let k = 1; k <= 9; k++) {
         const d = (clearDistance * k) / 9
@@ -610,7 +659,7 @@ export function forestScene(
       )
       actor.model.pose(t + person.heading, person.mood, person.talk)
     }
-    if (walker) frameWalk(walker)
+    if (walker) frameWalk(walker, dt)
     else if (tracked) {
       wasNear = false
       if (!holdCamera) frameFace(tracked)

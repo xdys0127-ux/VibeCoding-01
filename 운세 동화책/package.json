@@ -1,0 +1,10 @@
+{
+  "name": "starlight-post-office",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "rolldown": "1.2.15"
+  }
+}

@@ -8,7 +8,6 @@ import {
   chats,
   isMarine,
   landSpecies,
-  bridgePoint,
   seaSpecies,
 } from './forest-planet-world'
 import type { Place, Animal, Feature, Mood } from './forest-planet-world'
@@ -31,7 +30,7 @@ export function createForestPlanet(panel: HTMLElement) {
     <header class="fp-card fp-weather"><small>행성 관측 일지</small><strong></strong><span></span></header>
     <div class="fp-zoom"><span class="fp-help"></span><button data-do="music" aria-label="배경음악 켜기" aria-pressed="false">♫</button><button data-do="in" aria-label="확대">＋</button><button data-do="out" aria-label="축소">−</button></div>
     <div class="fp-hud"><div class="fp-note" role="status"></div><nav aria-label="행성 도구"><button data-do="list">♧ 주민 <b></b></button><button data-do="walk">1인칭 산책</button><button data-do="dig" aria-pressed="false">⚒ 삽</button><button data-do="assembly">주민 회의</button><button data-do="apply">＋ 입주 신청</button></nav></div>
-    <section class="fp-card fp-walk" aria-label="1인칭 산책" hidden><header><strong></strong><button data-do="endwalk">전체 보기</button></header><small>방향키로 걷기 · 화면을 끌어 둘러보기</small><div>
+    <section class="fp-card fp-walk" aria-label="1인칭 산책" hidden><header><strong></strong><button data-do="endwalk">전체 보기</button></header><small>방향키나 화면 버튼으로 걷기 · 화면을 끌어 둘러보기</small><div>
       <button data-step="left" aria-label="왼쪽으로 돌기">↶</button><button data-step="forward" aria-label="앞으로 걷기">▲</button><button data-step="back" aria-label="뒤로 걷기">▼</button><button data-step="right" aria-label="오른쪽으로 돌기">↷</button></div></section>
     <section class="fp-card fp-follow" hidden><strong></strong><div><button data-do="speak">대화하기</button><button data-do="wear">옷장</button><button data-do="gift">선물</button><button data-do="shell" hidden>버블</button><button data-do="shore" hidden>육지 나들이</button><button data-do="unfollow">전체 보기</button></div></section>
     <section class="fp-card fp-talk" hidden><b></b><p></p><div class="fp-choices"></div><footer><button data-do="wear">옷 갈아입기</button><button data-do="gift">선물 주기</button><button data-do="assembly">주민 회의</button></footer></section>
@@ -68,23 +67,7 @@ export function createForestPlanet(panel: HTMLElement) {
   const walkingPanel = q('.fp-walk')
   function beginWalk() {
     if (!scene || walker) return
-    const map = scene
-    const bridge = [...world.bridges].sort(
-      (a, b) => map.near(a.place, map.view) - map.near(b.place, map.view),
-    )[0]
-    let start = { ...origin }
-    if (bridge) {
-      const bank = bridgePoint(bridge, -bridge.halfSpan)
-      start = bank
-      for (const setback of [0.085, 0.055, 0.025]) {
-        const approach = bridgePoint(bridge, -bridge.halfSpan - setback)
-        if (map.canStand(approach) && clearPath(approach, bank, map.canStand)) {
-          start = approach
-          break
-        }
-      }
-    }
-    walker = { ...start, heading: 0, pitch: -0.18 }
+    walker = { ...world.walkStart, heading: Math.PI / 2, pitch: -0.2 }
     setDig(false)
     walkingPanel.hidden = false
     updateWalk(0)
@@ -112,7 +95,8 @@ export function createForestPlanet(panel: HTMLElement) {
     }
     const bridge = world.bridgeAt(walker)
     const terrain = world.sample(walker.lon, walker.lat)
-    const place = bridge?.style ?? (terrain.elevation > 0.42 ? '산등성이' : terrain.theme)
+    const tier = terrain.tier === null ? '' : ['하류', '중류', '상류'][terrain.tier] + ' · '
+    const place = world.stairAt(walker) ? '돌계단' : bridge?.style ?? tier + terrain.theme
     const title = walkingPanel.querySelector('strong')!
     if (title.textContent !== place) title.textContent = place
   }
@@ -963,8 +947,8 @@ export function createForestPlanet(panel: HTMLElement) {
         track(down)
       }
     } else if (!moved && dig && p) {
-      if (scene.near(origin, p) < 0.235 || world.bridgeAt(p))
-        hint('공터와 다리 바깥의 빈 땅을 골라 주세요.')
+      if (scene.near(origin, p) < 0.235 || world.bridgeAt(p) || world.stairAt(p))
+        hint('공터, 다리, 계단 바깥의 빈 땅을 골라 주세요.')
       else if (!scene.canStand(p)) hint('나무와 풀을 피해 빈 땅에 구덩이를 파세요.')
       else {
         scene.hole(p)

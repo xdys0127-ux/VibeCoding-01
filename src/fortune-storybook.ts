@@ -1,6 +1,6 @@
 import './fortune-storybook.css'
 import { illustrate, greet, sceneActivity } from './fortune-scene'
-import { foldPaper } from './fortune-page-turn'
+import { foldPaper, openCover } from './fortune-page-turn'
 import type { PaperTurn } from './fortune-page-turn'
 import { currentMonth, fetchMonthly, seoulDate, signFromSource, sourceURL } from './fortune-reading'
 import { buildBook, signFromBirthday, signs } from './fortune-story'
@@ -121,7 +121,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   let book: Book
   let page = -1
   let turn: { paper: PaperTurn; progress: number; frame?: number } | undefined
-  let gesture: { id: number; x: number; y: number; direction: number; span: number; started: number } | undefined
+  let gesture: { id: number; x: number; y: number; direction: number; span: number; started: number; lastMove: number; velocity: number } | undefined
   let draggedCover = false
 
   function makePage(index: number) {
@@ -176,41 +176,8 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (turn || dest < 0 || dest > book.pages.length) return false
     const content = makePage(dest)
     if (page < 0) {
-      const width = cover.offsetWidth, height = cover.offsetHeight
-      stage.dataset.turning = 'cover'
       spread.replaceChildren(...content)
-      spread.hidden = false
-      const scaleX = width / spread.offsetWidth, scaleY = height / spread.offsetHeight
-      spread.style.transformOrigin = 'center top'
-      const lining = document.createElement('div')
-      lining.className = 'fortune-cover-lining'
-      lining.setAttribute('aria-hidden', 'true')
-      lining.style.width = width + 'px'
-      lining.style.height = height + 'px'
-      stage.append(lining)
-      const portrait = singlePage.matches
-      const paper: PaperTurn = {
-        draw(p) {
-          const eased = p * p * (3 - 2 * p)
-          spread.style.transform = `scale(${scaleX + (1 - scaleX) * eased},${scaleY + (1 - scaleY) * eased})`
-          const angle = (portrait ? -90 : -180) * p
-          const pose = `translateX(${portrait ? 0 : width * .5 * eased}px) rotateY(${angle}deg)`
-          cover.style.transform = lining.style.transform = pose
-          cover.style.visibility = angle > -90 ? 'visible' : 'hidden'
-          lining.style.visibility = angle < -90 ? 'visible' : 'hidden'
-        },
-        finish(commit) {
-          spread.style.removeProperty('transform')
-          spread.style.removeProperty('transform-origin')
-          lining.remove()
-          cover.style.removeProperty('visibility')
-          cover.style.removeProperty('transform')
-          cover.hidden = commit
-          spread.hidden = !commit
-          navigation.hidden = !commit
-          if (commit) stage.focus({ preventScroll: true })
-        },
-      }
+      const paper = openCover(stage, cover, spread, singlePage.matches)
       turn = { paper, progress: 0 }
       paper.draw(0)
     } else {
@@ -224,10 +191,15 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
   function finish(commit: boolean, direction: number) {
     if (!turn) return
     cancelAnimationFrame(turn.frame ?? 0)
+    const opening = page < 0
     turn.paper.finish(commit)
     turn = undefined
     delete stage.dataset.turning
     if (!commit) return
+    if (opening) {
+      navigation.hidden = false
+      stage.focus({ preventScroll: true })
+    }
     const focused = document.activeElement
     showNumber(page + direction)
     if (focused === next && next.disabled || focused === previous && previous.disabled)
@@ -239,18 +211,20 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     finish(false, 0)
   })
 
-  function settle(commit: boolean, direction: number) {
+  function settle(commit: boolean, direction: number, velocity = 0) {
     if (!turn || turn.frame !== undefined) return
     const moving = turn
     const start = moving.progress
     const end = commit ? 1 : 0
     if (reducedMotion.matches || Math.abs(end - start) < .003) return finish(commit, direction)
     const duration = 120 + (page < 0 ? 510 : 430) * Math.abs(end - start)
+    // Match the release speed, then come to rest without overshooting.
+    const slope = Math.max(0, Math.min(3, velocity * duration / (end - start)))
     const since = performance.now()
     function step(now: number) {
       if (turn !== moving) return
       const t = Math.min(1, (now - since) / duration)
-      const ease = start === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3
+      const ease = t * t * (3 - 2 * t) + slope * t * (1 - t) ** 2
       moving.progress = start + (end - start) * ease
       moving.paper.draw(moving.progress)
       if (t < 1) moving.frame = requestAnimationFrame(step)
@@ -298,7 +272,7 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     if (!event.isPrimary || event.button !== 0 || turn || (page < 0 && !cover.contains(event.target as Node))) return
     draggedCover = false
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, direction: 0,
-      span: page < 0 ? cover.offsetWidth : stage.clientWidth, started: performance.now() }
+      span: page < 0 ? cover.offsetWidth : stage.clientWidth, started: event.timeStamp, lastMove: event.timeStamp, velocity: 0 }
   })
   stage.addEventListener('pointermove', event => {
     if (!gesture || gesture.id !== event.pointerId) return
@@ -315,18 +289,27 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
       stage.setPointerCapture(event.pointerId)
     }
     if (turn) {
-      turn.progress = Math.min(1, Math.max(0, -gesture.direction * dx / gesture.span))
+      const travel = Math.min(1, Math.max(0, -gesture.direction * dx / gesture.span))
+      // Convert horizontal finger travel to a hinge angle. The outer edge
+      // covers less ground near the ends of the rotation than in the middle.
+      const before = turn.progress
+      const portrait = singlePage.matches
+      if (portrait && gesture.direction < 0) turn.progress = 1 - Math.acos(travel) * 2 / Math.PI
+      else if (portrait) turn.progress = Math.acos(1 - travel) * 2 / Math.PI
+      else turn.progress = Math.acos(1 - 2 * travel) / Math.PI
+      gesture.velocity = (turn.progress - before) / Math.max(1, event.timeStamp - gesture.lastMove)
+      gesture.lastMove = event.timeStamp
       if (!reducedMotion.matches) turn.paper.draw(turn.progress)
     }
   })
   stage.addEventListener('pointerup', event => {
     if (!gesture || gesture.id !== event.pointerId) return
-    const { direction, x, started, span } = gesture
+    const { direction, x, started, span, velocity, lastMove } = gesture
     gesture = undefined
     if (!direction) return
     const distance = (x - event.clientX) * direction
-    const flick = distance >= 38 && distance / Math.max(1, performance.now() - started) > .38
-    settle(distance >= span * .22 || flick, direction)
+    const flick = distance >= 38 && distance / Math.max(1, event.timeStamp - started) > .38
+    settle(distance >= span * .22 || flick, direction, event.timeStamp - lastMove < 75 ? velocity : 0)
   })
   function cancelDrag() {
     if (gesture?.direction) settle(false, gesture.direction)
@@ -414,13 +397,14 @@ export function createFortuneStorybookExample(panel: HTMLElement) {
     confirm.disabled = true
     book = chosen.book
     const art = illustrate(book, -1)
-    await Promise.all([prepareImage(art.plate), prepareImage(art.actor)])
+    const firstPlate = new Image()
+    firstPlate.src = book.pages[0].image
+    await Promise.all([art.plate, art.actor, firstPlate].map(prepareImage))
     if (selection !== chosen) return
     completed = new Set<number>()
     get('.fortune-cover-art').replaceChildren(art.host)
     get('.fortune-cover-title').textContent = book.guest.title
     get('.fortune-cover-brand').textContent = sign[1] + ' · 별빛 우체국'
-    new Image().src = book.pages[0].image
     page = -1
     spread.hidden = true
     navigation.hidden = true

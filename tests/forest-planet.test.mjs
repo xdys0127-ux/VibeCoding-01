@@ -10,6 +10,11 @@ import {
   habitatAllows,
   seaSpecies,
   landSpecies,
+  riverMouth,
+  stairHalfRun,
+  stairPoint,
+  stairSteps,
+  stepHeight,
 } from '../src/forest-planet-world.ts'
 
 test('residents land on dry ground even when the camera is centered over water', () => {
@@ -110,12 +115,53 @@ test('terrain rises above sea level, ocean beds deepen, and elevation is continu
     for (let lat = -1.4; lat < 1.4; lat += 0.13)
       for (let lon = -Math.PI; lon < Math.PI; lon += 0.17) {
         const ground = world.sample(lon, lat)
-        assert.ok(ground.water ? ground.elevation <= 0 : ground.elevation >= 0)
+        if (ground.ocean) assert.ok(ground.elevation <= 0)
+        else if (ground.water) assert.ok(ground.elevation <= world.riverLevel(lon, lat))
+        else assert.ok(ground.elevation >= 0)
         if (ground.ocean) deepest = Math.min(deepest, ground.elevation)
         peak = Math.max(peak, ground.elevation)
         assert.ok(Math.abs(ground.elevation - world.sample(lon + 2 * Math.PI, lat).elevation) < 1e-8)
       }
-    assert.ok(peak > 0.35 && deepest < -0.25)
+    assert.ok(peak > 0.35 && peak <= 0.365 + 1e-8 && deepest < -0.25)
+  }
+})
+
+test('the river descends through three terraces, and only the stairs join their landings', () => {
+  for (let i = 0; i < 40; i++) {
+    const world = makeWorld()
+    const reaches = [-0.36, 0.0, 0.39].map((lat) => world.riverPoint(lat))
+    const levels = reaches.map((p) => world.riverLevel(p.lon, p.lat))
+    for (const p of reaches) {
+      assert.equal(world.sample(p.lon, p.lat).water, true)
+      assert.equal(world.sample(p.lon, p.lat).ocean, false)
+    }
+    const mouth = world.riverPoint(riverMouth)
+    assert.ok(world.sample(mouth.lon, mouth.lat).ocean)
+    assert.ok(levels[2] - levels[1] > 0.14 && levels[1] - levels[0] > 0.14)
+    assert.ok(clearPath(world.walkStart, stairPoint(world.stairs[1], 0.11), world.canStand))
+    for (const [tier, stair] of world.stairs.entries()) {
+      const lower = stairPoint(stair, -stairHalfRun - 0.02)
+      const upper = stairPoint(stair, stairHalfRun + 0.02)
+      assert.equal(world.sample(lower.lon, lower.lat).tier, tier)
+      assert.equal(world.sample(upper.lon, upper.lat).tier, tier + 1)
+      assert.ok(Math.abs(world.walkingHeight(lower) - stepHeight(stair, 0)) < 1e-8)
+      assert.ok(Math.abs(world.walkingHeight(upper) - stepHeight(stair, stairSteps)) < 1e-8)
+      assert.ok(clearPath(lower, upper, world.canStand))
+      assert.ok(clearPath(upper, lower, world.canStand))
+      for (const landing of [lower, upper])
+        assert.ok(world.trailDistance(landing.lon, landing.lat) < -0.02)
+      for (let step = 1; step <= stairSteps; step++) {
+        const p = stairPoint(stair, (2 * (step - 0.5) / stairSteps - 1) * stairHalfRun)
+        assert.equal(world.walkingHeight(p), stepHeight(stair, step))
+        assert.ok(world.sample(p.lon, p.lat).elevation <= world.walkingHeight(p))
+      }
+      const beside = 0.09
+      const cliffBase = stairPoint(stair, -0.09, beside)
+      const cliffTop = stairPoint(stair, 0.09, beside)
+      assert.ok(world.canStand(cliffBase) && world.canStand(cliffTop))
+      assert.equal(clearPath(cliffBase, cliffTop, world.canStand), false)
+      assert.equal(clearPath(cliffTop, cliffBase, world.canStand), false)
+    }
   }
 })
 
@@ -123,11 +169,18 @@ test('walk from one bank across the arched deck to the other at its rendered hei
   for (let i = 0; i < 60; i++) {
     const world = makeWorld()
     for (const b of world.bridges) {
+      const west = bridgePoint(b, -b.halfSpan - 0.02)
+      const east = bridgePoint(b, b.halfSpan + 0.02)
+      assert.ok(clearPath(west, east, world.canStand))
+      for (const landing of [west, east])
+        assert.ok(world.trailDistance(landing.lon, landing.lat) < -0.02)
       for (const sign of [-1, 1]) {
         const bank = bridgePoint(b, sign * b.halfSpan)
         assert.ok(
           Math.abs(world.sample(bank.lon, bank.lat).elevation - deckHeight(b, sign * b.halfSpan)) < 1e-7,
         )
+        const justOn = bridgePoint(b, sign * (b.halfSpan - 0.004))
+        assert.ok(Math.abs(world.walkingHeight(justOn) - world.walkingHeight(bank)) < 0.001)
       }
       for (let step = -9; step <= 9; step++) {
         const along = (b.halfSpan * step) / 10,

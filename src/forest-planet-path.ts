@@ -26,7 +26,7 @@ export function clearPath(from: Place, to: Place, canStand: (p: Place) => boolea
   const steps = Math.max(
     1,
     Math.ceil(
-      (Math.abs(dlon) * Math.max(Math.cos(from.lat), Math.cos(to.lat)) + Math.abs(dlat)) / 0.035,
+      (Math.abs(dlon) * Math.max(Math.cos(from.lat), Math.cos(to.lat)) + Math.abs(dlat)) / 0.012,
     ),
   )
   for (let i = 1; i <= steps; i++)

@@ -45,63 +45,158 @@ export function bridgePoint(b: Bridge, along: number, across = 0): Place {
 // Both the planks and the walkable surface use the same two bank heights and arch.
 export function deckHeight(b: Bridge, along: number) {
   const t = clamp01((along / b.halfSpan + 1) / 2)
-  return b.banks[0] * (1 - t) + b.banks[1] * t + 4 * t * (1 - t) * 0.098
+  const arch = b.style === '나무다리' ? 0.067 : 0.055
+  return b.banks[0] * (1 - t) + b.banks[1] * t + Math.sin(Math.PI * t) ** 2 * arch
 }
 function eastOffset(p: Place, center: Place) {
   return Math.atan2(Math.sin(p.lon - center.lon), Math.cos(p.lon - center.lon)) * Math.cos(center.lat)
 }
-export function makeWorld() {
-  const phase = Array.from({ length: 12 }, () => Math.random() * Math.PI * 2)
-  const available = [...themes]
-  const regions = Array.from(
-    { length: 1 + Math.floor(Math.random() * 3) },
-    () => available.splice(Math.floor(Math.random() * available.length), 1)[0],
+const grassHeight = 0.065
+const terraceRise = 0.15
+const ledges = [-0.20, 0.15]
+export const riverSource = 0.59
+export const riverMouth = -0.81
+export const riverHalfWidth = 0.037
+export const stairHalfWidth = 0.046
+export const stairRim = 0.009
+export const stairHalfRun = 0.072
+export const stairLandingRun = 0.025
+export const stairSteps = 7
+export type Stair = { place: Place; bottom: number }
+export function stepHeight(stair: Stair, step: number) {
+  return stair.bottom + (terraceRise * step) / stairSteps
+}
+export function stairPoint(stair: Stair, along: number, across = 0): Place {
+  return { lon: stair.place.lon + across / Math.cos(stair.place.lat), lat: stair.place.lat + along }
+}
+
+function makeTrails(routes: Place[][], origin: Place) {
+  const segments = routes.flatMap((route) =>
+    route.slice(1).map((end, i) => {
+      const start = route[i]
+      const x = start.lon - origin.lon, y = start.lat
+      const dx = end.lon - start.lon, dy = end.lat - y
+      return { x, y, dx, dy }
+    }),
   )
+  return (lon: number, lat: number) => {
+    if (lat < -0.76 || lat > 0.78) return Infinity
+    const east = eastOffset({ lon, lat }, origin)
+    if (Math.abs(east) > 0.72) return Infinity
+    const latScale = Math.cos(lat)
+    let distanceSquared = Infinity
+    for (const { x, y, dx, dy } of segments) {
+      const a = (east - x) * latScale, b = lat - y, run = dx * latScale
+      const t = clamp01((a * run + b * dy) / (run * run + dy * dy))
+      distanceSquared = Math.min(distanceSquared, (a - t * run) ** 2 + (b - t * dy) ** 2)
+    }
+    return Math.sqrt(distanceSquared) - 0.033
+  }
+}
+
+export function makeWorld() {
+  const phase = Array.from({ length: 8 }, () => Math.random() * Math.PI * 2)
+  const available = themes.filter((theme) => theme !== '숲')
+  const regions = [
+    '숲',
+    ...Array.from(
+      { length: Math.floor(Math.random() * 3) },
+      () => available.splice(Math.floor(Math.random() * available.length), 1)[0],
+    ),
+  ]
   const season = pick(['봄', '여름', '가을', '겨울'])
-  const riverEnd = 0.25 + Math.random() * 0.9
-  let paved: Place | undefined
-  let plazaHeight = 0
+  const riverLon = phase[4] - Math.PI
+  const bend = (lat: number) => 0.065 * Math.sin(lat * 7 + phase[5])
+  const riverPoint = (lat: number, across = 0): Place => ({
+    lon: riverLon + bend(lat) + across / Math.cos(lat),
+    lat,
+  })
+  const ledgeBend = (east: number) => 0.033 * (1 - Math.cos(east * 6))
+  const stairLon = riverLon + 0.222
+  const stairs = ledges.map((lat, i): Stair => ({
+    place: { lon: stairLon, lat: lat + ledgeBend(stairLon - riverLon) },
+    bottom: grassHeight + i * terraceRise,
+  }))
+  const walkStart = stairPoint(stairs[0], -stairHalfRun - 0.12)
+  const overlook = { lon: riverLon, lat: -0.04 }
+  const plaza = { lon: riverLon - 0.44, lat: -0.49 }
+  const riverBase = (lat: number) => 0.027 * smooth((lat + 0.64) / 0.12)
+  function stairAt(p: Place) {
+    return stairs.find(
+      (s) =>
+        Math.abs(p.lat - s.place.lat) <= stairHalfRun &&
+        Math.abs(eastOffset(p, s.place)) <= stairHalfWidth,
+    )
+  }
+  function riverLevel(lon: number, lat: number) {
+    const east = Math.atan2(Math.sin(lon - riverLon), Math.cos(lon - riverLon))
+    const grade = lat - ledgeBend(east)
+    return riverBase(lat) + terraceBlend(grade) * terraceRise
+  }
   // Periodic longitude keeps the map continuous across the date line.
   function sample(lon: number, lat: number) {
     const x = Math.cos(lat) * Math.sin(lon),
       y = Math.sin(lat),
       z = Math.cos(lat) * Math.cos(lon)
-    const land =
+    const naturalLand =
       Math.sin(x * 4 + phase[0]) * 0.42 +
       Math.cos(z * 4 + y * 3 + phase[1]) * 0.38 +
       Math.sin(y * 5 - x * 3 + phase[2]) * 0.28 +
       Math.cos(x * 10 + z * 6 + phase[3]) * 0.12
-    const river =
-      Math.abs(Math.sin(lon + phase[4] + 0.34 * Math.sin(lat * 6 + phase[5]))) * Math.cos(lat)
-    // Signed distances to the coast and the river banks share sea level (height zero).
-    const coast = land + 0.23
-    const bank = Math.hypot(river, Math.max(0, Math.abs(lat) - riverEnd)) - 0.032
+    const east = Math.atan2(Math.sin(lon - riverLon), Math.cos(lon - riverLon))
+    const coastBasin = 1 - Math.hypot(east / 0.91, (lat + 0.02) / 1.02)
+    const inlet = Math.hypot((east - bend(riverMouth)) / 0.25, (lat + 0.97) / 0.37) - 1
+    const coast = Math.min(Math.max(naturalLand + 0.23, coastBasin), inlet * 2.4)
+    const land = coast - 0.23
+    const river = (east - bend(lat)) * Math.cos(lat)
+    const bank = Math.hypot(river, Math.max(0, lat - riverSource, riverMouth - lat)) - riverHalfWidth
     const ocean = coast < 0
     const water = ocean || bank < 0
     const zone = Math.cos(x * 3 + y * 2 + phase[6]) + Math.sin(z * 3 + phase[7])
-    const theme = regions[Math.min(regions.length - 1, Math.floor((zone + 2) * 0.25 * regions.length))]
-    const ridge = 1 - Math.abs(Math.sin(x * 5 + z * 3 + 0.8 * Math.cos(y * 6 + phase[8]) + phase[9]))
-    const hills =
-      0.21 * smooth(coast / 0.68) + (0.16 + ridge * ridge * 0.72) * smooth((coast - 0.28) / 0.94)
-    const inland = (0.047 * smooth(coast / 0.12) + hills) * (0.16 + 0.84 * smooth(bank / 0.23))
-    const seaBed = -0.58 * smooth(-coast / 0.86)
-    const riverBed = -0.105 * smooth(-bank / 0.032)
-    let elevation = water ? Math.min(seaBed, riverBed) : inland * smooth(bank / 0.036)
-    if (paved && Math.abs(lat - paved.lat) < 0.245) {
-      const d = Math.hypot(eastOffset({ lon, lat }, paved), lat - paved.lat)
-      if (d < 0.245 && (!water || d < 0.215)) {
-        const blend = smooth((0.245 - d) / 0.035)
-        elevation += (plazaHeight - elevation) * blend
-        if (d < 0.215) return { water: false, ocean: false, land: Math.max(0, land), theme, elevation }
+    const valley = Math.hypot(east / 0.70, (lat + 0.06) / 0.88) < 1
+    const theme = valley
+      ? '숲'
+      : regions[Math.min(regions.length - 1, Math.floor((zone + 2) * 0.25 * regions.length))]
+    const grade = lat - ledgeBend(east)
+    const tier = grade < ledges[0] ? 0 : grade < ledges[1] ? 1 : 2
+    const terraceWeight = smooth((0.85 - Math.abs(east)) / 0.44) * smooth((0.94 - lat) / 0.27)
+    const rise = terraceRise * terraceBlend(grade)
+    const coastBlend = smooth(coast / 0.14)
+    const surface = (rise * terraceWeight + grassHeight) * coastBlend
+    const bankHeight = Math.min(surface, riverBase(lat) + rise)
+    let elevation = ocean
+      ? -0.58 * smooth(-coast / 0.86) - 0.064 * smooth(-bank / riverHalfWidth)
+      : bank < 0
+        ? bankHeight - 0.064 * smooth(-bank / riverHalfWidth)
+        : bankHeight + (surface - bankHeight) * smooth(bank / 0.016)
+    let cliff =
+      terraceWeight * coastBlend > 0.48 &&
+      ledges.some((ledge) => Math.abs(grade - ledge) < 0.017)
+    if (!water && Math.abs(east) < 0.31) {
+      for (const stair of stairs) {
+        const along = lat - stair.place.lat
+        if (Math.abs(along) > stairHalfRun) continue
+        const across = Math.abs((east - (stairLon - riverLon)) * Math.cos(stair.place.lat))
+        const cutWidth = stairHalfWidth + stairRim + 0.018
+        if (across >= cutWidth) continue
+        // Cut a slot under the stone treads. Leave the sides of the cliff intact.
+        const t = clamp01((along / stairHalfRun + 1) / 2)
+        const cut = stair.bottom + terraceRise * t - 0.025 * Math.sin(t * Math.PI)
+        const blend = smooth((cutWidth - across) / 0.018)
+        elevation -= Math.max(0, elevation - cut) * blend
+        if (across > stairHalfWidth && Math.abs(along) < 0.047) cliff = true
       }
     }
-    return {
-      water: elevation < 0 || (water && elevation === 0),
-      ocean: ocean && elevation <= 0,
-      land,
-      theme,
-      elevation,
+    if (!water && Math.abs(lat - plaza.lat) < 0.245) {
+      const d = Math.hypot(eastOffset({ lon, lat }, plaza), lat - plaza.lat)
+      elevation += (grassHeight - elevation) * smooth((0.245 - d) / 0.035)
+      if (d < 0.215) cliff = false
     }
+    return { water, ocean, land, theme, elevation, cliff, tier: valley ? tier : null }
+  }
+  function dryGround(p: Place) {
+    const ground = sample(p.lon, p.lat)
+    return !ground.water && !ground.cliff
   }
   function location(near?: Place, range = 0.64): Place {
     for (let n = 0; n < 500; n++) {
@@ -109,44 +204,44 @@ export function makeWorld() {
       const lat = near
         ? Math.max(-1.35, Math.min(1.35, near.lat + (Math.random() - 0.5) * range))
         : (Math.random() - 0.5) * 2.5
-      if (!sample(lon, lat).water) return { lon, lat }
+      if (dryGround({ lon, lat })) return { lon, lat }
     }
-    if (near && !sample(near.lon, near.lat).water) return { ...near }
+    if (near && dryGround(near)) return { ...near }
     // An orbit can be centered on open ocean. Search the whole planet for a shore.
     for (let row = 1; row < 36; row++)
       for (let col = 0; col < 72; col++) {
         const lon = (col * Math.PI) / 36,
           lat = ((row - 18) * Math.PI) / 36
-        if (!sample(lon, lat).water) return { lon, lat }
+        if (dryGround({ lon, lat })) return { lon, lat }
       }
     throw new Error('행성에서 육지를 찾지 못했어요.')
   }
-  const bridges: Bridge[] = []
-  for (let attempt = 0; attempt < 18 && !bridges.length; attempt++) {
-    if (attempt) phase[4] += 0.47
-    for (const k of [0, 1])
-      for (let lat = -riverEnd + 0.05; lat < riverEnd - 0.04; lat += 0.085) {
-        const lon = k * Math.PI - phase[4] - 0.34 * Math.sin(lat * 6 + phase[5]),
-          place = { lon, lat }
-        if (bridges.some((b) => Math.abs(b.place.lat - lat) < 0.32 && Math.cos(b.place.lon - lon) > 0))
-          continue
-        const halfSpan = 0.094,
-          edge = halfSpan / Math.cos(lat)
-        if (sample(lon, lat).ocean || [1, -1].some((s) => sample(lon + s * edge, lat).water)) continue
-        const theme = sample(lon, lat).theme
-        bridges.push({
-          place,
-          halfSpan,
-          banks: [sample(lon - edge, lat).elevation, sample(lon + edge, lat).elevation],
-          style:
-            theme === '도시'
-              ? '현대식 다리'
-              : theme === '숲' || theme === '바닷가'
-                ? '나무다리'
-                : '돌다리',
-        })
-      }
-  }
+  const bridges = [-0.44, -0.057].map((lat, i): Bridge => {
+    const place = riverPoint(lat)
+    const halfSpan = 0.081
+    const west = riverPoint(lat, -halfSpan)
+    const east = riverPoint(lat, halfSpan)
+    return {
+      place,
+      halfSpan,
+      banks: [sample(west.lon, lat).elevation, sample(east.lon, lat).elevation],
+      style: i === 0 ? '나무다리' : '돌다리',
+    }
+  })
+  const lowBridge = bridges[0], midBridge = bridges[1]
+  const local = (east: number, lat: number): Place => ({ lon: riverLon + east, lat })
+  const alongBank = (lat: number): Place => ({ lon: stairLon, lat })
+  const trailDistance = makeTrails([
+    [alongBank(-0.39), walkStart, alongBank(0.34), local(0.20, 0.41), local(0.15, 0.47)],
+    [
+      plaza, local(-0.29, -0.47), bridgePoint(lowBridge, -lowBridge.halfSpan - 0.027),
+      bridgePoint(lowBridge, lowBridge.halfSpan + 0.024), local(0.181, -0.422), alongBank(-0.39),
+    ],
+    [
+      local(-0.36, -0.070), bridgePoint(midBridge, -midBridge.halfSpan - 0.034),
+      bridgePoint(midBridge, midBridge.halfSpan + 0.023), local(0.177, -0.042), alongBank(-0.003),
+    ],
+  ], { lon: riverLon, lat: 0 })
   function bridgeAt(p: Place) {
     return bridges.find(
       (b) =>
@@ -155,8 +250,19 @@ export function makeWorld() {
     )
   }
   function walkingHeight(p: Place) {
+    const stair = stairAt(p)
+    if (stair) {
+      const t = clamp01(((p.lat - stair.place.lat) / stairHalfRun + 1) / 2)
+      return stepHeight(stair, Math.ceil(t * stairSteps))
+    }
     const b = bridgeAt(p)
-    return b ? deckHeight(b, eastOffset(p, b.place)) : Math.max(0, sample(p.lon, p.lat).elevation)
+    if (b) return deckHeight(b, eastOffset(p, b.place))
+    const ground = sample(p.lon, p.lat)
+    if (ground.ocean) return 0
+    return ground.water ? riverLevel(p.lon, p.lat) : ground.elevation
+  }
+  function canStand(p: Place) {
+    return !!bridgeAt(p) || !!stairAt(p) || dryGround(p)
   }
   function oceanNear(center: Place) {
     for (let ring = 0; ring < 60; ring++)
@@ -171,30 +277,15 @@ export function makeWorld() {
         if (sample(lon, lat).ocean) return { lon, lat }
     throw Error('바다 생성 실패')
   }
-  function plazaClear(p: Place) {
-    if (Math.abs(p.lat) > 1.1 || sample(p.lon, p.lat).water) return false
-    if (
-      bridges.some(
-        (b) =>
-          Math.abs(b.place.lat - p.lat) < 0.3 && Math.abs(eastOffset(p, b.place)) < 0.26 + b.halfSpan,
-      )
-    )
-      return false
-    for (const r of [0.06, 0.13, 0.2, 0.24])
-      for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI) / 12
-        if (sample(p.lon + (Math.cos(a) * r) / Math.cos(p.lat), p.lat + Math.sin(a) * r).water)
-          return false
-      }
-    return true
+  return {
+    sample, location, season, regions, bridges, bridgeAt, stairs, stairAt, canStand, walkingHeight,
+    oceanNear, plaza, overlook, walkStart, riverPoint, riverLevel, trailDistance,
   }
-  const crossing = bridges.length ? pick(bridges).place : undefined
-  let plaza = location(crossing, 0.68)
-  for (let i = 0; !plazaClear(plaza) && i < 1000; i++)
-    plaza = location(i < 45 ? crossing : undefined, 0.78)
-  plazaHeight = Math.max(0.04, sample(plaza.lon, plaza.lat).elevation)
-  paved = plaza
-  return { sample, location, season, regions, bridges, bridgeAt, walkingHeight, oceanNear, plaza }
+}
+
+function terraceBlend(grade: number) {
+  return smooth((grade - ledges[0] + 0.018) / 0.036) +
+    smooth((grade - ledges[1] + 0.018) / 0.036)
 }
 
 export function localSky(date = new Date()) {
